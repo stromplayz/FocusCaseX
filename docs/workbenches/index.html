@@ -589,5 +589,24 @@
     });
   });
 </script>
+<script>
+  /* fragment-link interceptor: the page's <base href> makes plain "#id"
+     links resolve against the deployment root, so an in-page jump would
+     leave this page. Intercept them and scroll in place. */
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    var a = t && t.closest ? t.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var href = a.getAttribute("href");
+    if (!href || href === "#") return;
+    var id;
+    try { id = decodeURIComponent(href.slice(1)); } catch (e) { return; }
+    var target = document.getElementById(id);
+    if (!target) return;
+    ev.preventDefault();
+    if (history.pushState) history.pushState(null, "", location.pathname + location.search + "#" + id);
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+</script>
 </body>
 </html>

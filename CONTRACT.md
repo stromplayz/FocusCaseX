@@ -28,6 +28,10 @@ Goal: a **stunning, clean, non-sci-fi, organized** marketplace site that fixes
   name, tagline, description, author, version, category, tags, icon, rating,
   reviews, downloads, released, verified, featured, meta, files}`.
   **Never render `rating`/`reviews`/`downloads`.**
+- `catalog.json` also carries a top-level `bundles` array — the four
+  CapsuleBundles, each an item-shaped object (`kind: "bundle"`) with
+  `capsules` and `pages` counts plus a `sections` breakdown of what the
+  bundle places on which Clinic page.
 - `themes/<id>.json` — theme palettes (`vars`: bg, bgPanel, text, accent,
   border, muted, ...). 21/22 have colors; default-dark falls back via FCX.
 - `templates/<id>.md` — template markdown bodies.
@@ -65,7 +69,9 @@ Goal: a **stunning, clean, non-sci-fi, organized** marketplace site that fixes
 ```
 
 ALL links/pages/assets are **relative** (site lives at a subpath:
-/github.io/FocusCaseX-Marketplace/). No build step. No CDNs except Google
+/github.io/FocusCaseX-Main-Web/ — every page carries
+`<base href="/FocusCaseX-Main-Web/">`, so relative links resolve from the
+repo root). No build step. No CDNs except Google
 Fonts. No emoji. English only.
 
 ## FCX API (assets/app.js — the real signatures)
