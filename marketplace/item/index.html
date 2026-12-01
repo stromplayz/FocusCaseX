@@ -306,7 +306,8 @@
       else if (item.kind === "bundle") {
         main += "<h2>How the install lands</h2>" +
           "<p>Install the bundle and every capsule in it is added in one pass — each capsule places itself on the Clinic page it belongs to, so the working setup is ready without rearranging anything. " +
-          "Remove the whole bundle or any single capsule later under <strong>Settings → Marketplace</strong>.</p>";
+          "Remove the whole bundle or any single capsule later under <strong>Settings → Marketplace</strong>. " +
+          "How installs and placement behave, in detail: <a href='/docs/bundles/'>the CapsuleBundles guide</a>.</p>";
         const secs = Array.isArray(item.sections) && item.sections.length;
         if (!secs) {
           main += "<h2>What's inside</h2><p>" + item.capsulesCount + " capsules across " + item.pagesCount + " Clinic pages — the full section list is on the bundle.</p>";
