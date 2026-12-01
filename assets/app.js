@@ -119,33 +119,33 @@
   const KINDS = {
     plugin: {
       id: "plugin", label: "Extensions", one: "Small tools that add features",
-      page: "/marketplace/extensions/", icon: "Puzzle",
+      page: "marketplace/extensions/", icon: "Puzzle",
       c: "var(--k-extension)", soft: "var(--k-extension-soft)",
     },
     capsule: {
       id: "capsule", label: "Capsules", one: "Ready-made sections for your pages",
-      page: "/marketplace/capsules/", icon: "Braces",
+      page: "marketplace/capsules/", icon: "Braces",
       c: "var(--k-capsule)", soft: "var(--k-capsule-soft)",
     },
     theme: {
       id: "theme", label: "Themes", one: "A new look for the whole workspace",
-      page: "/marketplace/themes/", icon: "Palette",
+      page: "marketplace/themes/", icon: "Palette",
       c: "var(--k-theme)", soft: "var(--k-theme-soft)",
     },
     template: {
       id: "template", label: "Templates", one: "Pre-written clinical notes and forms",
-      page: "/marketplace/templates/", icon: "FileText",
+      page: "marketplace/templates/", icon: "FileText",
       c: "var(--k-template)", soft: "var(--k-template-soft)",
     },
     workbench: {
       id: "workbench", label: "WorkBenches", one: "One bundle — a whole pre-configured EMR",
-      page: "/marketplace/workbench/", icon: "Layers",
+      page: "marketplace/workbench/", icon: "Layers",
       c: "var(--k-workbench)", soft: "var(--k-workbench-soft)",
       new: true,
     },
     bundle: {
       id: "bundle", label: "Bundles", one: "Curated capsule groups — a whole setup in one tap",
-      page: "/marketplace/#bundles", icon: "Package",
+      page: "marketplace/#bundles", icon: "Package",
       c: "var(--k-bundle)", soft: "var(--k-bundle-soft)",
       new: true,
     },
@@ -926,17 +926,17 @@
         `<a href="${href}" class="${activeSection === id ? "on" : ""}">${label}</a>`;
       const nav =
         navLink("/", "Overview", "home") +
-        navLink("/marketplace/", "Marketplace", "marketplace") +
-        navLink("/pricing/", "Pricing", "pricing") +
-        navLink("/docs/", "Docs", "docs") +
-        navLink("/updates/", "Updates", "updates");
+        navLink("marketplace/", "Marketplace", "marketplace") +
+        navLink("pricing/", "Pricing", "pricing") +
+        navLink("docs/", "Docs", "docs") +
+        navLink("updates/", "Updates", "updates");
       header.innerHTML = `
 <div class="top"><div class="top-inner">
   ${brand}
   <nav class="nav">${nav}</nav>
   <div class="top-actions">
     <button class="search-btn" id="topbar-search" type="button" aria-label="Search the catalog">${icon("Search", 14)}<span class="top-label">Search</span><kbd>/</kbd></button>
-    <a class="btn small primary" href="/install/" id="topbar-install">${icon("Download", 14)}<span class="top-label">Install guide</span></a>
+    <a class="btn small primary" href="install/" id="topbar-install">${icon("Download", 14)}<span class="top-label">Install guide</span></a>
   </div>
 </div></div>`;
       header.querySelector("#topbar-search").addEventListener("click", openSearch);
@@ -952,12 +952,12 @@
   </div>
   <div class="foot-links">
     <a href="/">Overview</a>
-    <a href="/marketplace/">Marketplace</a>
-    <a href="/pricing/">Pricing</a>
-    <a href="/docs/">Docs</a>
-    <a href="/updates/">Updates</a>
-    <a href="/install/">Install guide</a>
-    <a href="/api/">For developers</a>
+    <a href="marketplace/">Marketplace</a>
+    <a href="pricing/">Pricing</a>
+    <a href="docs/">Docs</a>
+    <a href="updates/">Updates</a>
+    <a href="install/">Install guide</a>
+    <a href="api/">For developers</a>
     <a href="https://github.com/stromplayz/FocusCaseX-Main-Web" target="_blank" rel="noopener">GitHub</a>
     <a href="${APP_LINK}" target="_blank" rel="noopener">FocusCaseX app</a>
   </div>
@@ -1008,9 +1008,9 @@
     if (!query) {
       listEl.innerHTML = `<div class="search-empty">Start typing to search ${ITEMS.length} add-ons — or jump straight in:
         <div class="tasks">
-          <a class="task" href="/marketplace/capsules/">Track my appointments ${icon("ArrowRight", 14)}</a>
-          <a class="task" href="/marketplace/templates/">Write notes faster ${icon("ArrowRight", 14)}</a>
-          <a class="task" href="/marketplace/themes/">Change the look ${icon("ArrowRight", 14)}</a>
+          <a class="task" href="marketplace/capsules/">Track my appointments ${icon("ArrowRight", 14)}</a>
+          <a class="task" href="marketplace/templates/">Write notes faster ${icon("ArrowRight", 14)}</a>
+          <a class="task" href="marketplace/themes/">Change the look ${icon("ArrowRight", 14)}</a>
         </div></div>`;
       searchResults = [];
       return;
@@ -1024,10 +1024,10 @@
       if (byCode) { location.href = itemUrl(byCode.id); return; }
       listEl.innerHTML = `<div class="search-empty">No add-on matches that. Try a shorter word — or browse a category below.
         <div class="tasks">
-          <a class="task" href="/marketplace/extensions/">Extensions ${icon("ArrowRight", 14)}</a>
-          <a class="task" href="/marketplace/capsules/">Capsules ${icon("ArrowRight", 14)}</a>
-          <a class="task" href="/marketplace/themes/">Themes ${icon("ArrowRight", 14)}</a>
-          <a class="task" href="/marketplace/templates/">Templates ${icon("ArrowRight", 14)}</a>
+          <a class="task" href="marketplace/extensions/">Extensions ${icon("ArrowRight", 14)}</a>
+          <a class="task" href="marketplace/capsules/">Capsules ${icon("ArrowRight", 14)}</a>
+          <a class="task" href="marketplace/themes/">Themes ${icon("ArrowRight", 14)}</a>
+          <a class="task" href="marketplace/templates/">Templates ${icon("ArrowRight", 14)}</a>
         </div></div>`;
       return;
     }

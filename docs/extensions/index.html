@@ -70,10 +70,10 @@
   <div class="wrap-narrow">
 
     <section class="page-head">
-      <a class="crumb" href="/docs/"><span data-icon="ArrowLeft" data-icon-size="13"></span><span>All documentation</span></a>
+      <a class="crumb" href="docs/"><span data-icon="ArrowLeft" data-icon-size="13"></span><span>All documentation</span></a>
       <div class="kicker">Documentation · Authoring</div>
       <h1>Create your own Extension</h1>
-      <p class="lede">Everything installable in FocusCaseX is described by one catalog entry plus a folder of small files — no build tools, no bundler. This page is the full authoring guide; <a href="/docs/#extensions-guide" style="color:var(--blue);font-weight:500;">the full guide</a> carries the same walkthrough in its Extensions section.</p>
+      <p class="lede">Everything installable in FocusCaseX is described by one catalog entry plus a folder of small files — no build tools, no bundler. This page is the full authoring guide; <a href="docs/#extensions-guide" style="color:var(--blue);font-weight:500;">the full guide</a> carries the same walkthrough in its Extensions section.</p>
       <p class="explain">A text editor and the <code>fcx</code> command are enough: build, test on your own machine, then submit to the marketplace — or zip the folder and ship it as one file.</p>
     </section>
 
@@ -237,7 +237,7 @@ Enable it in the app: Settings → Extensions → install by code FCX-NX338Z</di
 2 items installed
 fcx uninstall &lt;id-or-code&gt; removes one.</div>
       </div>
-      <p class="doc-lede">Install by code works too: every item's <strong>FCX-XXXXXX</strong> code is derived from its id, so once your entry is in a catalog, its code exists and <a href="/docs/#cli-market" style="color:var(--blue);font-weight:500;">resolves the same everywhere</a> — the site, the app and the CLI.</p>
+      <p class="doc-lede">Install by code works too: every item's <strong>FCX-XXXXXX</strong> code is derived from its id, so once your entry is in a catalog, its code exists and <a href="docs/#cli-market" style="color:var(--blue);font-weight:500;">resolves the same everywhere</a> — the site, the app and the CLI.</p>
       <div class="note">
         <span data-icon="Link" data-icon-size="17"></span>
         <p><b>Share the mirror with the clinic.</b> <strong>fcx serve</strong> hosts the synced cache for everyone: it prints a local URL, and a LAN address when a clinic network exists. No clinic network? The web workspace still opens as usual.</p>
@@ -253,7 +253,7 @@ fcx uninstall &lt;id-or-code&gt; removes one.</div>
           <li><span>Open a pull request — or hand the entry and files to the FocusCaseX owner, and the review takes it from there. Review fills in the marketplace metadata and marks reviewed items.</span></li>
         </ol>
       </div>
-      <p class="doc-lede">After it merges, one <strong>fcx sync</strong> picks the item up on every machine, the <a href="/marketplace/" style="color:var(--blue);font-weight:500;">marketplace pages</a> list it with its install code, and installs by code work in the app and the CLI alike. Shipping an update: bump <code>version</code> in the catalog entry and your manifest — the next install overwrites the old files.</p>
+      <p class="doc-lede">After it merges, one <strong>fcx sync</strong> picks the item up on every machine, the <a href="marketplace/" style="color:var(--blue);font-weight:500;">marketplace pages</a> list it with its install code, and installs by code work in the app and the CLI alike. Shipping an update: bump <code>version</code> in the catalog entry and your manifest — the next install overwrites the old files.</p>
     </section>
 
     <!-- SHIP AS ONE FILE -->
@@ -266,10 +266,10 @@ fcx uninstall &lt;id-or-code&gt; removes one.</div>
 
 zip the folder → hello-clinic-note.zip → rename it → hello-clinic-note.fcxext</div>
       <p class="doc-lede">One file does the naming: <code>manifest.json</code> sits at the top of the archive — the same manifest the folder already carries, with the <code>.fcxext</code> extension on the file telling the installer the kind. If the zip was made with right-click → compress, everything usually lands in one wrapper folder, like <code>hello-clinic-note/manifest.json</code>; when every file shares that single wrapper, the installer strips it automatically and the pack installs flat. Both store and deflate compression read fine, so any zip tool works. Pack support is built into <code>fcx install</code> in FocusCaseX 3.1.0.</p>
-      <p class="doc-lede">Installing is the one command: <code>fcx install hello-clinic-note.fcxext</code> installs straight from the file itself. The files land in the workspace folder for their kind, next to anything installed from the marketplace; the install shows up in <strong>fcx install list</strong> like any other, and <strong>fcx uninstall</strong> removes it the same way. Every other kind travels the same recipe — <code>.fcxtheme</code>, <code>.fcxcapsule</code>, <code>.fcxwb</code>, <code>.fcxtemplate</code>, <code>.fcxsnippet</code> — and the full pack-format specification, every manifest field included, lives at <a href="/docs/#packs" style="color:var(--blue);font-weight:500;">one-file packs</a> in the full guide, with the install shown as a demo under <a href="/docs/#cli-pack" style="color:var(--blue);font-weight:500;">the CLI's own pack section</a>.</p>
+      <p class="doc-lede">Installing is the one command: <code>fcx install hello-clinic-note.fcxext</code> installs straight from the file itself. The files land in the workspace folder for their kind, next to anything installed from the marketplace; the install shows up in <strong>fcx install list</strong> like any other, and <strong>fcx uninstall</strong> removes it the same way. Every other kind travels the same recipe — <code>.fcxtheme</code>, <code>.fcxcapsule</code>, <code>.fcxwb</code>, <code>.fcxtemplate</code>, <code>.fcxsnippet</code> — and the full pack-format specification, every manifest field included, lives at <a href="docs/#packs" style="color:var(--blue);font-weight:500;">one-file packs</a> in the full guide, with the install shown as a demo under <a href="docs/#cli-pack" style="color:var(--blue);font-weight:500;">the CLI's own pack section</a>.</p>
       <div class="note">
         <span data-icon="Link" data-icon-size="17"></span>
-        <p><b><a href="/docs/#cli-market">Two copies, one code.</a></b> The command prints an <strong>FCX-XXXXXX</strong> install code for the pack — enter it in the app under <strong>Settings → Extensions → install by code</strong> and the identical item is enabled there. The pack and the marketplace install of the same id are the same item, so the printed code matches the one on the marketplace page too.</p>
+        <p><b><a href="docs/#cli-market">Two copies, one code.</a></b> The command prints an <strong>FCX-XXXXXX</strong> install code for the pack — enter it in the app under <strong>Settings → Extensions → install by code</strong> and the identical item is enabled there. The pack and the marketplace install of the same id are the same item, so the printed code matches the one on the marketplace page too.</p>
       </div>
     </section>
 
@@ -278,19 +278,19 @@ zip the folder → hello-clinic-note.zip → rename it → hello-clinic-note.fcx
       <div class="kicker">Keep reading</div>
       <h2 style="margin-bottom: 6px;">Where next</h2>
       <div class="entries" style="margin-top: 20px;">
-        <a class="entry" href="/docs/">
+        <a class="entry" href="docs/">
           <span class="tile"><span data-icon="Workflow" data-icon-size="19"></span></span>
           <h3>The full guide</h3>
           <p>Everything on one page — the app, every fcx command, one-file packs, WorkBenches, security and the FAQ.</p>
           <span class="go">Open<span data-icon="ArrowRight" data-icon-size="15"></span></span>
         </a>
-        <a class="entry" href="/docs/cli/">
+        <a class="entry" href="docs/cli/">
           <span class="tile"><span data-icon="Terminal" data-icon-size="19"></span></span>
           <h3>FCX CLI</h3>
           <p>Every <b>fcx</b> command in one place — sync, install and serve are the ones this guide uses.</p>
           <span class="go">Open<span data-icon="ArrowRight" data-icon-size="15"></span></span>
         </a>
-        <a class="entry" href="/marketplace/">
+        <a class="entry" href="marketplace/">
           <span class="tile"><span data-icon="LayoutGrid" data-icon-size="19"></span></span>
           <h3>Browse the marketplace</h3>
           <p>Every published item, with live previews — the shape your own entry joins.</p>
@@ -327,10 +327,10 @@ zip the folder → hello-clinic-note.zip → rename it → hello-clinic-note.fcx
           '<a class="brand" href="/">' + FCX.icon("Stethoscope", 20) + '<span>FocusCaseX</span></a>' +
           '<nav class="nav">' +
           '<a href="/">Overview</a>' +
-          '<a href="/marketplace/">Marketplace</a>' +
-          '<a href="/pricing/">Pricing</a>' +
-          '<a href="/docs/">Docs</a>' +
-          '<a href="/updates/">Updates</a>' +
+          '<a href="marketplace/">Marketplace</a>' +
+          '<a href="pricing/">Pricing</a>' +
+          '<a href="docs/">Docs</a>' +
+          '<a href="updates/">Updates</a>' +
           '</nav></div></div>';
       }
       if (footer && !footer.firstChild) {
@@ -338,7 +338,7 @@ zip the folder → hello-clinic-note.zip → rename it → hello-clinic-note.fcx
           '<div class="foot"><div class="wrap foot-inner">' +
           '<div><div class="foot-brand">' + FCX.icon("Stethoscope", 17) + ' FocusCaseX</div>' +
           '<div class="foot-status">FocusCaseX documentation · maintained by CaseX Labs</div></div>' +
-          '<div class="foot-links"><a href="/docs/">Documentation</a><a href="/docs/extensions/">Extensions</a><a href="/updates/">Updates</a><a href="/install/">Install guide</a></div>' +
+          '<div class="foot-links"><a href="docs/">Documentation</a><a href="docs/extensions/">Extensions</a><a href="updates/">Updates</a><a href="install/">Install guide</a></div>' +
           '</div></div>';
       }
       FCX.wireCopyButtons(document);

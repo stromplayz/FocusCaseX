@@ -1,6 +1,6 @@
 {
   "schema": "fcx.market.registry.v1",
-  "generatedAt": "2026-12-01T17:00:59.749Z",
+  "generatedAt": "2026-12-01T17:21:45.457Z",
   "coreVersion": "2.2.4",
   "app": {
     "name": "FocusCaseX",

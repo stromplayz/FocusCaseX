@@ -90,11 +90,11 @@
   <div class="wrap-narrow">
 
     <section class="page-head">
-      <a class="crumb" href="/docs/"><span data-icon="ArrowLeft" data-icon-size="13"></span><span>All documentation</span></a>
+      <a class="crumb" href="docs/"><span data-icon="ArrowLeft" data-icon-size="13"></span><span>All documentation</span></a>
       <div class="kicker">Documentation</div>
       <h1>Licences, devices &amp; codes</h1>
       <p class="lede">Every device runs FocusCaseX under a licence, and every licence is a code — <strong>FCX-XXXXXX</strong> — bound to one email, with the clinic owner issuing a code per device. This page covers what activation does, what it sends, how trusted devices stay current, and how codes are issued and revoked.</p>
-      <p class="explain">Written for clinic owners and their teams on Android, and anyone running the FCX CLI. The one-page guide keeps a short recap in its <a href="/docs/#security">security section</a>; for the install itself, see the <a href="/install/">install guide</a>.</p>
+      <p class="explain">Written for clinic owners and their teams on Android, and anyone running the FCX CLI. The one-page guide keeps a short recap in its <a href="docs/#security">security section</a>; for the install itself, see the <a href="install/">install guide</a>.</p>
     </section>
 
     <!-- 1. WHY A LICENCE BINDS TO A DEVICE -->
@@ -113,7 +113,7 @@
       <p class="doc-lede">Activation happens once per device, and it is the same five steps on every phone, whether the clinic has one device or six. The owner issues a code for each device as it joins — for a phone added later, that can be the existing code or a fresh one, whichever is easier to hand over.</p>
       <div class="cli-band">
         <ol class="steps">
-          <li><span>Install the app — the <a href="/install/">install guide</a> links the latest Android build.</span></li>
+          <li><span>Install the app — the <a href="install/">install guide</a> links the latest Android build.</span></li>
           <li><span>Open it and sign in with your licence email and password — the email the licence was issued against.</span></li>
           <li><span>Enter the <strong>FCX-XXXXXX</strong> code issued for this device.</span></li>
           <li><span>The device registers — it reports its hardware details, is added to the licence record, and the workspace opens.</span></li>
@@ -124,7 +124,7 @@
         <span data-icon="Info" data-icon-size="17"></span>
         <p><b>The code is a first-launch thing.</b> A device asks once; from then on it is trusted and never asks again. A different device always asks for a code of its own, and a revoked device asks again at its next launch.</p>
       </div>
-      <p class="doc-lede">If the code is refused at step three, the likely causes come in order: a typo (codes are exact — paste rather than retype), a code issued for a different licence email, or a device limit that is already full. A full limit has a specific fix, described under <a href="#trusted-devices">Trusted devices</a> below. New to the app? The full guide's <a href="/docs/#quickstart">quickstart</a> walks a first device from box to workspace.</p>
+      <p class="doc-lede">If the code is refused at step three, the likely causes come in order: a typo (codes are exact — paste rather than retype), a code issued for a different licence email, or a device limit that is already full. A full limit has a specific fix, described under <a href="#trusted-devices">Trusted devices</a> below. New to the app? The full guide's <a href="docs/#quickstart">quickstart</a> walks a first device from box to workspace.</p>
     </section>
 
     <!-- 3. WHAT THE APP READS FROM YOUR DEVICE -->
@@ -183,7 +183,7 @@
       <h2 style="margin-bottom: 6px;">Staying current</h2>
       <p class="doc-lede">A trusted device re-checks its licence on a schedule. The check-in sends the same hardware identity activation sent — nothing more — and its whole job is to keep the owner's admin Devices page showing the machine as current. Daily work never waits on it: a trusted device keeps working with or without a connection at that moment.</p>
       <p class="doc-lede">The re-check runs while you are signed in and stops on sign-out; signing in again starts it again. It needs nothing from you — no code, no prompts — and signing out is a local step only: it stops the check-in but does not free the device's slot. Slots are freed by the owner, by revoking on the admin Devices page.</p>
-      <p class="doc-lede">On the CLI the check-in is its own small job: <strong>fcx alive start</strong> starts it, <strong>fcx alive status</strong> shows whether it is running, and <strong>fcx alive stop</strong> stops it. How often it runs is a CLI setting — anywhere from 5 to 1440 minutes, ten by default — changed with <strong>fcx config</strong> or with <strong>--interval</strong> when the check-in starts. The <a href="/docs/cli/">FCX CLI page</a> lists the commands in full.</p>
+      <p class="doc-lede">On the CLI the check-in is its own small job: <strong>fcx alive start</strong> starts it, <strong>fcx alive status</strong> shows whether it is running, and <strong>fcx alive stop</strong> stops it. How often it runs is a CLI setting — anywhere from 5 to 1440 minutes, ten by default — changed with <strong>fcx config</strong> or with <strong>--interval</strong> when the check-in starts. The <a href="docs/cli/">FCX CLI page</a> lists the commands in full.</p>
     </section>
 
     <!-- 6. ACTIVATE THE CLI -->
@@ -209,14 +209,14 @@
           <li><span>Run <strong>fcx status</strong> — it prints the licence email, how many of the device limit are in use, and whether the approval is current.</span></li>
         </ol>
       </div>
-      <p class="doc-lede">Trusted machines never re-enter a code: running <strong>fcx login</strong> again re-verifies the licence instead of asking. The full guide's <a href="/docs/#cli-account">account section</a> covers the six account commands — including <strong>fcx device</strong>, which prints the same view of this machine the owner has on the admin Devices page — and everything else the CLI does, from the marketplace to hosting on the clinic LAN, is documented on the <a href="/docs/cli/">FCX CLI page</a>.</p>
+      <p class="doc-lede">Trusted machines never re-enter a code: running <strong>fcx login</strong> again re-verifies the licence instead of asking. The full guide's <a href="docs/#cli-account">account section</a> covers the six account commands — including <strong>fcx device</strong>, which prints the same view of this machine the owner has on the admin Devices page — and everything else the CLI does, from the marketplace to hosting on the clinic LAN, is documented on the <a href="docs/cli/">FCX CLI page</a>.</p>
     </section>
 
     <!-- 7. QUESTIONS -->
     <section class="section" id="questions" aria-label="Questions" style="padding-top: 0;">
       <div class="kicker">FAQ</div>
       <h2 style="margin-bottom: 6px;">Questions</h2>
-      <p class="doc-lede">The questions that come up most, with short answers. The <a href="/updates/">Updates</a> collects the licence and data questions in one place, and FocusCaseX support answers licence mail directly.</p>
+      <p class="doc-lede">The questions that come up most, with short answers. The <a href="updates/">Updates</a> collects the licence and data questions in one place, and FocusCaseX support answers licence mail directly.</p>
       <div class="cli-ref-scroll">
         <table class="cli-ref faq">
           <thead>
@@ -242,25 +242,25 @@
       <div class="kicker">Keep reading</div>
       <h2 style="margin-bottom: 6px;">Where next</h2>
       <div class="entries" style="margin-top: 20px;">
-        <a class="entry" href="/docs/getting-started/">
+        <a class="entry" href="docs/getting-started/">
           <span class="tile"><span data-icon="BookOpen" data-icon-size="19"></span></span>
           <h3>Getting started</h3>
           <p>New to FocusCaseX? Install the app, sign in and take the workspace tour.</p>
           <span class="go">Open<span data-icon="ArrowRight" data-icon-size="15"></span></span>
         </a>
-        <a class="entry" href="/docs/#troubleshooting">
+        <a class="entry" href="docs/#troubleshooting">
           <span class="tile"><span data-icon="CircleHelp" data-icon-size="19"></span></span>
           <h3>Questions, in the guide</h3>
           <p>Plain answers on licences, devices, offline use and updates — in the full guide.</p>
           <span class="go">Open<span data-icon="ArrowRight" data-icon-size="15"></span></span>
         </a>
-        <a class="entry" href="/docs/cli/">
+        <a class="entry" href="docs/cli/">
           <span class="tile"><span data-icon="Terminal" data-icon-size="19"></span></span>
           <h3>FCX CLI</h3>
           <p>Install the marketplace anywhere with npm and host it on your own machine — every <b>fcx</b> command, in one place.</p>
           <span class="go">Open<span data-icon="ArrowRight" data-icon-size="15"></span></span>
         </a>
-        <a class="entry" href="/install/">
+        <a class="entry" href="install/">
           <span class="tile"><span data-icon="Download" data-icon-size="19"></span></span>
           <h3>Install guide</h3>
           <p>The latest Android build and the CLI, next to the install codes they ask for.</p>
@@ -296,10 +296,10 @@
           '<a class="brand" href="/">' + FCX.icon("Stethoscope", 20) + '<span>FocusCaseX</span></a>' +
           '<nav class="nav">' +
           '<a href="/">Overview</a>' +
-          '<a href="/marketplace/">Marketplace</a>' +
-          '<a href="/pricing/">Pricing</a>' +
-          '<a href="/docs/">Docs</a>' +
-          '<a href="/updates/">Updates</a>' +
+          '<a href="marketplace/">Marketplace</a>' +
+          '<a href="pricing/">Pricing</a>' +
+          '<a href="docs/">Docs</a>' +
+          '<a href="updates/">Updates</a>' +
           '</nav></div></div>';
       }
       if (footer && !footer.firstChild) {
@@ -307,7 +307,7 @@
           '<div class="foot"><div class="wrap foot-inner">' +
           '<div><div class="foot-brand">' + FCX.icon("Stethoscope", 17) + ' FocusCaseX</div>' +
           '<div class="foot-status">FocusCaseX documentation · maintained by CaseX Labs</div></div>' +
-          '<div class="foot-links"><a href="/docs/">Documentation</a><a href="/docs/cli/">FCX CLI</a><a href="/updates/">Updates</a><a href="/install/">Install guide</a></div>' +
+          '<div class="foot-links"><a href="docs/">Documentation</a><a href="docs/cli/">FCX CLI</a><a href="updates/">Updates</a><a href="install/">Install guide</a></div>' +
           '</div></div>';
       }
       FCX.wireCopyButtons(document);

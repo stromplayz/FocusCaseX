@@ -184,7 +184,7 @@
             <a class="chip-l" href="#cli-reference">Every command</a>
             <a class="chip-l" href="#packs">Pack formats</a>
             <a class="chip-l" href="#extensions-guide">Build an Extension</a>
-            <a class="chip-l" href="/updates/">News &amp; updates</a>
+            <a class="chip-l" href="updates/">News &amp; updates</a>
           </div>
           <div class="docs-hero-meta">24 sections · 25 commands · app v2.9.0 · CLI v3.1</div>
         </div>
@@ -244,9 +244,9 @@
             <a href="#links">24. The whole map</a>
           </nav>
         </details>
-        <a class="toc-back" href="/install/"><span data-icon="ArrowLeft" data-icon-size="13"></span><span>Install guide</span></a>
-        <a class="toc-back" href="/updates/"><span data-icon="Sparkle" data-icon-size="13"></span><span>News &amp; updates</span></a>
-        <a class="toc-back" href="/marketplace/"><span data-icon="ArrowLeft" data-icon-size="13"></span><span>Marketplace</span></a>
+        <a class="toc-back" href="install/"><span data-icon="ArrowLeft" data-icon-size="13"></span><span>Install guide</span></a>
+        <a class="toc-back" href="updates/"><span data-icon="Sparkle" data-icon-size="13"></span><span>News &amp; updates</span></a>
+        <a class="toc-back" href="marketplace/"><span data-icon="ArrowLeft" data-icon-size="13"></span><span>Marketplace</span></a>
       </aside>
 
       <!-- FLOWING GUIDE -->
@@ -319,7 +319,7 @@
 
   <div class="cli-band">
     <ol class="steps">
-      <li><span><strong>Open FocusCaseX.</strong> Three ways in, and every one opens the same clinic. The web workspace opens in any browser at <a href="https://focuscasex.vercel.app" target="_blank" rel="noopener" style="color:var(--blue);font-weight:500;">focuscasex.vercel.app</a> — nothing to install first. Phones and tablets use the Android app instead: the <a href="/install/" style="color:var(--blue);font-weight:500;">install guide</a> links the latest APK — download it to the device, allow the install when Android asks, and open FocusCaseX from your app list. Computers can also install the FCX CLI, covered under <a href="#cli-install" style="color:var(--blue);font-weight:500;">Install the CLI</a>.</span></li>
+      <li><span><strong>Open FocusCaseX.</strong> Three ways in, and every one opens the same clinic. The web workspace opens in any browser at <a href="https://focuscasex.vercel.app" target="_blank" rel="noopener" style="color:var(--blue);font-weight:500;">focuscasex.vercel.app</a> — nothing to install first. Phones and tablets use the Android app instead: the <a href="install/" style="color:var(--blue);font-weight:500;">install guide</a> links the latest APK — download it to the device, allow the install when Android asks, and open FocusCaseX from your app list. Computers can also install the FCX CLI, covered under <a href="#cli-install" style="color:var(--blue);font-weight:500;">Install the CLI</a>.</span></li>
       <li><span><strong>Sign in.</strong> Enter your licence email and password — the account your licence runs on. Tick <strong>Keep me signed in</strong> and the next visit skips the sign-in form.</span></li>
       <li><span><strong>Activate the device, once.</strong> A device the licence has not met yet asks for the <strong>FCX-XXXXXX</strong> code from your licence email. Type it once — the device is remembered from then on. It becomes a trusted device under your licence, and trusted devices never ask again.</span></li>
       <li><span><strong>Register your first patient.</strong> Open the Patients board and tap register. The patient file creates itself, and the MR number creates itself with it — there is no numbering scheme to invent and nothing to set up first.</span></li>
@@ -334,7 +334,7 @@
     <p><b>Sharing with the front desk.</b> When your clinic has its own network, the workspace can be shared across it — the guide's clinic-network section shows how, with the <a href="#cli-web" style="color:var(--blue);font-weight:500;">fcx open</a> command opening the same clinic for every computer on that network. No clinic network? Nothing changes: the web app still opens as usual, and everyone signs in from wherever they are.</p>
   </div>
 
-  <p class="doc-lede">Deeper detail lives on <a href="/docs/getting-started/" style="color:var(--blue);font-weight:500;">the Getting started page</a> — the requirements, the activation screen in full, and uninstalling. Plain-language questions — where records live, what happens offline, who sees what — have short answers in the <a href="#troubleshooting" style="color:var(--blue);font-weight:500;">troubleshooting section</a> of this guide.</p>
+  <p class="doc-lede">Deeper detail lives on <a href="docs/getting-started/" style="color:var(--blue);font-weight:500;">the Getting started page</a> — the requirements, the activation screen in full, and uninstalling. Plain-language questions — where records live, what happens offline, who sees what — have short answers in the <a href="#troubleshooting" style="color:var(--blue);font-weight:500;">troubleshooting section</a> of this guide.</p>
 </section>
 
         <!-- 03-tour -->
@@ -347,7 +347,7 @@
     <li><span data-icon="CalendarDays" data-icon-size="15"></span><span><strong>Today board.</strong> The day at a glance: appointments, walk-ins and recalls due, with the day's totals on top. The Today's patients capsule reads the book as triage chips and patient rows, so the front desk and the chair see the same queue.</span></li>
     <li><span data-icon="Users" data-icon-size="15"></span><span><strong>Patients.</strong> Register a patient once — the file and MR number follow them across every visit. The Patient header capsule resolves identity and recall status from the file, Visit history lists every stored visit newest first, and the Patient directory board adds one-tap register, book and call with live counts of patients seen today and recalls overdue.</span></li>
     <li><span data-icon="Eye" data-icon-size="15"></span><span><strong>Examination flow.</strong> The Examination workup capsule runs the full clinical flow with both eyes side by side — history and vitals, objective and subjective refraction, motility and binocular vision, adnexa, tear film, anterior segment, IOP and gonioscopy, posterior segment and special tests, out to a plan with medications, procedures and a fee. Beside it sit the Visual fields board for reliability and MD/PSD progression, the IOP watch board for target-versus-current pressure, and the CL fitting log for contact-lens trials, parameters and next review. The Essential Diagrams Extension adds labeled anterior-segment and fundus diagrams for OD and OS straight into the exam note — see <a href="#extensions-guide" style="color:var(--blue);font-weight:500;">Extensions</a>.</span></li>
-    <li><span data-icon="FileText" data-icon-size="15"></span><span><strong>Notes.</strong> Every clinical page is a plain markdown file — readable, printable, yours. Drop in a template and the page becomes a usable note: Refraction note, Glaucoma workup, Visual field follow-up, Cataract pre-op sheet, Contact lens fitting and CL aftercare &amp; progress are all in the <a href="/marketplace/" style="color:var(--blue);font-weight:500;">marketplace</a>.</span></li>
+    <li><span data-icon="FileText" data-icon-size="15"></span><span><strong>Notes.</strong> Every clinical page is a plain markdown file — readable, printable, yours. Drop in a template and the page becomes a usable note: Refraction note, Glaucoma workup, Visual field follow-up, Cataract pre-op sheet, Contact lens fitting and CL aftercare &amp; progress are all in the <a href="marketplace/" style="color:var(--blue);font-weight:500;">marketplace</a>.</span></li>
     <li><span data-icon="Stethoscope" data-icon-size="15"></span><span><strong>Rx pad and letters.</strong> The Spectacle Rx pad template prints a clean prescription from the exam values, and the Referral letter and Medical necessity letter templates draft the paperwork a surgeon or an insurer expects. The Referral Composer Extension prefills the referral from the active chart, and Quick Phrases expands chairside shorthand with patient variables.</span></li>
     <li><span data-icon="Bell" data-icon-size="15"></span><span><strong>Appointments and recalls.</strong> The Appointment board is the front-desk day book: booking and rescheduling, walk-ins, no-shows, payment chips and day, week and month views — slots never lock. The Recall board computes overdue follow-ups from visit advice, and the Recall Campaigns Extension turns an overdue list into a finished outreach campaign, with the Recall letter template ready to print.</span></li>
     <li><span data-icon="Package" data-icon-size="15"></span><span><strong>Dispensing and orders.</strong> Frames, lenses and lab jobs move through the Lab job board from promised date to pickup, and the Purchase orders board follows every supplier order from draft to paid. The Dispensing &amp; order template keeps the spectacle order with the patient's chart.</span></li>
@@ -361,8 +361,8 @@
 
   <div class="guide-sub">
     <h3>Boards you can add</h3>
-    <p><strong>Capsules</strong> are ready-made boards you drop into any page — paste a two-line block and a live board renders, reading your own records. The catalog carries 28 of them, from the Today's patients and Examination workup boards down to single patient blocks like the Vitals panel and Visit history. What a capsule is and how to place one is covered under <a href="#capsules" style="color:var(--blue);font-weight:500;">capsules</a>, and the full set is browsable in the <a href="/marketplace/capsules/" style="color:var(--blue);font-weight:500;">capsule marketplace</a>.</p>
-    <p><strong>Extensions</strong> add whole features rather than single boards: Optomize runs the optometry EMR suite and stores follow-up visits as compact deltas, so only the values that changed since the last visit are written; Recall Campaigns, Stock Alerter, Day Sheet, Referral Composer and Quick Phrases each own one job. Installing and managing them is covered under <a href="#extensions-guide" style="color:var(--blue);font-weight:500;">Extensions</a>, and the catalog lives in the <a href="/marketplace/extensions/" style="color:var(--blue);font-weight:500;">Extensions marketplace</a>.</p>
+    <p><strong>Capsules</strong> are ready-made boards you drop into any page — paste a two-line block and a live board renders, reading your own records. The catalog carries 28 of them, from the Today's patients and Examination workup boards down to single patient blocks like the Vitals panel and Visit history. What a capsule is and how to place one is covered under <a href="#capsules" style="color:var(--blue);font-weight:500;">capsules</a>, and the full set is browsable in the <a href="marketplace/capsules/" style="color:var(--blue);font-weight:500;">capsule marketplace</a>.</p>
+    <p><strong>Extensions</strong> add whole features rather than single boards: Optomize runs the optometry EMR suite and stores follow-up visits as compact deltas, so only the values that changed since the last visit are written; Recall Campaigns, Stock Alerter, Day Sheet, Referral Composer and Quick Phrases each own one job. Installing and managing them is covered under <a href="#extensions-guide" style="color:var(--blue);font-weight:500;">Extensions</a>, and the catalog lives in the <a href="marketplace/extensions/" style="color:var(--blue);font-weight:500;">Extensions marketplace</a>.</p>
     <p><strong>A WorkBench</strong> configures the whole setup at once — one install of a complete EMR. The Solo Optometrist WorkBench applies 10 Extensions, 28 capsules, 13 templates, 7 snippets and the Solo Optometry theme to a fresh clinic in a single step; how it works is under <a href="#workbenches" style="color:var(--blue);font-weight:500;">WorkBenches</a>.</p>
   </div>
 
@@ -380,7 +380,7 @@
 
   <div class="guide-sub">
     <h3>Put it on the device</h3>
-    <p>Three steps, straight from the <a href="/install/" style="color:var(--blue);font-weight:500;">install guide</a> — that page is also where the download lives:</p>
+    <p>Three steps, straight from the <a href="install/" style="color:var(--blue);font-weight:500;">install guide</a> — that page is also where the download lives:</p>
     <div class="cli-band">
       <ol class="steps">
         <li><span><strong>Download the build.</strong> Download the latest FocusCaseX build — the FocusCaseX v2.9.0 APK — to the device.</span></li>
@@ -411,7 +411,7 @@
         <tr><th scope="col">Question</th><th scope="col">Answer</th></tr>
       </thead>
       <tbody>
-        <tr><td>Where do I get it?</td><td>From the <a href="/install/" style="color:var(--blue);font-weight:500;">install guide</a> — it links the latest FocusCaseX build, the v2.9.0 APK, to download straight onto the device.</td></tr>
+        <tr><td>Where do I get it?</td><td>From the <a href="install/" style="color:var(--blue);font-weight:500;">install guide</a> — it links the latest FocusCaseX build, the v2.9.0 APK, to download straight onto the device.</td></tr>
         <tr><td>Does it need the internet?</td><td>Only once — the licence check when the device first activates; everything day to day runs offline after that.</td></tr>
         <tr><td>How do I update it?</td><td>The app checks for updates on its own and tells you inside the app when one is ready — you confirm and it updates.</td></tr>
         <tr><td>Can I share it with the front desk?</td><td>Yes — with your own clinic network, <strong>fcx open</strong> and <strong>fcx serve</strong> on a computer share the workspace and the marketplace across it, so the front desk opens the same clinic — the guide's <a href="#cli-web" style="color:var(--blue);font-weight:500;">clinic-network section</a> shows how; with no clinic network, the web workspace opens as usual.</td></tr>
@@ -510,7 +510,7 @@ OK    You're up to date — focuscasex 3.1.0 is the registry's current release.<
 <section class="guide-sec" id="cli-setup" aria-label="The setup wizard">
   <div class="kicker">One command, four steps</div>
   <h2 style="margin-bottom: 6px;">The setup wizard</h2>
-  <p class="doc-lede">Once the <a href="#cli-install" style="color:var(--blue);font-weight:500;">CLI is installed</a>, one command gets a computer ready for its first clinic day: <code>fcx setup</code>. The wizard walks through four short steps, asks every question in plain English, and finishes with a summary checklist so you can see at a glance what was chosen. Arrow keys move between the choices and enter picks one. Two of the steps can be skipped, so the run can be as full or as light as the day allows. The commands that come after it — signing in, browsing, installing — have their own sections on the <a href="/docs/cli/" style="color:var(--blue);font-weight:500;">CLI page</a>.</p>
+  <p class="doc-lede">Once the <a href="#cli-install" style="color:var(--blue);font-weight:500;">CLI is installed</a>, one command gets a computer ready for its first clinic day: <code>fcx setup</code>. The wizard walks through four short steps, asks every question in plain English, and finishes with a summary checklist so you can see at a glance what was chosen. Arrow keys move between the choices and enter picks one. Two of the steps can be skipped, so the run can be as full or as light as the day allows. The commands that come after it — signing in, browsing, installing — have their own sections on the <a href="docs/cli/" style="color:var(--blue);font-weight:500;">CLI page</a>.</p>
 
   <div class="guide-sub">
     <h3>The four steps</h3>
@@ -599,7 +599,7 @@ Options:
 <section class="guide-sec" id="cli-account" aria-label="Account and licence">
   <div class="kicker">Sign in, check, move on</div>
   <h2 style="margin-bottom: 6px;">Account and licence</h2>
-  <p class="doc-lede">Five commands look after the licence on a clinic machine: sign in, check where you stand, print the device card, see who is signed in, and sign out. All five speak plain English and finish in seconds. The licence itself stays in the clinic's hands: the owner issues the codes, sees every device on the <a href="/docs/security/" style="color:var(--blue);font-weight:500;">admin Devices page</a>, and revokes a machine the day it retires.</p>
+  <p class="doc-lede">Five commands look after the licence on a clinic machine: sign in, check where you stand, print the device card, see who is signed in, and sign out. All five speak plain English and finish in seconds. The licence itself stays in the clinic's hands: the owner issues the codes, sees every device on the <a href="docs/security/" style="color:var(--blue);font-weight:500;">admin Devices page</a>, and revokes a machine the day it retires.</p>
 
   <div class="guide-sub">
     <h3>Sign in with fcx login</h3>
@@ -669,17 +669,17 @@ Options:
 
   <div class="note">
     <span data-icon="ShieldCheck" data-icon-size="17"></span>
-    <p><b>Device limit reached?</b> The owner frees a slot on the admin Devices page by revoking a retired machine, and a fresh code then activates the new one. Password resets happen on the licence, by the owner — the device itself needs no change. Both are covered under <a href="#security" style="color:var(--blue);font-weight:500;">Security and privacy</a>, and the plain-language page <a href="/docs/security/" style="color:var(--blue);font-weight:500;">Licences, devices &amp; codes</a> walks them step by step.</p>
+    <p><b>Device limit reached?</b> The owner frees a slot on the admin Devices page by revoking a retired machine, and a fresh code then activates the new one. Password resets happen on the licence, by the owner — the device itself needs no change. Both are covered under <a href="#security" style="color:var(--blue);font-weight:500;">Security and privacy</a>, and the plain-language page <a href="docs/security/" style="color:var(--blue);font-weight:500;">Licences, devices &amp; codes</a> walks them step by step.</p>
   </div>
 
-  <p class="doc-lede">Flags and exit codes for every command are listed in the <a href="#cli-reference" style="color:var(--blue);font-weight:500;">command reference</a>, and the CLI guide at <a href="/docs/cli/" style="color:var(--blue);font-weight:500;">/docs/cli/</a> gathers the account, setup and marketplace pages in one place.</p>
+  <p class="doc-lede">Flags and exit codes for every command are listed in the <a href="#cli-reference" style="color:var(--blue);font-weight:500;">command reference</a>, and the CLI guide at <a href="docs/cli/" style="color:var(--blue);font-weight:500;">/docs/cli/</a> gathers the account, setup and marketplace pages in one place.</p>
 </section>
 
         <!-- 08-cli-market -->
 <section class="guide-sec" id="cli-market" aria-label="Marketplace and catalog">
   <div class="kicker">Browse, install, remove</div>
   <h2 style="margin-bottom: 6px;">Marketplace and catalog</h2>
-  <p class="doc-lede">The marketplace is one catalog with two front doors: the browser at <a href="/marketplace/" style="color:var(--blue);font-weight:500;">the marketplace site</a> and, on any computer with the <code>fcx</code> command (set up first under <a href="#cli-install" style="color:var(--blue);font-weight:500;">Install the CLI</a>), the terminal. Every item — Extensions, capsules, themes, templates, snippets and WorkBench bundles — carries its own <strong>FCX-XXXXXX</strong> install code, and the same code works in both places. This section covers the terminal side: browsing the storefront, installing by code, checking what the machine carries and removing what the clinic no longer needs.</p>
+  <p class="doc-lede">The marketplace is one catalog with two front doors: the browser at <a href="marketplace/" style="color:var(--blue);font-weight:500;">the marketplace site</a> and, on any computer with the <code>fcx</code> command (set up first under <a href="#cli-install" style="color:var(--blue);font-weight:500;">Install the CLI</a>), the terminal. Every item — Extensions, capsules, themes, templates, snippets and WorkBench bundles — carries its own <strong>FCX-XXXXXX</strong> install code, and the same code works in both places. This section covers the terminal side: browsing the storefront, installing by code, checking what the machine carries and removing what the clinic no longer needs.</p>
 
   <div class="guide-sub">
     <h3>The storefront in the terminal — fcx marketplace</h3>
@@ -783,7 +783,7 @@ fcx uninstall &lt;id-or-code&gt; removes one.</div>
     </table>
   </div>
 
-  <p class="doc-lede">Every flag and the machine-readable outputs are listed on the <a href="#cli-reference" style="color:var(--blue);font-weight:500;">CLI reference</a>. The app side — browsing, installing and managing Extensions from Settings — is under <a href="#extensions-guide" style="color:var(--blue);font-weight:500;">Extensions in the app</a>, with its own page at <a href="/docs/extensions/" style="color:var(--blue);font-weight:500;">the Extensions guide</a>, and the same catalog is browsable in the browser at <a href="/marketplace/" style="color:var(--blue);font-weight:500;">the marketplace</a>.</p>
+  <p class="doc-lede">Every flag and the machine-readable outputs are listed on the <a href="#cli-reference" style="color:var(--blue);font-weight:500;">CLI reference</a>. The app side — browsing, installing and managing Extensions from Settings — is under <a href="#extensions-guide" style="color:var(--blue);font-weight:500;">Extensions in the app</a>, with its own page at <a href="docs/extensions/" style="color:var(--blue);font-weight:500;">the Extensions guide</a>, and the same catalog is browsable in the browser at <a href="marketplace/" style="color:var(--blue);font-weight:500;">the marketplace</a>.</p>
 </section>
 
         <!-- 09-cli-packs -->
@@ -869,7 +869,7 @@ Enable it in the app: Settings → Marketplace → install by code FCX-XKPJSD</d
     <p><b>Packs pair with the app.</b> On phones and tablets a received pack loads straight from the file too — the <a href="#android" style="color:var(--blue);font-weight:500;">Android guide</a> shows the flow. The full pack-format specification, every manifest field included, lives at <a href="#packs" style="color:var(--blue);font-weight:500;">one-file packs</a>.</p>
   </div>
 
-  <p class="doc-lede">Authoring guides for the things packs carry live on their own pages: <a href="/docs/extensions/" style="color:var(--blue);font-weight:500;">Extensions</a> and <a href="/docs/workbenches/" style="color:var(--blue);font-weight:500;">WorkBenches</a>.</p>
+  <p class="doc-lede">Authoring guides for the things packs carry live on their own pages: <a href="docs/extensions/" style="color:var(--blue);font-weight:500;">Extensions</a> and <a href="docs/workbenches/" style="color:var(--blue);font-weight:500;">WorkBenches</a>.</p>
 </section>
 
         <!-- 10-cli-workbench -->
@@ -880,7 +880,7 @@ Enable it in the app: Settings → Marketplace → install by code FCX-XKPJSD</d
 
   <div class="guide-sub">
     <h3>What a WorkBench is</h3>
-    <p class="doc-lede">One install, one clinic. A WorkBench gathers the Extensions, capsules, theme, templates, snippets and starter pages a working practice needs, plus starter settings for the editor and appearance. Instead of installing pieces one at a time, you install the bundle and the workspace is configured in a single step. The published bundle for one-chair practices is the Solo Optometrist WorkBench — browse it at <a href="/marketplace/workbench/" style="color:var(--blue);font-weight:500;">the WorkBench marketplace page</a>, and the walkthrough for building and saving your own is at <a href="#workbenches" style="color:var(--blue);font-weight:500;">WorkBenches</a>.</p>
+    <p class="doc-lede">One install, one clinic. A WorkBench gathers the Extensions, capsules, theme, templates, snippets and starter pages a working practice needs, plus starter settings for the editor and appearance. Instead of installing pieces one at a time, you install the bundle and the workspace is configured in a single step. The published bundle for one-chair practices is the Solo Optometrist WorkBench — browse it at <a href="marketplace/workbench/" style="color:var(--blue);font-weight:500;">the WorkBench marketplace page</a>, and the walkthrough for building and saving your own is at <a href="#workbenches" style="color:var(--blue);font-weight:500;">WorkBenches</a>.</p>
   </div>
 
   <div class="guide-sub">
@@ -1010,7 +1010,7 @@ Local workspace stopped.</div>
     <p><b>"The local web only works on a Wi-Fi" is a myth.</b> It works with no network at all — the page is served by the machine itself, and the internet is only ever asked for a bundle that is not cached yet or a catalog sync. The LAN address appears only when a clinic network exists; its absence is normal, not a fault. The <a href="#quickstart" style="color:var(--blue);font-weight:500;">quickstart</a> covers the first run, and <a href="#troubleshooting" style="color:var(--blue);font-weight:500;">troubleshooting</a> has the fix if a page will not open.</p>
   </div>
 
-  <p class="doc-lede">Every flag for both commands is listed in the <a href="#cli-reference" style="color:var(--blue);font-weight:500;">command reference</a>. The fuller CLI guide lives at <a href="/docs/cli/" style="color:var(--blue);font-weight:500;">/docs/cli/</a>, and the whole documentation starts at <a href="/docs/" style="color:var(--blue);font-weight:500;">/docs/</a>.</p>
+  <p class="doc-lede">Every flag for both commands is listed in the <a href="#cli-reference" style="color:var(--blue);font-weight:500;">command reference</a>. The fuller CLI guide lives at <a href="docs/cli/" style="color:var(--blue);font-weight:500;">/docs/cli/</a>, and the whole documentation starts at <a href="docs/" style="color:var(--blue);font-weight:500;">/docs/</a>.</p>
 </section>
 
         <!-- 12-cli-care -->
@@ -1147,7 +1147,7 @@ config file: kept by fcx on this machine</code></pre>
 <section class="guide-sec" id="cli-mcp" aria-label="MCP and AI agents">
   <div class="kicker">Let an assistant read the clinic</div>
   <h2 style="margin-bottom: 6px;">MCP and AI agents</h2>
-  <p class="doc-lede"><a href="/docs/mcp/" style="color:var(--blue);font-weight:500;">MCP</a> is a standard way for AI assistants — Claude, Cursor, VS Code and more — to talk to a tool. FocusCaseX ships one, so an assistant you already use can read the clinic and work through it: patients, appointments, records, inventory, Extensions, capsules, themes. Nothing moves without the owner: agents pair before they touch anything, every agent carries its own scopes, and its writes arrive as pending requests you approve in the app.</p>
+  <p class="doc-lede"><a href="docs/mcp/" style="color:var(--blue);font-weight:500;">MCP</a> is a standard way for AI assistants — Claude, Cursor, VS Code and more — to talk to a tool. FocusCaseX ships one, so an assistant you already use can read the clinic and work through it: patients, appointments, records, inventory, Extensions, capsules, themes. Nothing moves without the owner: agents pair before they touch anything, every agent carries its own scopes, and its writes arrive as pending requests you approve in the app.</p>
 
   <div class="guide-sub">
     <h3>One command prints everything</h3>
@@ -1202,7 +1202,7 @@ config file: kept by fcx on this machine</code></pre>
 
   <div class="note">
     <span data-icon="Info" data-icon-size="17"></span>
-    <p><b>Where the deep detail lives.</b> Every ready-to-paste snippet, one per client, is printed by <strong>fcx mcp</strong> — kept current with each release. The pairing walkthrough with token minting for headless clients is the <a href="/docs/mcp/" style="color:var(--blue);font-weight:500;">MCP &amp; AI agents reference</a> under Docs. Whatever an agent reads, it reads under the clinic licence: the licence governs the data, and the rules are on <a href="#security" style="color:var(--blue);font-weight:500;">Security</a>.</p>
+    <p><b>Where the deep detail lives.</b> Every ready-to-paste snippet, one per client, is printed by <strong>fcx mcp</strong> — kept current with each release. The pairing walkthrough with token minting for headless clients is the <a href="docs/mcp/" style="color:var(--blue);font-weight:500;">MCP &amp; AI agents reference</a> under Docs. Whatever an agent reads, it reads under the clinic licence: the licence governs the data, and the rules are on <a href="#security" style="color:var(--blue);font-weight:500;">Security</a>.</p>
   </div>
 </section>
 
@@ -1210,7 +1210,7 @@ config file: kept by fcx on this machine</code></pre>
 <section class="guide-sec" id="cli-reference" aria-label="Every CLI command">
   <div class="kicker">Reference</div>
   <h2 style="margin-bottom: 6px;">Every CLI command</h2>
-  <p class="explain" style="max-width: 640px;">One short paragraph each. Anything in brackets is optional; the full reference with exact syntax and flags lives on the <a href="/docs/cli/">FCX CLI page</a>, and <strong>fcx help &lt;command&gt;</strong> prints any command's help in the terminal.</p>
+  <p class="explain" style="max-width: 640px;">One short paragraph each. Anything in brackets is optional; the full reference with exact syntax and flags lives on the <a href="docs/cli/">FCX CLI page</a>, and <strong>fcx help &lt;command&gt;</strong> prints any command's help in the terminal.</p>
   <div class="cli-ref-scroll">
     <table class="cli-ref">
       <thead>
@@ -1246,7 +1246,7 @@ config file: kept by fcx on this machine</code></pre>
         <tr><td>fcx config list|get|set|reset</td><td class="wrap-col">Read and write the CLI settings — workspace folder, keepalive interval, accent color — as dotted keys; <b>reset</b> returns everything to the defaults.</td></tr>
         <tr><td colspan="2" class="group-row">Workspace</td></tr>
         <tr><td>fcx open (alias: fcx qlp)</td><td class="wrap-col">Runs the FocusCaseX local workspace web app on this machine and opens it in the browser — served from localhost, no internet needed; answers on the LAN address too when a clinic network exists.</td></tr>
-        <tr><td>fcx mcp</td><td class="wrap-col">Print the MCP server URL, the pairing steps and ready-to-paste setup snippets for eight AI agents. The full walkthrough: <a href="/docs/mcp/">MCP &amp; AI agents</a>.</td></tr>
+        <tr><td>fcx mcp</td><td class="wrap-col">Print the MCP server URL, the pairing steps and ready-to-paste setup snippets for eight AI agents. The full walkthrough: <a href="docs/mcp/">MCP &amp; AI agents</a>.</td></tr>
         <tr><td colspan="2" class="group-row">Help and version</td></tr>
         <tr><td>fcx help [command]</td><td class="wrap-col">Show the grouped command list, or one command in detail — <b>fcx help setup</b>. Per-command <b>--help</b> works too.</td></tr>
         <tr><td>fcx --version / fcx version</td><td class="wrap-col">Print the CLI version.</td></tr>
@@ -1259,7 +1259,7 @@ config file: kept by fcx on this machine</code></pre>
 <section class="guide-sec" id="marketplace" aria-label="The marketplace">
   <div class="kicker">Everything installable, in one place</div>
   <h2 style="margin-bottom: 6px;">The marketplace</h2>
-  <p class="doc-lede">The marketplace is where every add-on for FocusCaseX lives. It sits inside the app under <b>Settings → Marketplace</b> and on the web at <a href="/marketplace/" style="color:var(--blue);font-weight:500;">the marketplace site</a> — the same catalog in both places, so what you preview on the web installs under the same name and code in the app. Every item is included with your plan: 124 add-ons across six kinds today, each one built and reviewed by CaseX Labs before it lands, and each running on your device after install with no internet, like the rest of FocusCaseX.</p>
+  <p class="doc-lede">The marketplace is where every add-on for FocusCaseX lives. It sits inside the app under <b>Settings → Marketplace</b> and on the web at <a href="marketplace/" style="color:var(--blue);font-weight:500;">the marketplace site</a> — the same catalog in both places, so what you preview on the web installs under the same name and code in the app. Every item is included with your plan: 124 add-ons across six kinds today, each one built and reviewed by CaseX Labs before it lands, and each running on your device after install with no internet, like the rest of FocusCaseX.</p>
 
   <div class="guide-sub">
     <h3>Six kinds, one catalog</h3>
@@ -1285,7 +1285,7 @@ config file: kept by fcx on this machine</code></pre>
       <li><span data-icon="Microscope" data-icon-size="15"></span><span><b>Surgical Suite</b> — the theatre side of the practice: the surgical list from pre-op to post-op, with every follow-up booked back into the appointment book.</span></li>
       <li><span data-icon="Eye" data-icon-size="15"></span><span><b>Optics &amp; Retail</b> — the dispensing floor: lanes from order placed to delivered, the lab promise clock, reorder alarms and the purchase-order pipeline.</span></li>
     </ul>
-    <p class="doc-lede">To install one: open <b>Settings → Marketplace</b>, open the <b>Bundles</b> tab — or find the bundle in the spotlight on the All tab — open the bundle to read what it places, and tap <b>Install</b>. You confirm once; the capsules seed and place themselves. The full page: <a href="/docs/bundles/" style="color:var(--blue);font-weight:500;">CapsuleBundles</a>.</p>
+    <p class="doc-lede">To install one: open <b>Settings → Marketplace</b>, open the <b>Bundles</b> tab — or find the bundle in the spotlight on the All tab — open the bundle to read what it places, and tap <b>Install</b>. You confirm once; the capsules seed and place themselves. The full page: <a href="docs/bundles/" style="color:var(--blue);font-weight:500;">CapsuleBundles</a>.</p>
   </div>
 
   <div class="guide-sub">
@@ -1293,7 +1293,7 @@ config file: kept by fcx on this machine</code></pre>
     <p class="doc-lede">Browsing works the same everywhere: browse by category, open an item for its description, rating and install code, then install in one tap.</p>
     <div class="cli-band">
       <ol class="steps">
-        <li>Open <b>Settings → Marketplace</b> in the app, or browse <a href="/marketplace/" style="color:var(--blue);font-weight:500;">on the web</a>. Items are grouped by category, so the front desk can go straight to the boards, notes and looks it needs.</li>
+        <li>Open <b>Settings → Marketplace</b> in the app, or browse <a href="marketplace/" style="color:var(--blue);font-weight:500;">on the web</a>. Items are grouped by category, so the front desk can go straight to the boards, notes and looks it needs.</li>
         <li>Open an item to read its description and rating — every item also carries its install code in the form <code>FCX-XXXXXX</code>.</li>
         <li>Tap <b>Install</b>. From the web, the browser hands the item to the app on this device and the app asks you to confirm; from inside the app it is a single tap.</li>
         <li>Installing by code works too: type it under <b>Settings → Marketplace → Install by code</b>, or on a computer run <code>fcx install FCX-XXXXXX</code> — the storefront command is covered at <a href="#cli-market" style="color:var(--blue);font-weight:500;">fcx marketplace</a>.</li>
@@ -1345,7 +1345,7 @@ config file: kept by fcx on this machine</code></pre>
   <div class="guide-sub">
     <h3>What a theme is</h3>
     <p>A theme is one JSON file of design tokens — the palette, the type, the corner shapes, the accent colors. Because it is tokens and not logic, it changes how the workspace looks without changing how it works: patients, charts, notes and every other record keep their place.</p>
-    <p>Every theme listed below is <a href="/marketplace/themes/" style="color:var(--blue);font-weight:500;">on the marketplace</a> and installs with one tap, like everything else on the shelf. Switching does not reinstall anything and moves no data — the look simply swaps.</p>
+    <p>Every theme listed below is <a href="marketplace/themes/" style="color:var(--blue);font-weight:500;">on the marketplace</a> and installs with one tap, like everything else on the shelf. Switching does not reinstall anything and moves no data — the look simply swaps.</p>
   </div>
 
   <div class="guide-sub">
@@ -1362,7 +1362,7 @@ config file: kept by fcx on this machine</code></pre>
 
   <div class="guide-sub">
     <h3>The theme shelf</h3>
-    <p>Twenty-three themes ship today, all listed on the <a href="/marketplace/themes/" style="color:var(--blue);font-weight:500;">themes marketplace page</a>. They fall into three families: dark for dim exam lanes and late charting, light for bright consulting rooms, and character for clinics that want the workspace to make a statement.</p>
+    <p>Twenty-three themes ship today, all listed on the <a href="marketplace/themes/" style="color:var(--blue);font-weight:500;">themes marketplace page</a>. They fall into three families: dark for dim exam lanes and late charting, light for bright consulting rooms, and character for clinics that want the workspace to make a statement.</p>
   </div>
 
   <div class="guide-sub">
@@ -1431,7 +1431,7 @@ config file: kept by fcx on this machine</code></pre>
 
   <div class="guide-sub">
     <h3>Make your own</h3>
-    <p>Build your own by writing a token file and packaging it: the <a href="#extensions-guide" style="color:var(--blue);font-weight:500;">Extensions guide</a> explains how add-ons are put together, and <a href="#packs" style="color:var(--blue);font-weight:500;">Packs</a> explains the one-file format. When it is ready, publish it so other clinics can install it from the <a href="/marketplace/themes/" style="color:var(--blue);font-weight:500;">themes marketplace page</a>.</p>
+    <p>Build your own by writing a token file and packaging it: the <a href="#extensions-guide" style="color:var(--blue);font-weight:500;">Extensions guide</a> explains how add-ons are put together, and <a href="#packs" style="color:var(--blue);font-weight:500;">Packs</a> explains the one-file format. When it is ready, publish it so other clinics can install it from the <a href="marketplace/themes/" style="color:var(--blue);font-weight:500;">themes marketplace page</a>.</p>
   </div>
 </section>
 
@@ -1470,7 +1470,7 @@ show: va, iop, rx</code></pre></div>
 
   <div class="guide-sub">
     <h3>The capsule library</h3>
-    <p><a href="/marketplace/capsules/" style="color:var(--blue);font-weight:500;">Marketplace capsules</a> are published by CaseX Labs and marked verified in the catalog. A sample of what each one renders:</p>
+    <p><a href="marketplace/capsules/" style="color:var(--blue);font-weight:500;">Marketplace capsules</a> are published by CaseX Labs and marked verified in the catalog. A sample of what each one renders:</p>
     <div class="fact-scroll">
       <table class="fact">
         <thead><tr><th scope="col">Capsule</th><th scope="col">What it renders</th></tr></thead>
@@ -1490,7 +1490,7 @@ show: va, iop, rx</code></pre></div>
         </tbody>
       </table>
     </div>
-    <p>The library also holds Visit history, Visit record, Trend chart, Patient header, Visual fields, Clinic overview, Diagnosis cohorts, Stat tiles, Comms log, Purchase orders, Scan index, Note cards, Action buttons and the Workflow tracker. Browse the full <a href="/marketplace/capsules/" style="color:var(--blue);font-weight:500;">capsule library</a> in the marketplace.</p>
+    <p>The library also holds Visit history, Visit record, Trend chart, Patient header, Visual fields, Clinic overview, Diagnosis cohorts, Stat tiles, Comms log, Purchase orders, Scan index, Note cards, Action buttons and the Workflow tracker. Browse the full <a href="marketplace/capsules/" style="color:var(--blue);font-weight:500;">capsule library</a> in the marketplace.</p>
   </div>
 
   <div class="note">Capsules travel as one-file packs (.fcxcapsule) — see <a href="#packs" style="color:var(--blue);font-weight:500;">Packs</a>. A <a href="#workbenches" style="color:var(--blue);font-weight:500;">WorkBench</a> installs many at once: the Solo Optometrist WorkBench carries 28 capsules its starter pages call into, landing together with the theme, templates and settings in a single install. Want the capsules without the whole setup? A <a href="#bundles" style="color:var(--blue);font-weight:500;">CapsuleBundle</a> places a curated group in one tap.</div>
@@ -1500,7 +1500,7 @@ show: va, iop, rx</code></pre></div>
 <section class="guide-sec" id="extensions-guide" aria-label="Create your own Extension">
   <div class="kicker">Authoring</div>
   <h2 style="margin-bottom: 6px;">Create your own Extension</h2>
-  <p class="doc-lede">Everything installable in FocusCaseX is described by one catalog entry plus a folder of small files. No build tools, no bundler — a text editor and the <code>fcx</code> command are enough, and this is the complete, hands-on guide: the five item kinds, the catalog entry behind every listing, a working Extension built end to end in ten minutes, the local test, and the pull request that publishes it. The same text lives on <a href="/docs/extensions/" style="color:var(--blue);font-weight:500;">the Extensions authoring page</a>.</p>
+  <p class="doc-lede">Everything installable in FocusCaseX is described by one catalog entry plus a folder of small files. No build tools, no bundler — a text editor and the <code>fcx</code> command are enough, and this is the complete, hands-on guide: the five item kinds, the catalog entry behind every listing, a working Extension built end to end in ten minutes, the local test, and the pull request that publishes it. The same text lives on <a href="docs/extensions/" style="color:var(--blue);font-weight:500;">the Extensions authoring page</a>.</p>
 
   <div class="guide-sub">
     <h3>The five kinds — and a sixth</h3>
@@ -1522,7 +1522,7 @@ show: va, iop, rx</code></pre></div>
 
   <div class="guide-sub">
     <h3>How the catalog describes an item</h3>
-    <p class="doc-lede">Every listing on the <a href="/marketplace/" style="color:var(--blue);font-weight:500;">marketplace</a> is one JSON entry in the site's <code>catalog.json</code>. Here is a real one — the Heading Numbering Extension — exactly as it appears, so you can see the shape your own entry joins:</p>
+    <p class="doc-lede">Every listing on the <a href="marketplace/" style="color:var(--blue);font-weight:500;">marketplace</a> is one JSON entry in the site's <code>catalog.json</code>. Here is a real one — the Heading Numbering Extension — exactly as it appears, so you can see the shape your own entry joins:</p>
     <div class="fence"><pre><code>{
   "id": "plugin:heading-numbering",
   "kind": "plugin",
@@ -1705,17 +1705,17 @@ OK    main.js</div>
 
   <div class="note">
     <span data-icon="Info" data-icon-size="17"></span>
-    <p><b>Two small files — that is the whole product.</b> No build tools, no bundler: a text editor and <code>fcx</code> are enough to build, test and ship an Extension. Want one file to hand around instead of a repo folder? Zip it, rename it to <code>.fcxext</code>, and it installs straight from the file itself — <a href="#packs" style="color:var(--blue);font-weight:500;">one-file packs</a>. The full authoring page lives at <a href="/docs/extensions/" style="color:var(--blue);font-weight:500;">/docs/extensions/</a>.</p>
+    <p><b>Two small files — that is the whole product.</b> No build tools, no bundler: a text editor and <code>fcx</code> are enough to build, test and ship an Extension. Want one file to hand around instead of a repo folder? Zip it, rename it to <code>.fcxext</code>, and it installs straight from the file itself — <a href="#packs" style="color:var(--blue);font-weight:500;">one-file packs</a>. The full authoring page lives at <a href="docs/extensions/" style="color:var(--blue);font-weight:500;">/docs/extensions/</a>.</p>
   </div>
 
-  <p class="doc-lede">Where next: browse <a href="/marketplace/" style="color:var(--blue);font-weight:500;">the marketplace</a> for the shape your entry joins — the guide's tour is under <a href="#marketplace" style="color:var(--blue);font-weight:500;">marketplace and catalog</a>; every command used here is on the <a href="/docs/cli/" style="color:var(--blue);font-weight:500;">FCX CLI page</a>, with every flag in the <a href="#cli-reference" style="color:var(--blue);font-weight:500;">CLI reference</a>; bundles of published items are covered under <a href="#workbenches" style="color:var(--blue);font-weight:500;">WorkBenches</a>; and the complete guide lives at <a href="/docs/" style="color:var(--blue);font-weight:500;">/docs/</a>.</p>
+  <p class="doc-lede">Where next: browse <a href="marketplace/" style="color:var(--blue);font-weight:500;">the marketplace</a> for the shape your entry joins — the guide's tour is under <a href="#marketplace" style="color:var(--blue);font-weight:500;">marketplace and catalog</a>; every command used here is on the <a href="docs/cli/" style="color:var(--blue);font-weight:500;">FCX CLI page</a>, with every flag in the <a href="#cli-reference" style="color:var(--blue);font-weight:500;">CLI reference</a>; bundles of published items are covered under <a href="#workbenches" style="color:var(--blue);font-weight:500;">WorkBenches</a>; and the complete guide lives at <a href="docs/" style="color:var(--blue);font-weight:500;">/docs/</a>.</p>
 </section>
 
         <!-- 19-workbenches -->
 <section class="guide-sec" id="workbenches" aria-label="WorkBenches">
   <div class="kicker">A whole clinic setup, one install</div>
   <h2 style="margin-bottom: 6px;">WorkBenches</h2>
-  <p class="doc-lede">A WorkBench is a whole clinic workspace <a href="/marketplace/workbench/" style="color:var(--blue);font-weight:500;">packed into one install</a>: Extensions, capsules, a theme, templates, snippets, starter pages and starter settings. Installing one reshapes the workspace in a single step — the boards, the pages, the look and the note formats all land together after one confirmation — and switching between installed WorkBenches works like switching modes. Wherever the workspace goes, your records never move.</p>
+  <p class="doc-lede">A WorkBench is a whole clinic workspace <a href="marketplace/workbench/" style="color:var(--blue);font-weight:500;">packed into one install</a>: Extensions, capsules, a theme, templates, snippets, starter pages and starter settings. Installing one reshapes the workspace in a single step — the boards, the pages, the look and the note formats all land together after one confirmation — and switching between installed WorkBenches works like switching modes. Wherever the workspace goes, your records never move.</p>
 
   <div class="guide-sub">
     <h3>What a WorkBench is</h3>
@@ -1800,7 +1800,7 @@ OK    main.js</div>
       <table class="fact">
         <thead><tr><th scope="col">Where from</th><th scope="col">How it works</th></tr></thead>
         <tbody>
-          <tr><td>The app's Marketplace</td><td class="wrap-col">Under Settings → Marketplace, browse <a href="/marketplace/workbench/" style="color:var(--blue);font-weight:500;">the WorkBenches section</a>, pick one, review the list and tap Apply — or type its FCX install code under Install by code. See <a href="#marketplace" style="color:var(--blue);font-weight:500;">the marketplace</a>.</td></tr>
+          <tr><td>The app's Marketplace</td><td class="wrap-col">Under Settings → Marketplace, browse <a href="marketplace/workbench/" style="color:var(--blue);font-weight:500;">the WorkBenches section</a>, pick one, review the list and tap Apply — or type its FCX install code under Install by code. See <a href="#marketplace" style="color:var(--blue);font-weight:500;">the marketplace</a>.</td></tr>
           <tr><td>The CLI</td><td class="wrap-col"><code>fcx workbench install &lt;id-or-code&gt;</code> installs the whole bundle into a workspace folder with a per-item checklist. The list and show subcommands let you read the bundle first — every subcommand at <a href="#cli-workbench" style="color:var(--blue);font-weight:500;">WorkBench commands</a>.</td></tr>
           <tr><td>A one-file pack</td><td class="wrap-col">A <code>.fcxwb</code> file travels by email, USB or a shared clinic folder and installs straight from the file itself — no catalog needed. See <a href="#cli-pack" style="color:var(--blue);font-weight:500;">installing packs</a> and <a href="#packs" style="color:var(--blue);font-weight:500;">Packs</a>.</td></tr>
         </tbody>
@@ -1825,14 +1825,14 @@ FCX-2VJD2S  workbench:solo-optometry  Solo Optometrist WorkBench
         <li><span><strong>Assemble the bundle JSON.</strong> One <code>workbench.json</code>: id, name, description, version, then a <code>contents</code> block listing every item by id and version, group by group, exactly as the skeleton above shows.</span></li>
         <li><span><strong>Add starter pages with content embedded.</strong> Each entry carries a path, a title and the whole page inside the bundle, so a new clinic opens to working dashboards. On install, missing pages are created and an existing page always wins — a clinic's edits survive every re-apply.</span></li>
         <li><span><strong>Choose a theme and a settings snapshot.</strong> The theme object and the settings block ship in the same bundle and apply with the rest, so the workspace behaves as designed from the first launch.</span></li>
-        <li><span><strong>Ship it two ways.</strong> Publish the bundle as a catalog item, or wrap it as a <code>.fcxwb</code> one-file pack and hand the file to a colleague or a second branch — see <a href="#packs" style="color:var(--blue);font-weight:500;">Packs</a> and <a href="#cli-pack" style="color:var(--blue);font-weight:500;">installing packs</a>. The full walkthrough is at <a href="/docs/workbenches/" style="color:var(--blue);font-weight:500;">the WorkBenches page</a>.</span></li>
+        <li><span><strong>Ship it two ways.</strong> Publish the bundle as a catalog item, or wrap it as a <code>.fcxwb</code> one-file pack and hand the file to a colleague or a second branch — see <a href="#packs" style="color:var(--blue);font-weight:500;">Packs</a> and <a href="#cli-pack" style="color:var(--blue);font-weight:500;">installing packs</a>. The full walkthrough is at <a href="docs/workbenches/" style="color:var(--blue);font-weight:500;">the WorkBenches page</a>.</span></li>
       </ol>
     </div>
   </div>
 
   <div class="note">
     <span data-icon="Info" data-icon-size="17"></span>
-    <p><b>Setup only — the boundary.</b> Applying a WorkBench never touches patient records and never deletes anything: it adds tools, pages and settings, and your case files stay exactly where they are. Removing happens per item afterwards — under Settings in the app, or with <code>fcx uninstall</code> on a computer. Curated bundles live in <a href="/marketplace/workbench/" style="color:var(--blue);font-weight:500;">the marketplace's WorkBenches section</a>.</p>
+    <p><b>Setup only — the boundary.</b> Applying a WorkBench never touches patient records and never deletes anything: it adds tools, pages and settings, and your case files stay exactly where they are. Removing happens per item afterwards — under Settings in the app, or with <code>fcx uninstall</code> on a computer. Curated bundles live in <a href="marketplace/workbench/" style="color:var(--blue);font-weight:500;">the marketplace's WorkBenches section</a>.</p>
   </div>
 </section>
 
@@ -1944,7 +1944,7 @@ zip the folder  →  clinic-vitals.zip  →  rename it  →  clinic-vitals.fcxex
     <p><b>Packs keep the marketplace honest.</b> The same folder can be published to the marketplace and shipped as a pack — nothing is forked or reformatted between the two, so what a clinic receives as a file is what the listing serves. After a pack install the CLI prints an install code; enter it in the app under Settings → Marketplace → install by code and the identical item is enabled there. The command's own page is at <a href="#cli-pack" style="color:var(--blue);font-weight:500;">one-file packs</a>, and <a href="#cli-market" style="color:var(--blue);font-weight:500;">the marketplace command</a> covers the other half.</p>
   </div>
 
-  <p class="doc-lede">Authoring guides for everything a pack carries: <a href="/docs/extensions/" style="color:var(--blue);font-weight:500;">Extensions</a> and <a href="/docs/workbenches/" style="color:var(--blue);font-weight:500;">WorkBenches</a>.</p>
+  <p class="doc-lede">Authoring guides for everything a pack carries: <a href="docs/extensions/" style="color:var(--blue);font-weight:500;">Extensions</a> and <a href="docs/workbenches/" style="color:var(--blue);font-weight:500;">WorkBenches</a>.</p>
 </section>
 
         <!-- 21-security -->
@@ -1976,7 +1976,7 @@ zip the folder  →  clinic-vitals.zip  →  rename it  →  clinic-vitals.fcxex
 
   <div class="guide-sub">
     <h3>What travels over the network</h3>
-    <p class="doc-lede">Two moments touch the network, and neither involves patient records. Activation and the periodic licence check send <a href="/docs/security/" style="color:var(--blue);font-weight:500;">hardware identity only</a> — device model, OS version, screen metrics, app build, locale and a per-device identifier. That is the complete list: it is what tells devices apart, and it is shown back to the licence owner, so a code never lands on an anonymous machine. Patient records never leave the device during activation, and the periodic licence check sends the same kind of identity, nothing more.</p>
+    <p class="doc-lede">Two moments touch the network, and neither involves patient records. Activation and the periodic licence check send <a href="docs/security/" style="color:var(--blue);font-weight:500;">hardware identity only</a> — device model, OS version, screen metrics, app build, locale and a per-device identifier. That is the complete list: it is what tells devices apart, and it is shown back to the licence owner, so a code never lands on an anonymous machine. Patient records never leave the device during activation, and the periodic licence check sends the same kind of identity, nothing more.</p>
   </div>
 
   <div class="guide-sub">
@@ -2002,7 +2002,7 @@ zip the folder  →  clinic-vitals.zip  →  rename it  →  clinic-vitals.fcxex
     <p><b>One licence is one clinic.</b> Codes are bound to a single email, and the devices under it share one workspace — a second clinic needs its own licence, its own email and its own codes.</p>
   </div>
 
-  <p class="doc-lede">The full plain-language page, <a href="/docs/security/" style="color:var(--blue);font-weight:500;">Licences, devices &amp; codes</a>, covers activation, the hardware identity list and device moves field by field. For quick answers, the <a href="#troubleshooting" style="color:var(--blue);font-weight:500;">troubleshooting section</a> of this guide collects the questions that come up most.</p>
+  <p class="doc-lede">The full plain-language page, <a href="docs/security/" style="color:var(--blue);font-weight:500;">Licences, devices &amp; codes</a>, covers activation, the hardware identity list and device moves field by field. For quick answers, the <a href="#troubleshooting" style="color:var(--blue);font-weight:500;">troubleshooting section</a> of this guide collects the questions that come up most.</p>
 </section>
 
         <!-- 22-troubleshooting -->
@@ -2108,8 +2108,8 @@ zip the folder  →  clinic-vitals.zip  →  rename it  →  clinic-vitals.fcxex
           <tr><td><a href="#quickstart" style="color:var(--blue);font-weight:500;">Start in seven steps</a></td><td class="wrap-col">The first day for a non-technical clinic: seven steps from an empty room to a working clinic day.</td></tr>
           <tr><td><a href="#tour" style="color:var(--blue);font-weight:500;">The workspace, board by board</a></td><td class="wrap-col">One clinic day, open to close, walking every board in the sidebar from A to Z.</td></tr>
           <tr><td><a href="#android" style="color:var(--blue);font-weight:500;">The Android app</a></td><td class="wrap-col">The same workspace carried in a pocket — patients, exams, notes and billing, fully offline on a phone or tablet.</td></tr>
-          <tr><td><a href="/install/" style="color:var(--blue);font-weight:500;">Install</a></td><td class="wrap-col">Where to get FocusCaseX, with setup steps for each kind of device.</td></tr>
-          <tr><td><a href="/docs/getting-started/" style="color:var(--blue);font-weight:500;">Getting started</a></td><td class="wrap-col">The documentation's own first-day walkthrough, in order and step by step.</td></tr>
+          <tr><td><a href="install/" style="color:var(--blue);font-weight:500;">Install</a></td><td class="wrap-col">Where to get FocusCaseX, with setup steps for each kind of device.</td></tr>
+          <tr><td><a href="docs/getting-started/" style="color:var(--blue);font-weight:500;">Getting started</a></td><td class="wrap-col">The documentation's own first-day walkthrough, in order and step by step.</td></tr>
         </tbody>
       </table>
     </div>
@@ -2125,11 +2125,11 @@ zip the folder  →  clinic-vitals.zip  →  rename it  →  clinic-vitals.fcxex
         <tbody>
           <tr><td><a href="https://focuscasex.vercel.app" style="color:var(--blue);font-weight:500;">The web workspace</a></td><td class="wrap-col">FocusCaseX in a browser: the workspace on the web, no install needed, there when no clinic network is around.</td></tr>
           <tr><td><a href="#marketplace" style="color:var(--blue);font-weight:500;">The marketplace</a></td><td class="wrap-col">Every add-on in one store, inside the app and on the web: six kinds, install codes, one-tap installs.</td></tr>
-          <tr><td><a href="/marketplace/" style="color:var(--blue);font-weight:500;">The marketplace site</a></td><td class="wrap-col">The same catalog in the browser, with a description and a rating for every item.</td></tr>
-          <tr><td><a href="/marketplace/themes/" style="color:var(--blue);font-weight:500;">Themes on the marketplace</a></td><td class="wrap-col">Ready-made looks for the whole workspace — Midnight, Clinical Ice, Paper Light and more.</td></tr>
-          <tr><td><a href="/marketplace/capsules/" style="color:var(--blue);font-weight:500;">Capsules on the marketplace</a></td><td class="wrap-col">Ready-made boards and page sections, like Today's patients or the Vitals panel.</td></tr>
-          <tr><td><a href="/marketplace/workbench/" style="color:var(--blue);font-weight:500;">WorkBenches on the marketplace</a></td><td class="wrap-col">Whole clinic setups in a single install, like the Solo Optometrist WorkBench.</td></tr>
-          <tr><td><a href="/marketplace/templates/" style="color:var(--blue);font-weight:500;">Templates on the marketplace</a></td><td class="wrap-col">Pre-written notes and letters that land as ready pages — a refraction note, patient intake, a recall letter.</td></tr>
+          <tr><td><a href="marketplace/" style="color:var(--blue);font-weight:500;">The marketplace site</a></td><td class="wrap-col">The same catalog in the browser, with a description and a rating for every item.</td></tr>
+          <tr><td><a href="marketplace/themes/" style="color:var(--blue);font-weight:500;">Themes on the marketplace</a></td><td class="wrap-col">Ready-made looks for the whole workspace — Midnight, Clinical Ice, Paper Light and more.</td></tr>
+          <tr><td><a href="marketplace/capsules/" style="color:var(--blue);font-weight:500;">Capsules on the marketplace</a></td><td class="wrap-col">Ready-made boards and page sections, like Today's patients or the Vitals panel.</td></tr>
+          <tr><td><a href="marketplace/workbench/" style="color:var(--blue);font-weight:500;">WorkBenches on the marketplace</a></td><td class="wrap-col">Whole clinic setups in a single install, like the Solo Optometrist WorkBench.</td></tr>
+          <tr><td><a href="marketplace/templates/" style="color:var(--blue);font-weight:500;">Templates on the marketplace</a></td><td class="wrap-col">Pre-written notes and letters that land as ready pages — a refraction note, patient intake, a recall letter.</td></tr>
           <tr><td><a href="#themes" style="color:var(--blue);font-weight:500;">Themes</a></td><td class="wrap-col">How one install restyles every surface — boards, editor, print — and switches back just as fast.</td></tr>
           <tr><td><a href="#capsules" style="color:var(--blue);font-weight:500;">Capsules</a></td><td class="wrap-col">Dropping a ready-made live board into any page, drawn from the records the clinic already keeps.</td></tr>
         </tbody>
@@ -2155,7 +2155,7 @@ zip the folder  →  clinic-vitals.zip  →  rename it  →  clinic-vitals.fcxex
           <tr><td><a href="#cli-care" style="color:var(--blue);font-weight:500;">Care and diagnostics</a></td><td class="wrap-col">Six commands that check the setup, refresh the catalog, fetch updates and keep the licence current.</td></tr>
           <tr><td><a href="#cli-mcp" style="color:var(--blue);font-weight:500;">MCP and AI agents</a></td><td class="wrap-col">Pair an assistant such as Claude or Cursor, give it its own scopes, and approve every write it proposes.</td></tr>
           <tr><td><a href="#cli-reference" style="color:var(--blue);font-weight:500;">Every CLI command</a></td><td class="wrap-col">One short paragraph per command, with <code>fcx help</code> printing the same in the terminal.</td></tr>
-          <tr><td><a href="/docs/cli/" style="color:var(--blue);font-weight:500;">CLI docs</a></td><td class="wrap-col">The full reference on the web: exact syntax and flags for every command.</td></tr>
+          <tr><td><a href="docs/cli/" style="color:var(--blue);font-weight:500;">CLI docs</a></td><td class="wrap-col">The full reference on the web: exact syntax and flags for every command.</td></tr>
           <tr><td><a href="https://github.com/stromplayz/FCX-NPM" style="color:var(--blue);font-weight:500;">The FCX CLI on GitHub</a></td><td class="wrap-col">The CLI's home on GitHub: browse the code or report a problem.</td></tr>
         </tbody>
       </table>
@@ -2171,13 +2171,13 @@ zip the folder  →  clinic-vitals.zip  →  rename it  →  clinic-vitals.fcxex
         </thead>
         <tbody>
           <tr><td><a href="#extensions-guide" style="color:var(--blue);font-weight:500;">Create your own Extension</a></td><td class="wrap-col">The authoring walkthrough, from a two-file Extension to saving your current setup as a WorkBench.</td></tr>
-          <tr><td><a href="/marketplace/extensions/" style="color:var(--blue);font-weight:500;">Extensions on the marketplace</a></td><td class="wrap-col">Tools that add one feature each — commands, panels, automations — like Heading Numbering or Day Sheet.</td></tr>
-          <tr><td><a href="/docs/extensions/" style="color:var(--blue);font-weight:500;">Extensions docs</a></td><td class="wrap-col">The full Extensions documentation on the web, from the manifest to publishing.</td></tr>
+          <tr><td><a href="marketplace/extensions/" style="color:var(--blue);font-weight:500;">Extensions on the marketplace</a></td><td class="wrap-col">Tools that add one feature each — commands, panels, automations — like Heading Numbering or Day Sheet.</td></tr>
+          <tr><td><a href="docs/extensions/" style="color:var(--blue);font-weight:500;">Extensions docs</a></td><td class="wrap-col">The full Extensions documentation on the web, from the manifest to publishing.</td></tr>
           <tr><td><a href="#packs" style="color:var(--blue);font-weight:500;">Packs</a></td><td class="wrap-col">How to pack a folder into one file, and what the installer checks before it accepts it.</td></tr>
           <tr><td><a href="#workbenches" style="color:var(--blue);font-weight:500;">WorkBenches</a></td><td class="wrap-col">A whole clinic workspace in one install, and switching between installed WorkBenches like modes.</td></tr>
-          <tr><td><a href="/docs/workbenches/" style="color:var(--blue);font-weight:500;">WorkBench docs</a></td><td class="wrap-col">The deeper WorkBench documentation on the web, beyond the guide's own section.</td></tr>
+          <tr><td><a href="docs/workbenches/" style="color:var(--blue);font-weight:500;">WorkBench docs</a></td><td class="wrap-col">The deeper WorkBench documentation on the web, beyond the guide's own section.</td></tr>
           <tr><td><a href="#bundles" style="color:var(--blue);font-weight:500;">CapsuleBundles</a></td><td class="wrap-col">Curated groups of capsules installed in one tap — the four bundles, what each places, and how placement behaves.</td></tr>
-          <tr><td><a href="/docs/bundles/" style="color:var(--blue);font-weight:500;">CapsuleBundle docs</a></td><td class="wrap-col">The full bundles page on the web: what a bundle is, the six sections of Solo Practice Essentials, and installing one.</td></tr>
+          <tr><td><a href="docs/bundles/" style="color:var(--blue);font-weight:500;">CapsuleBundle docs</a></td><td class="wrap-col">The full bundles page on the web: what a bundle is, the six sections of Solo Practice Essentials, and installing one.</td></tr>
         </tbody>
       </table>
     </div>
@@ -2191,8 +2191,8 @@ zip the folder  →  clinic-vitals.zip  →  rename it  →  clinic-vitals.fcxex
           <tr><th scope="col">Where</th><th scope="col">What it covers</th></tr>
         </thead>
         <tbody>
-          <tr><td><a href="/pricing/" style="color:var(--blue);font-weight:500;">Pricing</a></td><td class="wrap-col">The plans and licences, with what each one covers, so a clinic can pick what fits.</td></tr>
-          <tr><td><a href="/updates/" style="color:var(--blue);font-weight:500;">News &amp; updates</a></td><td class="wrap-col">Release notes, clinic stories and the story of the product, post by post.</td></tr>
+          <tr><td><a href="pricing/" style="color:var(--blue);font-weight:500;">Pricing</a></td><td class="wrap-col">The plans and licences, with what each one covers, so a clinic can pick what fits.</td></tr>
+          <tr><td><a href="updates/" style="color:var(--blue);font-weight:500;">News &amp; updates</a></td><td class="wrap-col">Release notes, clinic stories and the story of the product, post by post.</td></tr>
           <tr><td><a href="#troubleshooting" style="color:var(--blue);font-weight:500;">Troubleshooting</a></td><td class="wrap-col">What you see on screen, what it means, and what to do — the problems clinics meet most.</td></tr>
           <tr><td><a href="#glossary" style="color:var(--blue);font-weight:500;">Glossary</a></td><td class="wrap-col">Every word this guide uses, defined in plain English, each pointing to the section that covers it.</td></tr>
         </tbody>
@@ -2208,11 +2208,11 @@ zip the folder  →  clinic-vitals.zip  →  rename it  →  clinic-vitals.fcxex
           <tr><th scope="col">Where</th><th scope="col">What it covers</th></tr>
         </thead>
         <tbody>
-          <tr><td><a href="/docs/" style="color:var(--blue);font-weight:500;">Docs home</a></td><td class="wrap-col">All the documentation, organized by topic, starting from one page.</td></tr>
+          <tr><td><a href="docs/" style="color:var(--blue);font-weight:500;">Docs home</a></td><td class="wrap-col">All the documentation, organized by topic, starting from one page.</td></tr>
           <tr><td><a href="#cli-mcp" style="color:var(--blue);font-weight:500;">MCP and AI agents</a></td><td class="wrap-col">Pairing an agent with the clinic, scopes, builders and the data boundary — section 13 of this guide.</td></tr>
-          <tr><td><a href="/docs/mcp/" style="color:var(--blue);font-weight:500;">MCP docs</a></td><td class="wrap-col">The full MCP documentation on the web: pairing, scopes, and approving what an agent proposes.</td></tr>
+          <tr><td><a href="docs/mcp/" style="color:var(--blue);font-weight:500;">MCP docs</a></td><td class="wrap-col">The full MCP documentation on the web: pairing, scopes, and approving what an agent proposes.</td></tr>
           <tr><td><a href="#security" style="color:var(--blue);font-weight:500;">Security and privacy</a></td><td class="wrap-col">The two promises behind the workspace: records stay on your device, the licence stays in the clinic's hands, and exactly what crosses the network.</td></tr>
-          <tr><td><a href="/docs/security/" style="color:var(--blue);font-weight:500;">Security docs</a></td><td class="wrap-col">The full security documentation on the web, for anyone who wants the complete picture.</td></tr>
+          <tr><td><a href="docs/security/" style="color:var(--blue);font-weight:500;">Security docs</a></td><td class="wrap-col">The full security documentation on the web, for anyone who wants the complete picture.</td></tr>
         </tbody>
       </table>
     </div>
@@ -2226,8 +2226,8 @@ zip the folder  →  clinic-vitals.zip  →  rename it  →  clinic-vitals.fcxex
               <p>One terminal line for computers, one download for Android, one URL for everything else. The licence activates with the FCX-XXXXXX code from your clinic owner.</p>
             </div>
             <div class="cta-btns">
-              <a class="btn primary" href="/install/"><span data-icon="Download" data-icon-size="15"></span><span>Install guide</span></a>
-              <a class="btn dark-ghost" href="/marketplace/"><span data-icon="Puzzle" data-icon-size="15"></span><span>Browse the marketplace</span></a>
+              <a class="btn primary" href="install/"><span data-icon="Download" data-icon-size="15"></span><span>Install guide</span></a>
+              <a class="btn dark-ghost" href="marketplace/"><span data-icon="Puzzle" data-icon-size="15"></span><span>Browse the marketplace</span></a>
             </div>
           </div>
         </section>
@@ -2261,10 +2261,10 @@ zip the folder  →  clinic-vitals.zip  →  rename it  →  clinic-vitals.fcxex
           '<a class="brand" href="/">' + FCX.icon("Stethoscope", 20) + '<span>FocusCaseX</span></a>' +
           '<nav class="nav">' +
           '<a href="/">Overview</a>' +
-          '<a href="/marketplace/">Marketplace</a>' +
-          '<a href="/pricing/">Pricing</a>' +
-          '<a href="/docs/">Docs</a>' +
-          '<a href="/updates/">Updates</a>' +
+          '<a href="marketplace/">Marketplace</a>' +
+          '<a href="pricing/">Pricing</a>' +
+          '<a href="docs/">Docs</a>' +
+          '<a href="updates/">Updates</a>' +
           '</nav></div></div>';
       }
       if (footer && !footer.firstChild) {
@@ -2272,7 +2272,7 @@ zip the folder  →  clinic-vitals.zip  →  rename it  →  clinic-vitals.fcxex
           '<div class="foot"><div class="wrap foot-inner">' +
           '<div><div class="foot-brand">' + FCX.icon("Stethoscope", 17) + ' FocusCaseX</div>' +
           '<div class="foot-status">FocusCaseX documentation · maintained by CaseX Labs</div></div>' +
-          '<div class="foot-links"><a href="/docs/">Documentation</a><a href="/updates/">Updates</a><a href="/install/">Install guide</a></div>' +
+          '<div class="foot-links"><a href="docs/">Documentation</a><a href="updates/">Updates</a><a href="install/">Install guide</a></div>' +
           '</div></div>';
       }
       FCX.wireCopyButtons(document);

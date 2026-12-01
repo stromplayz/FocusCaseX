@@ -86,16 +86,16 @@
   <div class="wrap-narrow">
 
     <section class="page-head">
-      <a class="crumb" href="/docs/"><span data-icon="ArrowLeft" data-icon-size="13"></span><span>All documentation</span></a>
+      <a class="crumb" href="docs/"><span data-icon="ArrowLeft" data-icon-size="13"></span><span>All documentation</span></a>
       <div class="kicker">Documentation</div>
       <h1>The FCX CLI</h1>
       <p class="lede">The interactive console, the Extensions storefront, the licence flow, the LAN registry host and the local workspace web — every <code>fcx</code> command, in one place.</p>
-      <p class="explain">The CLI installs from this site's own registry — one curl command, binary <code>fcx</code> — and is maintained in the <a href="https://github.com/stromplayz/FCX-NPM" target="_blank" rel="noopener">FCX-NPM repo</a>. The <a href="/install/#cli">install guide</a> keeps the short version; this page is the deep dive.</p>
+      <p class="explain">The CLI installs from this site's own registry — one curl command, binary <code>fcx</code> — and is maintained in the <a href="https://github.com/stromplayz/FCX-NPM" target="_blank" rel="noopener">FCX-NPM repo</a>. The <a href="install/#cli">install guide</a> keeps the short version; this page is the deep dive.</p>
     </section>
 
     <!-- 1. OVERVIEW -->
     <section class="section-tight" id="overview" aria-label="Overview" style="padding-top: 22px;">
-      <p class="doc-lede">The FocusCaseX marketplace and its WorkBenches are installable anywhere Node 18 runs. The <code>fcx</code> command line browses the same catalog the Android app browses — same items, same <strong>FCX-XXXXXX</strong> install codes — from an interactive console (bare <code>fcx</code> on a terminal), a terminal storefront (<code>fcx marketplace</code>) or plain commands. It can host the registry on the clinic LAN (<code>fcx serve</code>), open the whole workspace as a web page served by the machine itself (<code>fcx open</code>), install one-file packs straight from a file, and keep the licence current and the build fresh (<code>fcx alive</code>, <code>fcx update</code>). Both ends update from the same pipeline, so the CLI and the app never drift apart. Every command is in the <a href="/docs/#cli-reference">full guide's command reference</a> too.</p>
+      <p class="doc-lede">The FocusCaseX marketplace and its WorkBenches are installable anywhere Node 18 runs. The <code>fcx</code> command line browses the same catalog the Android app browses — same items, same <strong>FCX-XXXXXX</strong> install codes — from an interactive console (bare <code>fcx</code> on a terminal), a terminal storefront (<code>fcx marketplace</code>) or plain commands. It can host the registry on the clinic LAN (<code>fcx serve</code>), open the whole workspace as a web page served by the machine itself (<code>fcx open</code>), install one-file packs straight from a file, and keep the licence current and the build fresh (<code>fcx alive</code>, <code>fcx update</code>). Both ends update from the same pipeline, so the CLI and the app never drift apart. Every command is in the <a href="docs/#cli-reference">full guide's command reference</a> too.</p>
     </section>
 
     <!-- 2. INSTALL -->
@@ -115,7 +115,7 @@
 <div class="term-out">focuscasex 3.1.0</div>
 <div class="term-note"># the CLI tracks the platform release — same pipeline as the app</div>
         </div>
-        <p class="cli-alt">The short version, next to the Android install: <a href="/install/">/install/</a> · the full guide's walkthrough: <a href="/docs/#cli-install">install the FCX CLI</a>.</p>
+        <p class="cli-alt">The short version, next to the Android install: <a href="install/">/install/</a> · the full guide's walkthrough: <a href="docs/#cli-install">install the FCX CLI</a>.</p>
       </div>
     </section>
 
@@ -146,7 +146,7 @@
 The guided wizard runs in a terminal: fcx setup</div>
 <div class="term-note"># piped input — the manual equivalent, never hangs</div>
         </div>
-        <p class="cli-alt">The full walkthrough, with screenshots of every wizard step: <a href="/docs/#cli-setup">the setup section of the full guide</a>.</p>
+        <p class="cli-alt">The full walkthrough, with screenshots of every wizard step: <a href="docs/#cli-setup">the setup section of the full guide</a>.</p>
       </div>
     </section>
 
@@ -175,7 +175,7 @@ The guided wizard runs in a terminal: fcx setup</div>
       </div>
       <div class="note">
         <span data-icon="ShieldCheck" data-icon-size="17"></span>
-        <p><b>Codes, device limits and keepalive.</b> Codes are issued by your FocusCaseX owner for your licence email; a machine counts against the code's device limit — a licence moves by revoking the old machine and activating the new one. The device licence lives on the device itself, private to it — never printed, never synced. <a href="/docs/security/">Full details: how codes, devices and revocation work</a>, or the <a href="/docs/#security">security and privacy section of the full guide</a>.</p>
+        <p><b>Codes, device limits and keepalive.</b> Codes are issued by your FocusCaseX owner for your licence email; a machine counts against the code's device limit — a licence moves by revoking the old machine and activating the new one. The device licence lives on the device itself, private to it — never printed, never synced. <a href="docs/security/">Full details: how codes, devices and revocation work</a>, or the <a href="docs/#security">security and privacy section of the full guide</a>.</p>
       </div>
     </section>
 
@@ -217,7 +217,7 @@ Solo Practice Essentials · Front Desk Pack · Surgical Suite · Optics Retail
 135 items · fcx marketplace for the storefront · fcx install &lt;id-or-code&gt;</div>
 <div class="term-note"># abridged — the full table prints all 135 items with their codes</div>
         </div>
-        <p class="cli-alt">The storefront is a full-screen view and needs a real terminal — with piped output it exits with a hint to use <code>fcx catalog</code> instead. If the catalog has never been synced, <code>fcx catalog</code> syncs it first when the network is available. More on browsing and installing: <a href="/docs/#cli-market">the marketplace section of the full guide</a>.</p>
+        <p class="cli-alt">The storefront is a full-screen view and needs a real terminal — with piped output it exits with a hint to use <code>fcx catalog</code> instead. If the catalog has never been synced, <code>fcx catalog</code> syncs it first when the network is available. More on browsing and installing: <a href="docs/#cli-market">the marketplace section of the full guide</a>.</p>
       </div>
     </section>
 
@@ -254,7 +254,7 @@ fcx uninstall &lt;id-or-code&gt; removes one.</div>
 <div class="term-note"># a fresh machine prints: Nothing installed yet — fcx marketplace to browse.</div>
         </div>
         <p><strong>fcx uninstall &lt;id-or-code&gt;</strong> removes an item again — it deletes the item's own folder and updates the installed list. It resolves the same way install does and asks for confirmation on a terminal; piped input removes without prompting.</p>
-        <p class="cli-alt">To switch an item on in the app, install it there by the same code: <code>Settings → Extensions</code> (or <code>Settings → Marketplace</code> for the other kinds) → install by code. Browsing, ratings and how the catalog works: <a href="/docs/#cli-market">the marketplace section of the full guide</a>.</p>
+        <p class="cli-alt">To switch an item on in the app, install it there by the same code: <code>Settings → Extensions</code> (or <code>Settings → Marketplace</code> for the other kinds) → install by code. Browsing, ratings and how the catalog works: <a href="docs/#cli-market">the marketplace section of the full guide</a>.</p>
       </div>
     </section>
 
@@ -273,7 +273,7 @@ FCX-2VJD2S  workbench:solo-optometry  Solo Optometrist WorkBench
 
 1 workbench · fcx workbench show &lt;id-or-code&gt; for details</div>
         </div>
-        <p class="cli-alt">The install writes the workspace mirror for the bundle — it does not touch any app data. What the Solo Optometrist WorkBench carries, piece by piece: <a href="/docs/#cli-workbench">the WorkBench section of the full guide</a>.</p>
+        <p class="cli-alt">The install writes the workspace mirror for the bundle — it does not touch any app data. What the Solo Optometrist WorkBench carries, piece by piece: <a href="docs/#cli-workbench">the WorkBench section of the full guide</a>.</p>
       </div>
     </section>
 
@@ -281,7 +281,7 @@ FCX-2VJD2S  workbench:solo-optometry  Solo Optometrist WorkBench
     <section class="section" id="packs" aria-label="One-file packs" style="padding-top: 0;">
       <div class="kicker">Packs</div>
       <h2 style="margin-bottom: 6px;">One-file packs, straight from the file</h2>
-      <p class="explain" style="max-width: 680px;">Every installable item is a folder of small files — zip the folder and rename the zip to the item's pack extension, and the file itself becomes the installer: <code>.fcxext</code> for an Extension, <code>.fcxtheme</code> for a theme, <code>.fcxcapsule</code> for a capsule, <code>.fcxwb</code> for a WorkBench, <code>.fcxtemplate</code> for a template, <code>.fcxsnippet</code> for a snippet. Hand the file to <strong>fcx install</strong> and it reads the pack straight off the file itself — no marketplace round trip, no network — so packs travel by email, USB stick or a shared clinic folder. The pack must carry its manifest at the top of the archive (the bundle's <code>workbench.json</code> for WorkBench packs); the files land as one folder per installed item in the CLI's workspace, the install joins <code>fcx install list</code> like any other, and the printed code switches the item on in the app. The full format specification, every manifest field included: <a href="/docs/#packs">one-file packs</a>.</p>
+      <p class="explain" style="max-width: 680px;">Every installable item is a folder of small files — zip the folder and rename the zip to the item's pack extension, and the file itself becomes the installer: <code>.fcxext</code> for an Extension, <code>.fcxtheme</code> for a theme, <code>.fcxcapsule</code> for a capsule, <code>.fcxwb</code> for a WorkBench, <code>.fcxtemplate</code> for a template, <code>.fcxsnippet</code> for a snippet. Hand the file to <strong>fcx install</strong> and it reads the pack straight off the file itself — no marketplace round trip, no network — so packs travel by email, USB stick or a shared clinic folder. The pack must carry its manifest at the top of the archive (the bundle's <code>workbench.json</code> for WorkBench packs); the files land as one folder per installed item in the CLI's workspace, the install joins <code>fcx install list</code> like any other, and the printed code switches the item on in the app. The full format specification, every manifest field included: <a href="docs/#packs">one-file packs</a>.</p>
       <div class="term" data-title="fcx install — a pack received as a file">
 <div class="term-cmd">fcx install ~/Downloads/midnight-plus.fcxtheme</div>
 <div class="term-out">Reading pack
@@ -297,7 +297,7 @@ OK    theme.json
 ╰─────────────────────────────────────────────────────────╯
 Enable it in the app: Settings → Marketplace → install by code FCX-XKPJSD</div>
       </div>
-      <p class="explain" style="max-width: 680px;">On phones and tablets a received pack loads straight from the file too. How to zip, what the installer checks first, and the six extensions in detail: <a href="/docs/#cli-pack">the pack section of the full guide</a>.</p>
+      <p class="explain" style="max-width: 680px;">On phones and tablets a received pack loads straight from the file too. How to zip, what the installer checks first, and the six extensions in detail: <a href="docs/#cli-pack">the pack section of the full guide</a>.</p>
     </section>
 
     <!-- 4. SERVE -->
@@ -323,7 +323,7 @@ Enable it in the app: Settings → Marketplace → install by code FCX-XKPJSD</d
           </tbody>
         </table>
       </div>
-      <p class="explain" style="max-width: 680px;">How the mirror fits into an offline clinic, and how it differs from <code>fcx open</code> below: <a href="/docs/#cli-web">the local workspace web section of the full guide</a>.</p>
+      <p class="explain" style="max-width: 680px;">How the mirror fits into an offline clinic, and how it differs from <code>fcx open</code> below: <a href="docs/#cli-web">the local workspace web section of the full guide</a>.</p>
     </section>
 
     <!-- 4b. OPEN -->
@@ -368,11 +368,11 @@ Local workspace stopped.</div>
           <li><span><strong>fcx open --no-open</strong> — start the server without opening a browser, for a machine you plan to reach from another device on the clinic network.</span></li>
         </ol>
         <p><strong>Ctrl+C</strong> stops the server. Started from the console menu (bare <code>fcx</code>), stopping hands control back to the menu instead of ending the session. A few small check-up addresses sit under the page — <code>/health</code> and <code>/api/status</code> return the account email, a device summary and counts in plain JSON, and nothing more personal than that.</p>
-        <p class="cli-alt">The fuller story — sharing across the clinic network, the port fallback, the myth about Wi-Fi: <a href="/docs/#cli-web">the local workspace web section of the full guide</a>.</p>
+        <p class="cli-alt">The fuller story — sharing across the clinic network, the port fallback, the myth about Wi-Fi: <a href="docs/#cli-web">the local workspace web section of the full guide</a>.</p>
       </div>
       <div class="note">
         <span data-icon="WifiOff" data-icon-size="17"></span>
-        <p><b>"The local web only works on a Wi-Fi" is a myth.</b> It works with no network at all — the page is served by the machine itself, and the internet is only ever asked for a bundle that is not cached yet or a catalog sync. The LAN address appears only when a clinic network exists; its absence is normal, not a fault. If a page will not open, <a href="/docs/#troubleshooting">troubleshooting</a> has the fix.</p>
+        <p><b>"The local web only works on a Wi-Fi" is a myth.</b> It works with no network at all — the page is served by the machine itself, and the internet is only ever asked for a bundle that is not cached yet or a catalog sync. The LAN address appears only when a clinic network exists; its absence is normal, not a fault. If a page will not open, <a href="docs/#troubleshooting">troubleshooting</a> has the fix.</p>
       </div>
     </section>
 
@@ -381,7 +381,7 @@ Local workspace stopped.</div>
       <div class="kicker">Care</div>
       <h2 style="margin-bottom: 6px;">The keepalive daemon — fcx alive</h2>
       <p class="explain" style="max-width: 680px;">The keepalive daemon re-checks this machine's licence with the registry on a schedule — any interval from 5 to 1440 minutes, 10 by default — so the admin Devices page always shows the machine as current, without anyone remembering to. Four forms: <strong>fcx alive start</strong> runs it in the background, detached from the terminal (a licence is required); <strong>fcx alive run</strong> keeps the same loop in the foreground until Ctrl+C stops it; <strong>fcx alive status</strong> — the default — shows whether it is running, since when, and the recent pings; <strong>fcx alive stop</strong> stops it. Signing out (<code>fcx logout</code>) stops it automatically. The interval is a CLI setting: <code>fcx alive start --interval N</code> stores a new value, or change it with <code>fcx config set keepalive.intervalMinutes</code>.</p>
-      <p class="explain" style="max-width: 680px;">The licence itself stays private on the machine; <a href="/docs/#security">security and privacy</a> explains what the checks send and what they never share, and <a href="/docs/#cli-account">the account section of the full guide</a> covers the sign-in flow the daemon keeps current.</p>
+      <p class="explain" style="max-width: 680px;">The licence itself stays private on the machine; <a href="docs/#security">security and privacy</a> explains what the checks send and what they never share, and <a href="docs/#cli-account">the account section of the full guide</a> covers the sign-in flow the daemon keeps current.</p>
     </section>
 
     <!-- 4d. UPDATE -->
@@ -398,7 +398,7 @@ Local workspace stopped.</div>
 
 OK    You're up to date — focuscasex 3.1.0 is the registry's current release.</div>
       </div>
-      <p class="explain" style="max-width: 680px;">Or simply re-run the install command from the <a href="#install">top of this page</a>; <code>fcx --version</code> confirms the build afterwards. Network trouble here is a warning, not a failure — the command exits cleanly and you can retry later. The app and the CLI ship from the same pipeline, so a release lands on both ends together. The care routine around updates: <a href="/docs/#cli-care">keeping the clinic current</a>.</p>
+      <p class="explain" style="max-width: 680px;">Or simply re-run the install command from the <a href="#install">top of this page</a>; <code>fcx --version</code> confirms the build afterwards. Network trouble here is a warning, not a failure — the command exits cleanly and you can retry later. The app and the CLI ship from the same pipeline, so a release lands on both ends together. The care routine around updates: <a href="docs/#cli-care">keeping the clinic current</a>.</p>
     </section>
 
     <!-- 4e. CONFIG -->
@@ -417,7 +417,7 @@ OK    You're up to date — focuscasex 3.1.0 is the registry's current release.<
 ╰──────────────────────────────────╯</div>
 <div class="term-note"># a fresh machine: the defaults, before the wizard has run</div>
       </div>
-      <p class="explain" style="max-width: 680px;">The same settings in context: <a href="/docs/#cli-care">keeping the clinic current</a>.</p>
+      <p class="explain" style="max-width: 680px;">The same settings in context: <a href="docs/#cli-care">keeping the clinic current</a>.</p>
     </section>
 
     <!-- 4f. SYNC -->
@@ -435,7 +435,7 @@ OK    You're up to date — focuscasex 3.1.0 is the registry's current release.<
   bundles      4
   snippets     7</div>
       </div>
-      <p class="explain" style="max-width: 680px;">The cache is also the first thing <a href="#diagnostics">fcx vitals</a> checks. Refreshing as part of the care routine: <a href="/docs/#cli-care">keeping the clinic current</a>.</p>
+      <p class="explain" style="max-width: 680px;">The cache is also the first thing <a href="#diagnostics">fcx vitals</a> checks. Refreshing as part of the care routine: <a href="docs/#cli-care">keeping the clinic current</a>.</p>
     </section>
 
     <!-- 4g. DIAGNOSTICS -->
@@ -502,14 +502,14 @@ WARN  Nothing installed yet  (fcx marketplace)
 ╰───────────────────────────╯</div>
         </div>
       </div>
-      <p class="explain" style="max-width: 680px;">Both commands in context, plus the whole care routine: <a href="/docs/#cli-care">keeping the clinic current</a>. When something looks wrong, start with <code>fcx vitals</code> — <a href="#troubleshooting">troubleshooting</a> below covers the rest.</p>
+      <p class="explain" style="max-width: 680px;">Both commands in context, plus the whole care routine: <a href="docs/#cli-care">keeping the clinic current</a>. When something looks wrong, start with <code>fcx vitals</code> — <a href="#troubleshooting">troubleshooting</a> below covers the rest.</p>
     </section>
 
     <!-- 5. COMMAND REFERENCE -->
     <section class="section" id="reference" aria-label="Command reference" style="padding-top: 0;">
       <div class="kicker">Reference</div>
       <h2 style="margin-bottom: 6px;">Command reference</h2>
-      <p class="explain" style="max-width: 680px;">Every command with its exact syntax. Anything in brackets is optional; the same table lives in the <a href="/docs/#cli-reference">full guide</a>, and <code>fcx help &lt;command&gt;</code> or <code>fcx &lt;command&gt; --help</code> prints the authoritative text on your machine.</p>
+      <p class="explain" style="max-width: 680px;">Every command with its exact syntax. Anything in brackets is optional; the same table lives in the <a href="docs/#cli-reference">full guide</a>, and <code>fcx help &lt;command&gt;</code> or <code>fcx &lt;command&gt; --help</code> prints the authoritative text on your machine.</p>
       <div class="cli-ref-scroll">
         <table class="cli-ref">
           <thead>
@@ -545,7 +545,7 @@ WARN  Nothing installed yet  (fcx marketplace)
             <tr><td>fcx alive start|stop|status|run</td><td>Keepalive daemon — re-checks the licence with the registry on a schedule so the Devices page stays current (<a href="#keepalive">above</a>). Interval 5–1440 minutes, 10 by default.</td></tr>
             <tr><td>fcx config list|get|set|reset [--json]</td><td>The CLI's settings as dotted keys — <code>workspaceDir</code>, <code>setupDone</code>, <code>keepalive.intervalMinutes</code>, <code>appearance.accent</code>. Unknown keys are rejected with the key list as a hint.</td></tr>
             <tr><td>fcx update</td><td>Compare your build with the registry's catalog and print the one-line install command when a newer CLI ships. Network trouble is a warning, not a failure.</td></tr>
-            <tr><td>fcx mcp</td><td>Print the MCP server URL, the pairing flow and ready-to-paste setup snippets for eight agents. The full walkthrough: <a href="/docs/mcp/">MCP &amp; AI agents</a>.</td></tr>
+            <tr><td>fcx mcp</td><td>Print the MCP server URL, the pairing flow and ready-to-paste setup snippets for eight agents. The full walkthrough: <a href="docs/mcp/">MCP &amp; AI agents</a>.</td></tr>
             <tr><td>fcx version / --version</td><td>Print the CLI version — it tracks the platform release.</td></tr>
             <tr><td>--help, -h</td><td>Show help — the grouped list on bare <b>fcx</b>, per command with <b>fcx &lt;command&gt; --help</b>.</td></tr>
           </tbody>
@@ -568,7 +568,7 @@ WARN  Nothing installed yet  (fcx marketplace)
             </tbody>
           </table>
         </div>
-        <p class="cli-alt">One line worth knowing: the device licence lives on the device itself, private to it — never printed, never synced. <a href="/docs/#security">Security and privacy</a> has the whole picture.</p>
+        <p class="cli-alt">One line worth knowing: the device licence lives on the device itself, private to it — never printed, never synced. <a href="docs/#security">Security and privacy</a> has the whole picture.</p>
       </div>
     </section>
 
@@ -577,7 +577,7 @@ WARN  Nothing installed yet  (fcx marketplace)
       <div class="kicker">Automation</div>
       <h2 style="margin-bottom: 6px;">MCP and AI agents — fcx mcp</h2>
       <p class="explain" style="max-width: 680px;"><strong>fcx mcp</strong> prints the FocusCaseX MCP server URL, the pairing flow and setup snippets for eight agents — Claude Code, Claude Desktop, Cursor, Windsurf, VS Code, Cline, Gemini CLI and Codex CLI — ready to paste into each one's settings. Pairing works from the app: <strong>Settings → MCP → Connect agent</strong>, and the app issues a 6-digit code (with a QR holding the same payload); the agent trades that code for the scopes you approved, and every write lands in the app as a pending action you approve or deny.</p>
-      <p class="explain" style="max-width: 680px;">The full walkthrough — the tool catalog, the pairing steps, per-agent snippets and automation recipes: <a href="/docs/mcp/">MCP &amp; AI agents</a> and <a href="/docs/#cli-mcp">the MCP section of the full guide</a>.</p>
+      <p class="explain" style="max-width: 680px;">The full walkthrough — the tool catalog, the pairing steps, per-agent snippets and automation recipes: <a href="docs/mcp/">MCP &amp; AI agents</a> and <a href="docs/#cli-mcp">the MCP section of the full guide</a>.</p>
     </section>
 
     <!-- 6. TROUBLESHOOTING -->
@@ -598,13 +598,13 @@ WARN  Nothing installed yet  (fcx marketplace)
             <tr><td>catalog fetch fails</td><td>Run <b>fcx sync</b> to refresh the cache, or check the network. <b>fcx vitals --offline</b> passes with a cached catalog, so installs keep working without the network.</td></tr>
             <tr><td>This screen needs an interactive terminal</td><td>The console and the marketplace are full-screen views — they print this hint when the output is piped. Run them in a real terminal, or use the non-interactive paths: <b>fcx catalog</b>, <b>fcx install &lt;id-or-code&gt;</b>.</td></tr>
             <tr><td>port already in use</td><td>Start the server on another port: <b>fcx serve --port &lt;other&gt;</b> or <b>fcx open --port &lt;other&gt;</b>. An explicitly named port that is busy stays an error; without <b>--port</b>, <b>fcx open</b> slides to the next free one on its own.</td></tr>
-            <tr><td>a pack file will not install</td><td>A pack is an ordinary zip renamed to its pack extension — it must carry its manifest at the top of the archive (<b>workbench.json</b> for WorkBench packs). Zipping a parent folder puts the manifest one level down, where the installer cannot read it; re-zip the folder so the manifest sits at the top. The layout: <a href="/docs/#packs">one-file packs</a>.</td></tr>
+            <tr><td>a pack file will not install</td><td>A pack is an ordinary zip renamed to its pack extension — it must carry its manifest at the top of the archive (<b>workbench.json</b> for WorkBench packs). Zipping a parent folder puts the manifest one level down, where the installer cannot read it; re-zip the folder so the manifest sits at the top. The layout: <a href="docs/#packs">one-file packs</a>.</td></tr>
             <tr><td>version mismatch</td><td>Run <b>fcx update</b> — it prints the one-line command when a newer build ships — or re-run the install command from the top of this page, then check <b>fcx --version</b>.</td></tr>
-            <tr><td>the FCX- code is refused</td><td>Codes are exact — paste rather than retype, and make sure it is the code issued for your licence email. If the refusal says the device limit is full, your clinic owner moves the licence: the old machine is revoked, a fresh code is issued, and this machine activates. <a href="/docs/security/">How devices and limits work</a>.</td></tr>
+            <tr><td>the FCX- code is refused</td><td>Codes are exact — paste rather than retype, and make sure it is the code issued for your licence email. If the refusal says the device limit is full, your clinic owner moves the licence: the old machine is revoked, a fresh code is issued, and this machine activates. <a href="docs/security/">How devices and limits work</a>.</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="explain" style="max-width: 680px;">The longer list, including the Android side: <a href="/docs/#troubleshooting">troubleshooting in the full guide</a> and the <a href="/updates/">Updates</a>.</p>
+      <p class="explain" style="max-width: 680px;">The longer list, including the Android side: <a href="docs/#troubleshooting">troubleshooting in the full guide</a> and the <a href="updates/">Updates</a>.</p>
     </section>
 
     <!-- 7. WHERE NEXT -->
@@ -612,37 +612,37 @@ WARN  Nothing installed yet  (fcx marketplace)
       <div class="kicker">Keep reading</div>
       <h2 style="margin-bottom: 6px;">Where next</h2>
       <div class="entries" style="margin-top: 20px;">
-        <a class="entry" href="/docs/getting-started/">
+        <a class="entry" href="docs/getting-started/">
           <span class="tile"><span data-icon="BookOpen" data-icon-size="19"></span></span>
           <h3>Getting started</h3>
           <p>New to FocusCaseX? Install the app, sign in and take the workspace tour.</p>
           <span class="go">Open<span data-icon="ArrowRight" data-icon-size="15"></span></span>
         </a>
-        <a class="entry" href="/docs/">
+        <a class="entry" href="docs/">
           <span class="tile"><span data-icon="Workflow" data-icon-size="19"></span></span>
           <h3>The full guide</h3>
           <p>Everything on one page — the app, the setup wizard, packs, every fcx command, security and the FAQ.</p>
           <span class="go">Open<span data-icon="ArrowRight" data-icon-size="15"></span></span>
         </a>
-        <a class="entry" href="/docs/#packs">
+        <a class="entry" href="docs/#packs">
           <span class="tile"><span data-icon="Package" data-icon-size="19"></span></span>
           <h3>One-file packs</h3>
           <p>The six pack extensions, the manifest fields and how the installer reads a pack straight off the file.</p>
           <span class="go">Open<span data-icon="ArrowRight" data-icon-size="15"></span></span>
         </a>
-        <a class="entry" href="/docs/#troubleshooting">
+        <a class="entry" href="docs/#troubleshooting">
           <span class="tile"><span data-icon="CircleHelp" data-icon-size="19"></span></span>
           <h3>Questions, in the guide</h3>
           <p>Plain answers to the questions clinics ask most — licences, devices, offline use, updates.</p>
           <span class="go">Open<span data-icon="ArrowRight" data-icon-size="15"></span></span>
         </a>
-        <a class="entry" href="/docs/mcp/">
+        <a class="entry" href="docs/mcp/">
           <span class="tile"><span data-icon="Bot" data-icon-size="19"></span></span>
           <h3>MCP &amp; AI agents</h3>
           <p>Pair Claude, Cursor, VS Code and friends to the clinic — that is what <b>fcx mcp</b> sets up.</p>
           <span class="go">Open<span data-icon="ArrowRight" data-icon-size="15"></span></span>
         </a>
-        <a class="entry" href="/install/#cli">
+        <a class="entry" href="install/#cli">
           <span class="tile"><span data-icon="Download" data-icon-size="19"></span></span>
           <h3>Install guide — CLI section</h3>
           <p>The short version of this page, next to the Android install.</p>
@@ -685,10 +685,10 @@ WARN  Nothing installed yet  (fcx marketplace)
           '<a class="brand" href="/">' + FCX.icon("Stethoscope", 20) + '<span>FocusCaseX</span></a>' +
           '<nav class="nav">' +
           '<a href="/">Overview</a>' +
-          '<a href="/marketplace/">Marketplace</a>' +
-          '<a href="/pricing/">Pricing</a>' +
-          '<a href="/docs/">Docs</a>' +
-          '<a href="/updates/">Updates</a>' +
+          '<a href="marketplace/">Marketplace</a>' +
+          '<a href="pricing/">Pricing</a>' +
+          '<a href="docs/">Docs</a>' +
+          '<a href="updates/">Updates</a>' +
           '</nav></div></div>';
       }
       if (footer && !footer.firstChild) {
@@ -696,7 +696,7 @@ WARN  Nothing installed yet  (fcx marketplace)
           '<div class="foot"><div class="wrap foot-inner">' +
           '<div><div class="foot-brand">' + FCX.icon("Stethoscope", 17) + ' FocusCaseX</div>' +
           '<div class="foot-status">FocusCaseX documentation · maintained by CaseX Labs</div></div>' +
-          '<div class="foot-links"><a href="/docs/">Documentation</a><a href="/docs/cli/">FCX CLI</a><a href="/updates/">Updates</a><a href="/install/">Install guide</a></div>' +
+          '<div class="foot-links"><a href="docs/">Documentation</a><a href="docs/cli/">FCX CLI</a><a href="updates/">Updates</a><a href="install/">Install guide</a></div>' +
           '</div></div>';
       }
       FCX.wireCopyButtons(document);
