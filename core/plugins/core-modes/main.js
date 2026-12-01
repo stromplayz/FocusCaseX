@@ -33,7 +33,7 @@
     },
     developer: {
       label: "Developer mode",
-      blurb: "The customization profile — snippets host, capsule spec/logic editing and UI page editing unlock.",
+      blurb: "The customization profile — snippets host, capsule spec/logic editing and UI page editing.",
       icon: "Code2",
     },
   };

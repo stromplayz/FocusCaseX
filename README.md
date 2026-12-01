@@ -28,7 +28,7 @@ Two static JSON endpoints (no server, no build — plain files on Pages):
     "level": "update",
     "action": { "label": "DOWNLOAD UPDATE V2.2.4", "kind": "core-pull" }
   },
-  "corePlugins": [                  // pulled by the core-updater on user confirmation — 8 plugins in v2.2.4
+  "corePlugins": [                  // pulled by the core-updater on user confirmation — 8 extensions in v2.2.4
     { "id": "core-ui", "version": "2.0.0",
       "files": { "manifest": "plugins/core-ui/manifest.json", "main": "plugins/core-ui/main.js" },
       "enable": true }
@@ -66,7 +66,7 @@ app boot ──▶ fetch api/core.json (stale-while-revalidate)
              └─ no redeploys: publish here, clients pull on their next boot
 ```
 
-**Core plugins are ordinary plugins once installed** — they run through the same plugin host + CSS system as any
+**Core extensions are ordinary extensions once installed** — they run through the same plugin host + CSS system as any
 extension. That's the point of Update v2: *core-ui modification rides the plugin system*, so the app's default
 chrome (settings, sidebar, left/right panels, tabs) can evolve entirely from this repo.
 
