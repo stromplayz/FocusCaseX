@@ -29,7 +29,8 @@ const problems = [];
 
 /* WorkBenches publish separately (catalog.workbenches) and ride the registry
    as their own TOP-LEVEL key — they must never appear inside the items[] feed
-   below, so older APK builds never meet an unknown "workbench" kind. */
+   below, so older APK builds never meet an unknown "workbench" kind. Same
+   protection for the CapsuleBundles (catalog.bundles, kind "bundle"). */
 const workbenches = Array.isArray(catalog.workbenches) ? catalog.workbenches : [];
 for (const wb of workbenches) {
   if (wb.files) {
@@ -37,6 +38,36 @@ for (const wb of workbenches) {
       const p = join(ROOT, rel);
       if (!existsSync(p)) problems.push(`${wb.id}: missing ${layer} file ${rel}`);
     }
+  }
+}
+
+const bundles = Array.isArray(catalog.bundles) ? catalog.bundles : [];
+const catalogCapsuleIds = new Set(
+  (Array.isArray(catalog.items) ? catalog.items : [])
+    .filter((it) => it && it.kind === "capsule" && it.meta && typeof it.meta.capsuleId === "string")
+    .map((it) => it.meta.capsuleId)
+);
+for (const b of bundles) {
+  if (b.files) {
+    for (const [layer, rel] of Object.entries(b.files)) {
+      const p = join(ROOT, rel);
+      if (!existsSync(p)) problems.push(`${b.id}: missing ${layer} file ${rel}`);
+    }
+  }
+  /* every section's capsuleIds must resolve to a capsule item in this catalog —
+     a bundle that installs capsules the catalog does not carry is broken data. */
+  const deduped = new Set();
+  for (const section of Array.isArray(b.sections) ? b.sections : []) {
+    for (const cid of Array.isArray(section.capsuleIds) ? section.capsuleIds : []) {
+      deduped.add(cid);
+      if (!catalogCapsuleIds.has(cid)) problems.push(`${b.id}: section "${section.title}" references capsule ${cid} not present in catalog.items`);
+    }
+  }
+  if (typeof b.capsules === "number" && b.capsules !== deduped.size) {
+    problems.push(`${b.id}: capsules count ${b.capsules} does not match ${deduped.size} deduped section ids`);
+  }
+  if (typeof b.pages === "number" && b.placements && typeof b.placements === "object" && !Array.isArray(b.placements) && b.pages !== Object.keys(b.placements).length) {
+    problems.push(`${b.id}: pages count ${b.pages} does not match ${Object.keys(b.placements).length} placements`);
   }
 }
 
@@ -58,6 +89,7 @@ for (const s of catalog.snippets ?? []) {
 const counts = {};
 for (const item of present) counts[item.kind] = (counts[item.kind] ?? 0) + 1;
 counts.all = present.length;
+counts.bundles = bundles.length;
 
 /* the app-release database — every FocusCaseXDroid release with its
    version code, bundled core and changelog (releases.json at the repo
@@ -77,7 +109,7 @@ const registry = {
   coreVersion: core?.version ?? "0.0.0",
   app: {
     name: "FocusCaseX",
-    repo: "stromplayz/FocusCaseX",
+    repo: "stromplayz/FocusCaseX-Android-Demo",
     ...(releases
       ? {
           latestRelease: releases[0]?.version ?? null,
@@ -89,6 +121,7 @@ const registry = {
   items: present,
   snippets: catalog.snippets ?? [],
   workbenches,
+  bundles,
 };
 
 writeFileSync(registryPath, JSON.stringify(registry, null, 2) + "\n");
@@ -98,4 +131,4 @@ if (problems.length > 0) {
   for (const p of problems) console.error("  -", p);
   process.exit(1);
 }
-console.log(`registry built: ${present.length} items + ${workbenches.length} workbenches (${JSON.stringify(counts)}) → api/registry.json`);
+console.log(`registry built: ${present.length} items + ${workbenches.length} workbenches + ${bundles.length} bundles (${JSON.stringify(counts)}) → api/registry.json`);

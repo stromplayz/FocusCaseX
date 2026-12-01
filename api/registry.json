@@ -1,12 +1,77 @@
 {
   "schema": "fcx.market.registry.v1",
-  "generatedAt": "2026-11-26T01:41:53.584Z",
+  "generatedAt": "2026-12-01T16:49:25.587Z",
   "coreVersion": "2.2.4",
   "app": {
     "name": "FocusCaseX",
-    "repo": "stromplayz/FocusCaseX",
-    "latestRelease": "2.5.0",
+    "repo": "stromplayz/FocusCaseX-Android-Demo",
+    "latestRelease": "2.10.1",
     "releases": [
+      {
+        "version": "2.10.1",
+        "versionCode": 41,
+        "core": "2.2.4",
+        "date": "2026-11-30",
+        "apk": "FocusCaseX-v2.10.1.apk",
+        "notes": [
+          "CapsuleBundles — a new bundle kind in the Marketplace; the Bundles tab lists every multi-pack install and the spotlight strip puts the newest bundle up front",
+          "Solo Practice Essentials — 29 capsules and 33 pages in one install, six sections: Front desk, Clinical, Surgical, Opticals & stock, Money & claims, Practice pulse",
+          "Three more packs — Front Desk Pack, Surgical Suite, Optics Retail",
+          "Four original capsules — dayline (ui-dayline), pulse grid (ui-pulsegrid), chase list (ui-chase), moneyline (ui-moneyline)",
+          "Marketplace responsive fix — mobile and desktop layouts hold their shape at every width",
+          "Capsule-first seeds — fresh workspaces seed capsules before anything else",
+          "Brand copy sweep across the workspace and the Marketplace",
+          "App version 2.10.1 · core 2.2.4 · versionCode 41"
+        ]
+      },
+      {
+        "version": "2.9.0",
+        "versionCode": 39,
+        "core": "2.2.4",
+        "date": "2026-11-26",
+        "apk": "FocusCaseX-v2.9.0.apk",
+        "notes": [
+          "Admin OTP licence system — devices activate with an owner-issued FCX code, same device is remembered, the owner manages codes and devices",
+          "Own registry install: curl -fsSL stromplayz.github.io/FocusCaseX-Main-Web/install.sh | bash installs the fcx CLI (activate / status / update included)",
+          "Install page rebuilt — Terminal, Android, Desktop (coming soon) and iOS (coming soon)"
+        ]
+      },
+      {
+        "version": "2.8.0",
+        "versionCode": 38,
+        "core": "2.2.4",
+        "date": "2026-11-26",
+        "apk": "FocusCaseX-v2.8.0.apk",
+        "notes": [
+          "Install confirmation lands every time — deep-link ACK protocol between the host and the workspace",
+          "MCP setup agent grid — 8 agents with icons, install commands and config snippets",
+          "WorkBench deep links open the full install confirmation dialog directly"
+        ]
+      },
+      {
+        "version": "2.7.0",
+        "versionCode": 37,
+        "core": "2.2.4",
+        "date": "2026-11-25",
+        "apk": "FocusCaseX-v2.7.0.apk",
+        "notes": [
+          "Solo Optometrist WorkBench — one install sets up the complete EMR (extensions, capsules, templates, snippets, theme)",
+          "WorkBench mode switcher — shuffle between setups like modes, active mode tracked everywhere",
+          "Deep-link install race fixed"
+        ]
+      },
+      {
+        "version": "2.6.9",
+        "versionCode": 36,
+        "core": "2.2.4",
+        "date": "2026-11-25",
+        "apk": "FocusCaseX-v2.6.9.apk",
+        "notes": [
+          "MCP expansion — 32 tools across read / write-on-confirmation / builders",
+          "Code + QR pairing with per-agent scopes and a pending-action tray",
+          "WorkBench feature introduced — one-install full EMR bundles"
+        ]
+      },
       {
         "version": "2.5.0",
         "versionCode": 27,
@@ -92,10 +157,11 @@
   },
   "counts": {
     "plugin": 24,
-    "capsule": 28,
+    "capsule": 60,
     "theme": 23,
     "template": 16,
-    "all": 91
+    "all": 123,
+    "bundles": 4
   },
   "items": [
     {
@@ -1670,7 +1736,7 @@
       "kind": "template",
       "name": "Refraction note",
       "tagline": "Subjective refraction with final Rx, VA and near add working space.",
-      "description": "The daily bread-and-butter refraction page: dry & cyclo refraction tables, final Rx with VA line, near addition and the prescribing decision trail. Pairs with the vitals panel capsule for the latest recorded values.",
+      "description": "The daily bread-and-butter refraction page: dry & cyclo refraction tables, final Rx with VA line, near addition and the prescribing decision trail. Pairs with the vitals panel capsule for the latest values on the chart.",
       "author": "CaseX Clinical Team",
       "version": "1.0.0",
       "category": "Clinical",
@@ -2467,6 +2533,848 @@
       }
     },
     {
+      "id": "capsule:ui-theatre",
+      "kind": "capsule",
+      "name": "Surgery & theatre",
+      "tagline": "The theatre pipeline — Scheduled, Pre-op cleared, Theatre, Post-op as stage columns with…",
+      "description": "The theatre pipeline — Scheduled, Pre-op cleared, Theatre, Post-op as stage columns with count badges, camp and pre-op chips, one-tap stage advance, and tiles for today's cases, reviews due and camps booked.",
+      "author": "CaseX Labs",
+      "version": "1.0.0",
+      "category": "Boards",
+      "tags": [
+        "capsule",
+        "boards",
+        "surgery",
+        "theatre"
+      ],
+      "icon": "Stethoscope",
+      "rating": null,
+      "reviews": 59,
+      "downloads": 3503,
+      "released": "2026-11-30",
+      "verified": true,
+      "featured": false,
+      "meta": {
+        "capsuleId": "ui-theatre"
+      }
+    },
+    {
+      "id": "capsule:ui-postop-chase",
+      "kind": "capsule",
+      "name": "Post-op chase",
+      "tagline": "The post-op review chase list — every D1/W1/M1 review in the surgery tracker banded by ur…",
+      "description": "The post-op review chase list — every D1/W1/M1 review in the surgery tracker banded by urgency with cadence and surgery chips, one tap to the patient file. Book review writes the review into the appointment book for the desk to slot and flip its token to booked.",
+      "author": "CaseX Labs",
+      "version": "1.0.0",
+      "category": "Boards",
+      "tags": [
+        "capsule",
+        "boards",
+        "post-op",
+        "chase"
+      ],
+      "icon": "BellRing",
+      "rating": null,
+      "reviews": 118,
+      "downloads": 2074,
+      "released": "2026-11-30",
+      "verified": true,
+      "featured": false,
+      "meta": {
+        "capsuleId": "ui-postop-chase"
+      }
+    },
+    {
+      "id": "capsule:ui-qboard",
+      "kind": "capsule",
+      "name": "Waiting room Q-board",
+      "tagline": "Lobby display of live tokens with colour-banded wait clocks (calm, amber at 20 min, red a…",
+      "description": "Lobby display of live tokens with colour-banded wait clocks (calm, amber at 20 min, red at 40), a now-serving highlight, the next-up strip and average-wait tiles, read straight from the waiting-room table.",
+      "author": "CaseX Labs",
+      "version": "1.0.0",
+      "category": "Boards",
+      "tags": [
+        "capsule",
+        "boards",
+        "waiting",
+        "room",
+        "q-board"
+      ],
+      "icon": "Clock",
+      "rating": null,
+      "reviews": 53,
+      "downloads": 1149,
+      "released": "2026-11-30",
+      "verified": true,
+      "featured": false,
+      "meta": {
+        "capsuleId": "ui-qboard"
+      }
+    },
+    {
+      "id": "capsule:ui-day-close",
+      "kind": "capsule",
+      "name": "Day close",
+      "tagline": "Day-close money desk — Cash/UPI/Card tiles, the net tile, the drawer reconciliation (coun…",
+      "description": "Day-close money desk — Cash/UPI/Card tiles, the net tile, the drawer reconciliation (counted vs banked vs carry with a zero-variance chip) and the close-the-day checklist, read from the day sheet's two tables.",
+      "author": "CaseX Labs",
+      "version": "1.0.0",
+      "category": "Overview",
+      "tags": [
+        "capsule",
+        "overview",
+        "day",
+        "close"
+      ],
+      "icon": "BadgeCheck",
+      "rating": null,
+      "reviews": 119,
+      "downloads": 4095,
+      "released": "2026-11-30",
+      "verified": true,
+      "featured": false,
+      "meta": {
+        "capsuleId": "ui-day-close"
+      }
+    },
+    {
+      "id": "capsule:ui-day-counters",
+      "kind": "capsule",
+      "name": "Day counter tiles",
+      "tagline": "Compact money and activity strip — one headline tile per counter (consultations billed, o…",
+      "description": "Compact money and activity strip — one headline tile per counter (consultations billed, optics billed, pharma billed) over a collected-today total, read from the day sheet ledger. Works on any clinic table: the tile defs are spec keys — table: picks the table by header signature, tiles: is the label column (one tile per value, count aggregate) and money: the summed column (sum aggregate). Point the same keys at the appointment book for expected money or at the no-shows table for no-show counts.",
+      "author": "CaseX Labs",
+      "version": "1.0.0",
+      "category": "Overview",
+      "tags": [
+        "capsule",
+        "overview",
+        "day",
+        "counter",
+        "tiles"
+      ],
+      "icon": "Calculator",
+      "rating": null,
+      "reviews": 184,
+      "downloads": 1108,
+      "released": "2026-11-30",
+      "verified": true,
+      "featured": false,
+      "meta": {
+        "capsuleId": "ui-day-counters"
+      }
+    },
+    {
+      "id": "capsule:ui-noshow-chase",
+      "kind": "capsule",
+      "name": "No-show chase",
+      "tagline": "Broken appointments as a chase desk — to-call / rebooked / unreachable / lost group chips…",
+      "description": "Broken appointments as a chase desk — to-call / rebooked / unreachable / lost group chips over urgency-banded rows with days-since chips, copy-ready phone numbers and the two-tries park rule. Log call is a dual write: one confirmed click appends the chase call to Clinic/CommsLog.md (direction out, channel call, reason No-show chase call) and increments the row's Attempts cell — a dash counts as 0.",
+      "author": "CaseX Labs",
+      "version": "1.0.0",
+      "category": "Boards",
+      "tags": [
+        "capsule",
+        "boards",
+        "no-show",
+        "chase"
+      ],
+      "icon": "Flame",
+      "rating": null,
+      "reviews": 221,
+      "downloads": 4729,
+      "released": "2026-11-30",
+      "verified": true,
+      "featured": false,
+      "meta": {
+        "capsuleId": "ui-noshow-chase"
+      }
+    },
+    {
+      "id": "capsule:ui-expiry-watch",
+      "kind": "capsule",
+      "name": "Expiry watch",
+      "tagline": "Expiry alarm strip for the page it sits on — pharmacy batches and emergency-tray items in…",
+      "description": "Expiry alarm strip for the page it sits on — pharmacy batches and emergency-tray items inside the 90-day window float up banded red or amber with days-left chips, batch codes and replace-by dates. Raise PO composes a draft purchase-order row in Clinic/PurchaseOrders.md from the row's item, batch and supplier — amount left blank for the pipeline, and raising the same item twice never duplicates the draft.",
+      "author": "CaseX Labs",
+      "version": "1.0.0",
+      "category": "Boards",
+      "tags": [
+        "capsule",
+        "boards",
+        "expiry",
+        "watch"
+      ],
+      "icon": "Timer",
+      "rating": null,
+      "reviews": 253,
+      "downloads": 3861,
+      "released": "2026-11-30",
+      "verified": true,
+      "featured": false,
+      "meta": {
+        "capsuleId": "ui-expiry-watch"
+      }
+    },
+    {
+      "id": "capsule:ui-rota-grid",
+      "kind": "capsule",
+      "name": "Rota grid",
+      "tagline": "The week roster board — one row per staff member, Mon-Sun shift-code cells read from the…",
+      "description": "The week roster board — one row per staff member, Mon-Sun shift-code cells read from the Weekly rota table, today's column accented, the OPD / OT / Camp / Off legend across the top. Leave register and clinic holidays sit on the page beneath the board.",
+      "author": "CaseX Labs",
+      "version": "1.0.0",
+      "category": "Boards",
+      "tags": [
+        "capsule",
+        "boards",
+        "rota",
+        "grid"
+      ],
+      "icon": "CalendarDays",
+      "rating": null,
+      "reviews": 283,
+      "downloads": 4243,
+      "released": "2026-11-30",
+      "verified": true,
+      "featured": false,
+      "meta": {
+        "capsuleId": "ui-rota-grid"
+      }
+    },
+    {
+      "id": "capsule:ui-trend-strip",
+      "kind": "capsule",
+      "name": "Trend strip",
+      "tagline": "Month-by-month collections strip — visit fees from the patient charts as rounded bars, wi…",
+      "description": "Month-by-month collections strip — visit fees from the patient charts as rounded bars, with the current month accented, a peak marker and a delta against the previous month.",
+      "author": "CaseX Labs",
+      "version": "1.0.0",
+      "category": "Overview",
+      "tags": [
+        "capsule",
+        "overview",
+        "trend",
+        "strip"
+      ],
+      "icon": "BarChart3",
+      "rating": null,
+      "reviews": 56,
+      "downloads": 1308,
+      "released": "2026-11-30",
+      "verified": true,
+      "featured": false,
+      "meta": {
+        "capsuleId": "ui-trend-strip"
+      }
+    },
+    {
+      "id": "capsule:ui-claim-desk",
+      "kind": "capsule",
+      "name": "Claims money desk",
+      "tagline": "The TPA pipeline with money attached — pre-auth → approved → billed → settled as stage co…",
+      "description": "The TPA pipeline with money attached — pre-auth → approved → billed → settled as stage columns with rupee sums, policy chips and aging, read from the insurance table.",
+      "author": "CaseX Labs",
+      "version": "1.0.0",
+      "category": "Boards",
+      "tags": [
+        "capsule",
+        "boards",
+        "claims",
+        "money",
+        "desk"
+      ],
+      "icon": "Calculator",
+      "rating": null,
+      "reviews": 270,
+      "downloads": 1122,
+      "released": "2026-11-30",
+      "verified": true,
+      "featured": false,
+      "meta": {
+        "capsuleId": "ui-claim-desk"
+      }
+    },
+    {
+      "id": "capsule:ui-lab-promises",
+      "kind": "capsule",
+      "name": "Lab promise clock",
+      "tagline": "The optical lab promise clock — jobs banded by promise state (overdue, due this week, bac…",
+      "description": "The optical lab promise clock — jobs banded by promise state (overdue, due this week, back later) with lab-name chips and the OPT-xxxx order-join token on every row, read from the lab jobs table.",
+      "author": "CaseX Labs",
+      "version": "1.0.0",
+      "category": "Boards",
+      "tags": [
+        "capsule",
+        "boards",
+        "lab",
+        "promise",
+        "clock"
+      ],
+      "icon": "Timer",
+      "rating": null,
+      "reviews": 220,
+      "downloads": 3336,
+      "released": "2026-11-30",
+      "verified": true,
+      "featured": false,
+      "meta": {
+        "capsuleId": "ui-lab-promises"
+      }
+    },
+    {
+      "id": "capsule:ui-referral-chase",
+      "kind": "capsule",
+      "name": "Referral chase",
+      "tagline": "The referral chase board — outgoing referrals band by report-back date while incoming one…",
+      "description": "The referral chase board — outgoing referrals band by report-back date while incoming ones await acknowledgment; every row carries direction, referred-to centre and letter chips.",
+      "author": "CaseX Labs",
+      "version": "1.0.0",
+      "category": "Boards",
+      "tags": [
+        "capsule",
+        "boards",
+        "referral",
+        "chase"
+      ],
+      "icon": "Mail",
+      "rating": null,
+      "reviews": 198,
+      "downloads": 2414,
+      "released": "2026-11-30",
+      "verified": true,
+      "featured": false,
+      "meta": {
+        "capsuleId": "ui-referral-chase"
+      }
+    },
+    {
+      "id": "capsule:ui-celebrations",
+      "kind": "capsule",
+      "name": "Celebrations",
+      "tagline": "The greeting board — the next seven days first, then the rest of the month: birthdays and…",
+      "description": "The greeting board — the next seven days first, then the rest of the month: birthdays and the wedding anniversary as dated rows with occasion, phone and sent chips, staff rows beside patient rows, day chips counting down to each date. Milestone ages (60th, 70th) and the greeting trail are part of the capsule contract; the sent tick confirms the WhatsApp or call went out and lands in the Comms log.",
+      "author": "CaseX Labs",
+      "version": "1.0.0",
+      "category": "Overview",
+      "tags": [
+        "capsule",
+        "overview",
+        "celebrations"
+      ],
+      "icon": "Sparkles",
+      "rating": null,
+      "reviews": 153,
+      "downloads": 4273,
+      "released": "2026-11-30",
+      "verified": true,
+      "featured": false,
+      "meta": {
+        "capsuleId": "ui-celebrations"
+      }
+    },
+    {
+      "id": "capsule:ui-feedback-board",
+      "kind": "capsule",
+      "name": "Patient voice",
+      "tagline": "The voice board — rating distribution tiles (5 / 4 / 3 counts) on top, then the chase lis…",
+      "description": "The voice board — rating distribution tiles (5 / 4 / 3 counts) on top, then the chase list: the one open item floats first with its aging chip, resolved praise and suggestions trail behind as calm quote-style rows. Open and Resolved filter chips collapse the board either way; nothing closes without a Closed on date.",
+      "author": "CaseX Labs",
+      "version": "1.0.0",
+      "category": "Boards",
+      "tags": [
+        "capsule",
+        "boards",
+        "patient",
+        "voice"
+      ],
+      "icon": "Quote",
+      "rating": null,
+      "reviews": 226,
+      "downloads": 2282,
+      "released": "2026-11-30",
+      "verified": true,
+      "featured": false,
+      "meta": {
+        "capsuleId": "ui-feedback-board"
+      }
+    },
+    {
+      "id": "capsule:ui-slotmap",
+      "kind": "capsule",
+      "name": "Hour occupancy map",
+      "tagline": "The day book as an hour map — one occupancy tile per Time slot with booked counts, fee to…",
+      "description": "The day book as an hour map — one occupancy tile per Time slot with booked counts, fee totals and visit chips, a slot × detail grid and the seven status lanes; the peak slot leads the row with the accent rail, and the front desk sees where the day fills and where it stays open.",
+      "author": "CaseX Labs",
+      "version": "1.0.0",
+      "category": "Boards",
+      "tags": [
+        "capsule",
+        "boards",
+        "hour",
+        "occupancy",
+        "map"
+      ],
+      "icon": "Clock",
+      "rating": null,
+      "reviews": 242,
+      "downloads": 2150,
+      "released": "2026-11-30",
+      "verified": true,
+      "featured": false,
+      "meta": {
+        "capsuleId": "ui-slotmap"
+      }
+    },
+    {
+      "id": "capsule:ui-clfitting",
+      "kind": "capsule",
+      "name": "Contact lens fittings",
+      "tagline": "The lens desk — trials, dispenses, lab orders and aftercare in one pipeline, curve and po…",
+      "description": "The lens desk — trials, dispenses, lab orders and aftercare in one pipeline, curve and power chips in mono, and the next-review chase for who is due back.",
+      "author": "CaseX Labs",
+      "version": "1.0.0",
+      "category": "Boards",
+      "tags": [
+        "capsule",
+        "boards",
+        "contact",
+        "lens",
+        "fittings"
+      ],
+      "icon": "Eye",
+      "rating": null,
+      "reviews": 218,
+      "downloads": 4270,
+      "released": "2026-11-30",
+      "verified": true,
+      "featured": false,
+      "meta": {
+        "capsuleId": "ui-clfitting"
+      }
+    },
+    {
+      "id": "capsule:ui-vt",
+      "kind": "capsule",
+      "name": "Vision therapy programs",
+      "tagline": "Vision-therapy desk — every active program chased by its next session, with diagnosis, se…",
+      "description": "Vision-therapy desk — every active program chased by its next session, with diagnosis, session counter and compliance chips, per-program momentum tiles and the next-session feed.",
+      "author": "CaseX Labs",
+      "version": "1.0.0",
+      "category": "Boards",
+      "tags": [
+        "capsule",
+        "boards",
+        "vision",
+        "therapy",
+        "programs"
+      ],
+      "icon": "Brain",
+      "rating": null,
+      "reviews": 198,
+      "downloads": 1022,
+      "released": "2026-11-30",
+      "verified": true,
+      "featured": false,
+      "meta": {
+        "capsuleId": "ui-vt"
+      }
+    },
+    {
+      "id": "capsule:ui-rx-picker",
+      "kind": "capsule",
+      "name": "Rx template picker",
+      "tagline": "The clinic formulary as template cards — the use-case line, drug-line count and last-revi…",
+      "description": "The clinic formulary as template cards — the use-case line, drug-line count and last-reviewed chip per routine, grouped by how often the clinic reaches for it; open a card to copy the routine into a chart.",
+      "author": "CaseX Labs",
+      "version": "1.0.0",
+      "category": "Overview",
+      "tags": [
+        "capsule",
+        "overview",
+        "rx",
+        "template",
+        "picker"
+      ],
+      "icon": "PenLine",
+      "rating": null,
+      "reviews": 147,
+      "downloads": 2371,
+      "released": "2026-11-30",
+      "verified": true,
+      "featured": false,
+      "meta": {
+        "capsuleId": "ui-rx-picker"
+      }
+    },
+    {
+      "id": "capsule:ui-sop",
+      "kind": "capsule",
+      "name": "SOP checklist cards",
+      "tagline": "Protocols as read-only checklist cards — one numbered card per SOP with owner and last-re…",
+      "description": "Protocols as read-only checklist cards — one numbered card per SOP with owner and last-reviewed chips, read from the page's SOP index table; the checklists themselves stay markdown.",
+      "author": "CaseX Labs",
+      "version": "1.0.0",
+      "category": "Overview",
+      "tags": [
+        "capsule",
+        "overview",
+        "sop",
+        "checklist",
+        "cards"
+      ],
+      "icon": "ListTree",
+      "rating": null,
+      "reviews": 230,
+      "downloads": 1106,
+      "released": "2026-11-30",
+      "verified": true,
+      "featured": false,
+      "meta": {
+        "capsuleId": "ui-sop"
+      }
+    },
+    {
+      "id": "capsule:ui-camp",
+      "kind": "capsule",
+      "name": "Camps board",
+      "tagline": "Screening camps as a board — planned, done and closed lanes with the yield funnel on ever…",
+      "description": "Screening camps as a board — planned, done and closed lanes with the yield funnel on every camp card (reach, specs, surgeries to theatre), the season grouped per partner, and a timeline that leads with the camps still to run. A read-only crosscheck strip compares the surgeries this table books (the Surgeries booked MR tokens — three across the season) against the camp tokens found in Clinic/SurgeryTracker.md: the tracker's Surgery cells carry GUD-26-1 = 1 row and GUD-26-2 = 2 rows, three in all, so the totals agree while the ledgers stay distinct — the camps table books by MR, the tracker tags by camp code, and no column joins them, so the strip compares counts, never identity.",
+      "author": "CaseX Labs",
+      "version": "1.0.0",
+      "category": "Boards",
+      "tags": [
+        "capsule",
+        "boards",
+        "camps",
+        "board"
+      ],
+      "icon": "Map",
+      "rating": null,
+      "reviews": 153,
+      "downloads": 4193,
+      "released": "2026-11-30",
+      "verified": true,
+      "featured": false,
+      "meta": {
+        "capsuleId": "ui-camp"
+      }
+    },
+    {
+      "id": "capsule:ui-csr",
+      "kind": "capsule",
+      "name": "CSR quota strip",
+      "tagline": "Sponsored care against quota — a strip of tiles per program, each tile reading the regist…",
+      "description": "Sponsored care against quota — a strip of tiles per program, each tile reading the register's own row count as used with the sponsored rupee sum beneath, then the register as beneficiary rows with sponsor and claim chips, one tap from the patient file. Sanctioned totals live in the page's Quotas-in-force prose (PM-JAY 20 · Lions 10 · Rotary 12) — the reference, never parsed.",
+      "author": "CaseX Labs",
+      "version": "1.0.0",
+      "category": "Boards",
+      "tags": [
+        "capsule",
+        "boards",
+        "csr",
+        "quota",
+        "strip"
+      ],
+      "icon": "Heart",
+      "rating": null,
+      "reviews": 72,
+      "downloads": 4760,
+      "released": "2026-11-30",
+      "verified": true,
+      "featured": false,
+      "meta": {
+        "capsuleId": "ui-csr"
+      }
+    },
+    {
+      "id": "capsule:ui-po",
+      "kind": "capsule",
+      "name": "PO pipeline",
+      "tagline": "The PO pipeline from draft to paid — stage lanes with partial as its own chip, per-PO age…",
+      "description": "The PO pipeline from draft to paid — stage lanes with partial as its own chip, per-PO ageing, open-money and paid-this-month rupee tiles, supplier chips and balance rupees in the stats strip. The Advance button moves one PO one stage per click along draft → sent → partial → received → paid (a partly received Sent row stops at Partial); paid rows read Settled, so their Advance is disabled — only the Status cell moves.",
+      "author": "CaseX Labs",
+      "version": "1.0.0",
+      "category": "Boards",
+      "tags": [
+        "capsule",
+        "boards",
+        "po",
+        "pipeline"
+      ],
+      "icon": "PackageSearch",
+      "rating": null,
+      "reviews": 173,
+      "downloads": 1041,
+      "released": "2026-11-30",
+      "verified": true,
+      "featured": false,
+      "meta": {
+        "capsuleId": "ui-po"
+      }
+    },
+    {
+      "id": "capsule:ui-dues",
+      "kind": "capsule",
+      "name": "Supplier dues chase",
+      "tagline": "Supplier dues as a chase list — the accounts-payable watchlist banded by due date, with t…",
+      "description": "Supplier dues as a chase list — the accounts-payable watchlist banded by due date, with the ₹ amount leading every row, PO reference chips, terms and last-order dates, a total-dues stat tile, and a Log payment action that zeroes the settled Due cell and appends a dated payment line under the page's Dues reconciliation block (the purchase-orders pipeline stays the money source of truth).",
+      "author": "CaseX Labs",
+      "version": "1.0.0",
+      "category": "Boards",
+      "tags": [
+        "capsule",
+        "boards",
+        "supplier",
+        "dues",
+        "chase"
+      ],
+      "icon": "ReceiptText",
+      "rating": null,
+      "reviews": 171,
+      "downloads": 1111,
+      "released": "2026-11-30",
+      "verified": true,
+      "featured": false,
+      "meta": {
+        "capsuleId": "ui-dues"
+      }
+    },
+    {
+      "id": "capsule:ui-payroll",
+      "kind": "capsule",
+      "name": "Payroll strip",
+      "tagline": "The month's payroll as one strip — the stats line ends on the checked net total, per-staf…",
+      "description": "The month's payroll as one strip — the stats line ends on the checked net total, per-staff tiles carry the base → deductions → net breakdown, month and mode ride as chips.",
+      "author": "CaseX Labs",
+      "version": "1.0.0",
+      "category": "Overview",
+      "tags": [
+        "capsule",
+        "overview",
+        "payroll",
+        "strip"
+      ],
+      "icon": "Calculator",
+      "rating": null,
+      "reviews": 193,
+      "downloads": 4829,
+      "released": "2026-11-30",
+      "verified": true,
+      "featured": false,
+      "meta": {
+        "capsuleId": "ui-payroll"
+      }
+    },
+    {
+      "id": "capsule:ui-staff",
+      "kind": "capsule",
+      "name": "Staff directory",
+      "tagline": "The team as cards — initial circle, role chip, qualification, phone and timing chips, gro…",
+      "description": "The team as cards — initial circle, role chip, qualification, phone and timing chips, grouped by presence status.",
+      "author": "CaseX Labs",
+      "version": "1.0.0",
+      "category": "Overview",
+      "tags": [
+        "capsule",
+        "overview",
+        "staff",
+        "directory"
+      ],
+      "icon": "Users",
+      "rating": null,
+      "reviews": 162,
+      "downloads": 3314,
+      "released": "2026-11-30",
+      "verified": true,
+      "featured": false,
+      "meta": {
+        "capsuleId": "ui-staff"
+      }
+    },
+    {
+      "id": "capsule:ui-scheme",
+      "kind": "capsule",
+      "name": "Scheme offers",
+      "tagline": "Counter-desk offer cards — the value badge leads, valid till bands against today (ends-so…",
+      "description": "Counter-desk offer cards — the value badge leads, valid till bands against today (ends-soon warn), applies-to chips, and the per-type issued vs redeemed verdict.",
+      "author": "CaseX Labs",
+      "version": "1.0.0",
+      "category": "Overview",
+      "tags": [
+        "capsule",
+        "overview",
+        "scheme",
+        "offers"
+      ],
+      "icon": "Tag",
+      "rating": null,
+      "reviews": 299,
+      "downloads": 2267,
+      "released": "2026-11-30",
+      "verified": true,
+      "featured": false,
+      "meta": {
+        "capsuleId": "ui-scheme"
+      }
+    },
+    {
+      "id": "capsule:ui-servicelog",
+      "kind": "capsule",
+      "name": "AMC watch",
+      "tagline": "The AMC clock for the page it sits on — service events and machine register rows chase by…",
+      "description": "The AMC clock for the page it sits on — service events and machine register rows chase by next due; machines inside the 30-day window float up with countdown chips, machine codes and vendor chips in mono.",
+      "author": "CaseX Labs",
+      "version": "1.0.0",
+      "category": "Boards",
+      "tags": [
+        "capsule",
+        "boards",
+        "amc",
+        "watch"
+      ],
+      "icon": "Wrench",
+      "rating": null,
+      "reviews": 195,
+      "downloads": 3775,
+      "released": "2026-11-30",
+      "verified": true,
+      "featured": false,
+      "meta": {
+        "capsuleId": "ui-servicelog"
+      }
+    },
+    {
+      "id": "capsule:ui-surgestats",
+      "kind": "capsule",
+      "name": "Surgery outcomes",
+      "tagline": "The quarter in numbers — cases by surgery type with camp tokens riding their tiles, the s…",
+      "description": "The quarter in numbers — cases by surgery type with camp tokens riding their tiles, the status mix as count chips, and the post-op review window, read straight off the surgery tracker.",
+      "author": "CaseX Labs",
+      "version": "1.0.0",
+      "category": "Overview",
+      "tags": [
+        "capsule",
+        "overview",
+        "surgery",
+        "outcomes"
+      ],
+      "icon": "BarChart3",
+      "rating": null,
+      "reviews": 181,
+      "downloads": 2425,
+      "released": "2026-11-30",
+      "verified": true,
+      "featured": false,
+      "meta": {
+        "capsuleId": "ui-surgestats"
+      }
+    },
+    {
+      "id": "capsule:ui-dayline",
+      "kind": "capsule",
+      "name": "Day line",
+      "tagline": "The solo day spine — one vertical hour-by-hour timeline (09:00-18:00) merging today's app…",
+      "description": "The solo day spine — one vertical hour-by-hour timeline (09:00-18:00) merging today's appointments and today's surgery cases, with past hours dimmed, the current hour marked and every entry carrying its time, patient/MR chip and stage chip. Book rows outside the window ride an Off hours band; surgery cases ride All day.",
+      "author": "CaseX Labs",
+      "version": "1.0.0",
+      "category": "Boards",
+      "tags": [
+        "capsule",
+        "boards",
+        "day",
+        "line"
+      ],
+      "icon": "Clock",
+      "rating": null,
+      "reviews": 184,
+      "downloads": 4636,
+      "released": "2026-11-30",
+      "verified": true,
+      "featured": false,
+      "meta": {
+        "capsuleId": "ui-dayline"
+      }
+    },
+    {
+      "id": "capsule:ui-pulsegrid",
+      "kind": "capsule",
+      "name": "Practice pulse",
+      "tagline": "The practice pulse grid — 8 compact KPI tiles (today's bookings, arrivals pending, in exa…",
+      "description": "The practice pulse grid — 8 compact KPI tiles (today's bookings, arrivals pending, in exam now, collections today, unpaid, dispenses waiting, recalls due, surgeries today) reading the same data helpers as the board pulse, billing desk and recall engine. Zero values rest muted with a calm hint.",
+      "author": "CaseX Labs",
+      "version": "1.0.0",
+      "category": "Overview",
+      "tags": [
+        "capsule",
+        "overview",
+        "practice",
+        "pulse"
+      ],
+      "icon": "Gauge",
+      "rating": null,
+      "reviews": 277,
+      "downloads": 4721,
+      "released": "2026-11-30",
+      "verified": true,
+      "featured": false,
+      "meta": {
+        "capsuleId": "ui-pulsegrid"
+      }
+    },
+    {
+      "id": "capsule:ui-chase",
+      "kind": "capsule",
+      "name": "Chase desk",
+      "tagline": "The unified chase desk — one to-call list merging recalls due, no-shows to rebook and pos…",
+      "description": "The unified chase desk — one to-call list merging recalls due, no-shows to rebook and post-op reviews come due, banded now / soon / later with copy-ready phone chips. Done marks the chase call as logged: a dated call row lands in the comms register (the same write the no-show board's Log call performs) and reads back day-scoped.",
+      "author": "CaseX Labs",
+      "version": "1.0.0",
+      "category": "Boards",
+      "tags": [
+        "capsule",
+        "boards",
+        "chase",
+        "desk"
+      ],
+      "icon": "BellRing",
+      "rating": null,
+      "reviews": 158,
+      "downloads": 1314,
+      "released": "2026-11-30",
+      "verified": true,
+      "featured": false,
+      "meta": {
+        "capsuleId": "ui-chase"
+      }
+    },
+    {
+      "id": "capsule:ui-moneyline",
+      "kind": "capsule",
+      "name": "Money line",
+      "tagline": "Today's money line — a horizontal feed of today's payments with cash/card/UPI counter chi…",
+      "description": "Today's money line — a horizontal feed of today's payments with cash/card/UPI counter chips, the running collected total over the expected figure, the unpaid balance tile and a last-payment highlight. Money shares apptMoney with the billing desk, so Collected reads the same everywhere.",
+      "author": "CaseX Labs",
+      "version": "1.0.0",
+      "category": "Overview",
+      "tags": [
+        "capsule",
+        "overview",
+        "money",
+        "line"
+      ],
+      "icon": "Receipt",
+      "rating": null,
+      "reviews": 202,
+      "downloads": 4394,
+      "released": "2026-11-30",
+      "verified": true,
+      "featured": false,
+      "meta": {
+        "capsuleId": "ui-moneyline"
+      }
+    },
+    {
       "id": "plugin:recall-campaign-runner",
       "kind": "plugin",
       "name": "Recall Campaigns",
@@ -3175,6 +4083,268 @@
       "files": {
         "bundle": "workbenches/solo-optometry/workbench.json"
       }
+    }
+  ],
+  "bundles": [
+    {
+      "id": "bundle:solo-practice-essentials",
+      "kind": "bundle",
+      "name": "Solo Practice Essentials",
+      "tagline": "The complete one-tap setup for a solo optometry practice — front desk to surgery, money to optics.",
+      "description": "Twenty-nine capsules land on thirty-three Clinic pages in one tap: the day book, slot map and lobby board run the front desk, the 28-section examination board runs the refraction, and the theatre list with its post-op chase runs surgery day. Opticals get the dispensing counter, outsource lab jobs on a promise clock and stock with reorder lines and expiry watch; money gets the billing desk, counter-wise day close and the insurance claims pipeline from pre-auth to settlement. Built for a fresh vault — install it on an empty clinic folder and the Dashboard opens with today's dayline, pulse grid and trend strip already in place. The Practice pulse section adds four capsules shipping with this release, and every page writes straight back into the patient files and tables the rest of the system reads.",
+      "author": "FocusCaseX",
+      "version": "1.0.0",
+      "category": "Bundles",
+      "tags": [
+        "essentials",
+        "solo practice",
+        "full setup"
+      ],
+      "icon": "Stethoscope",
+      "rating": null,
+      "reviews": 277,
+      "downloads": 1409,
+      "released": "2026-12-01",
+      "verified": true,
+      "featured": true,
+      "meta": {
+        "bundleId": "solo-practice-essentials"
+      },
+      "capsules": 29,
+      "sections": [
+        {
+          "title": "Front desk",
+          "blurb": "The reception run for a one-chair practice: book and register from the day book, watch hour-by-hour occupancy, call the lobby by token, rebook broken appointments and clear the overdue-recall list before lunch.",
+          "capsuleIds": [
+            "ui-appointment",
+            "ui-today",
+            "ui-slotmap",
+            "ui-qboard",
+            "ui-noshow-chase",
+            "ui-recalls"
+          ]
+        },
+        {
+          "title": "Clinical",
+          "blurb": "The optometry core: the tap-first patient directory, the full 28-section workup that pre-fills from the appointment and writes real emr-visit blocks, chronic-care cohorts, the Rx template picker and contact-lens fittings with trial logs.",
+          "capsuleIds": [
+            "ui-patients",
+            "ui-exam",
+            "ui-cohorts",
+            "ui-rx-picker",
+            "ui-clfitting"
+          ]
+        },
+        {
+          "title": "Surgical",
+          "blurb": "The theatre day from pre-op checklist to final review: the surgery board runs the operating list, the post-op chase calls in every day-one and week-one review, and the outcomes stats count procedures, surgeons and complications.",
+          "capsuleIds": [
+            "ui-theatre",
+            "ui-postop-chase",
+            "ui-surgestats"
+          ]
+        },
+        {
+          "title": "Opticals & stock",
+          "blurb": "Frame to shelf: the dispensing counter takes the order and the deposit, outsource lab jobs track edging and surfacing against their promise clock, and stock with reorder lines plus an expiry watch keep frames, lenses and drops moving before they expire.",
+          "capsuleIds": [
+            "ui-orders",
+            "ui-labjobs",
+            "ui-lab-promises",
+            "ui-stock",
+            "ui-expiry-watch"
+          ]
+        },
+        {
+          "title": "Money & claims",
+          "blurb": "The money run: the billing desk clears the to-bill and dispensing worklists, day counters track collections per counter, day close reconciles cash, card and UPI against the book, and the claims pipeline walks every TPA claim from pre-auth to settlement while the trend strip shows the month behind.",
+          "capsuleIds": [
+            "ui-billing",
+            "ui-day-close",
+            "ui-day-counters",
+            "ui-claims",
+            "ui-claim-desk",
+            "ui-trend-strip"
+          ]
+        },
+        {
+          "title": "Practice pulse",
+          "blurb": "Four new capsules shipping with this release: the dayline draws the day hour by hour, the pulse grid lines up the practice's vitals at a glance, the chase list gathers every callback the practice owes, and the moneyline tracks billed against collected.",
+          "capsuleIds": [
+            "ui-dayline",
+            "ui-pulsegrid",
+            "ui-chase",
+            "ui-moneyline"
+          ]
+        }
+      ],
+      "pages": 33
+    },
+    {
+      "id": "bundle:front-desk-pack",
+      "kind": "bundle",
+      "name": "Front Desk Pack",
+      "tagline": "The whole reception counter in one install — the day book, the lobby board and every follow-up call.",
+      "description": "Everything the front desk runs on, working as one setup. The book covers the counter: the appointment day book, its hour-occupancy map and today's triage rows. The lobby covers the room: the Q-token board patients watch and the chase desk that rebooks every broken appointment. Follow-through covers the after-visit work: recalls due, the comms trail of every call and message, birthday greetings, and the chase list that keeps at it.",
+      "author": "FocusCaseX",
+      "version": "1.0.0",
+      "category": "Bundles",
+      "tags": [
+        "front desk",
+        "appointments",
+        "reception"
+      ],
+      "icon": "CalendarDays",
+      "rating": null,
+      "reviews": 77,
+      "downloads": 4733,
+      "released": "2026-12-01",
+      "verified": true,
+      "featured": false,
+      "meta": {
+        "bundleId": "front-desk-pack"
+      },
+      "capsules": 9,
+      "sections": [
+        {
+          "title": "The book",
+          "blurb": "The day book, its hour-occupancy map and today's triage rows — book, walk in, reschedule, and settle cash, card or UPI.",
+          "capsuleIds": [
+            "ui-appointment",
+            "ui-slotmap",
+            "ui-today"
+          ]
+        },
+        {
+          "title": "The lobby",
+          "blurb": "The Q-token board the waiting room watches, and the chase desk that calls back every broken appointment.",
+          "capsuleIds": [
+            "ui-qboard",
+            "ui-noshow-chase"
+          ]
+        },
+        {
+          "title": "Follow-through",
+          "blurb": "Recalls due, the comms trail of every call, SMS and WhatsApp, birthday greetings, and the chase list that keeps calling.",
+          "capsuleIds": [
+            "ui-recalls",
+            "ui-comms",
+            "ui-celebrations",
+            "ui-chase"
+          ]
+        }
+      ],
+      "pages": 7
+    },
+    {
+      "id": "bundle:surgical-suite",
+      "kind": "bundle",
+      "name": "Surgical Suite",
+      "tagline": "The theatre side of the practice in one install — the surgical list from pre-op to post-op, with every follow-up booked back into the appointment book.",
+      "description": "The surgery tracker, working as one setup. Theatre runs the list: cases advance stage by stage from scheduled through pre-op checks to the post-op stages, while the quarter's numbers tally cases by surgery type and status mix. Post-op chase keeps the follow-up honest: every D1/W1/M1 review come due, and booking one writes the visit straight back into the appointment book. Outreach feeds the operating list — camp cards carry the yield funnel from screening to surgery, sponsored quotas cover the free-surgery list and referred cases stay chased until the report comes back.",
+      "author": "FocusCaseX",
+      "version": "1.0.0",
+      "category": "Bundles",
+      "tags": [
+        "surgery",
+        "theatre",
+        "post-op"
+      ],
+      "icon": "Activity",
+      "rating": null,
+      "reviews": 169,
+      "downloads": 3801,
+      "released": "2026-12-01",
+      "verified": true,
+      "featured": false,
+      "meta": {
+        "bundleId": "surgical-suite"
+      },
+      "capsules": 7,
+      "sections": [
+        {
+          "title": "Theatre",
+          "blurb": "The surgical list as stage columns from Scheduled to Post-op — count badges, camp and pre-op chips, one-tap stage advance, today's case tiles, and the quarter's numbers by surgery type.",
+          "capsuleIds": [
+            "ui-theatre",
+            "ui-surgestats"
+          ]
+        },
+        {
+          "title": "Post-op chase",
+          "blurb": "Every D1/W1/M1 review come due, urgency-banded with cadence and surgery chips — Book review writes the visit straight into the appointment book.",
+          "capsuleIds": [
+            "ui-postop-chase",
+            "ui-chase"
+          ]
+        },
+        {
+          "title": "Outreach & sponsored",
+          "blurb": "Screening camps with the yield funnel on every card, sponsored care counted against quota, and referrals chased until the report-back date is met.",
+          "capsuleIds": [
+            "ui-camp",
+            "ui-csr",
+            "ui-referral-chase"
+          ]
+        }
+      ],
+      "pages": 5
+    },
+    {
+      "id": "bundle:optics-retail",
+      "kind": "bundle",
+      "name": "Optics & Retail",
+      "tagline": "Dispensing lanes from order placed to delivered, the lab promise clock, reorder alarms and the PO pipeline from draft to paid.",
+      "description": "The dispensing floor and its supply line as one install: spectacles orders walk the order placed, cutting, ready, delivered lanes with money tiles, paid chips and pickup calls, while the contact-lens desk runs trials to aftercare beside it. The optical lab bench keeps every outsource job on its promise clock — overdue first, with the chase call naming the lab that is running late. Reorder alarms and expiry watch keep frames, lenses and solutions stocked, and Raise PO drops a draft into the PO pipeline that advances draft, sent, partial, received, paid until supplier dues settle on the ledger.",
+      "author": "FocusCaseX",
+      "version": "1.0.0",
+      "category": "Bundles",
+      "tags": [
+        "opticals",
+        "dispensing",
+        "inventory"
+      ],
+      "icon": "Eye",
+      "rating": null,
+      "reviews": 284,
+      "downloads": 4644,
+      "released": "2026-12-01",
+      "verified": true,
+      "featured": false,
+      "meta": {
+        "bundleId": "optics-retail"
+      },
+      "capsules": 9,
+      "sections": [
+        {
+          "title": "Dispensing counter",
+          "blurb": "Orders on their order placed, cutting, ready, delivered lanes — money tiles, pickup calls and collect balance; the lens desk beside it.",
+          "capsuleIds": [
+            "ui-orders",
+            "ui-clfitting"
+          ]
+        },
+        {
+          "title": "Optical lab",
+          "blurb": "One bench board for every outsource job with its promise clock — overdue first, lab chips, the OPT- order join — plus the chase list naming which lab to call.",
+          "capsuleIds": [
+            "ui-labjobs",
+            "ui-lab-promises"
+          ]
+        },
+        {
+          "title": "Supply chain",
+          "blurb": "Reorder alarms over the inventory register, expiry watch that raises PO drafts, the draft, sent, partial, received, paid pipeline, supplier dues and the counter's offer cards.",
+          "capsuleIds": [
+            "ui-stock",
+            "ui-expiry-watch",
+            "ui-po",
+            "ui-dues",
+            "ui-scheme"
+          ]
+        }
+      ],
+      "pages": 7
     }
   ]
 }

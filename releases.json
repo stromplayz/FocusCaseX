@@ -1,12 +1,29 @@
 {
   "schema": "fcx.market.releases.v1",
-  "updatedAt": "2026-11-26T18:15:00.000Z",
+  "updatedAt": "2026-11-30T12:00:00.000Z",
   "app": {
     "name": "FocusCaseXDroid",
-    "repo": "stromplayz/FocusCaseX",
-    "catalogUrl": "https://stromplayz.github.io/FocusCaseX/catalog.json"
+    "repo": "stromplayz/FocusCaseX-Main-Web",
+    "catalogUrl": "https://stromplayz.github.io/FocusCaseX-Main-Web/catalog.json"
   },
   "releases": [
+    {
+      "version": "2.10.1",
+      "versionCode": 41,
+      "core": "2.2.4",
+      "date": "2026-11-30",
+      "apk": "FocusCaseX-v2.10.1.apk",
+      "notes": [
+        "CapsuleBundles — a new bundle kind in the Marketplace; the Bundles tab lists every multi-pack install and the spotlight strip puts the newest bundle up front",
+        "Solo Practice Essentials — 29 capsules and 33 pages in one install, six sections: Front desk, Clinical, Surgical, Opticals & stock, Money & claims, Practice pulse",
+        "Three more packs — Front Desk Pack, Surgical Suite, Optics Retail",
+        "Four original capsules — dayline (ui-dayline), pulse grid (ui-pulsegrid), chase list (ui-chase), moneyline (ui-moneyline)",
+        "Marketplace responsive fix — mobile and desktop layouts hold their shape at every width",
+        "Capsule-first seeds — fresh workspaces seed capsules before anything else",
+        "Brand copy sweep across the workspace and the Marketplace",
+        "App version 2.10.1 · core 2.2.4 · versionCode 41"
+      ]
+    },
     {
       "version": "2.9.0",
       "versionCode": 39,
@@ -15,7 +32,7 @@
       "apk": "FocusCaseX-v2.9.0.apk",
       "notes": [
         "Admin OTP licence system — devices activate with an owner-issued FCX code, same device is remembered, the owner manages codes and devices",
-        "Own registry install: curl -fsSL stromplayz.github.io/FocusCaseX/install.sh | bash installs the fcx CLI (activate / status / update included)",
+        "Own registry install: curl -fsSL stromplayz.github.io/FocusCaseX-Main-Web/install.sh | bash installs the fcx CLI (activate / status / update included)",
         "Install page rebuilt — Terminal, Android, Desktop (coming soon) and iOS (coming soon)"
       ]
     },

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<base href="/FocusCaseX/">
+<base href="/FocusCaseX-Main-Web/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The catalog API — For developers — FocusCaseX Marketplace</title>
 <meta name="description" content="The FocusCaseX marketplace API is plain static files — catalog.json, releases.json, api/core.json and api/registry.json — plus deterministic FCX-XXXXXX install codes and fcx://install deep links. No auth, no rate limits.">
@@ -46,7 +46,7 @@
         <a class="btn primary small" href="catalog.json">Open catalog.json</a>
         <a class="btn small" href="api/registry.json">Open api/registry.json</a>
         <a class="btn small" href="releases.json">Open releases.json</a>
-        <a class="btn small" href="https://github.com/stromplayz/FocusCaseX" target="_blank" rel="noopener">Browse the repo</a>
+        <a class="btn small" href="https://github.com/stromplayz/FocusCaseX-Main-Web" target="_blank" rel="noopener">Browse the repo</a>
       </div>
     </div>
   </div>
@@ -56,9 +56,9 @@
       <h2>Endpoints</h2>
       <p class="muted" style="margin:12px 0 24px; max-width:620px;">Every path below is a real file at the site root. Point any HTTP client at them, or just open them in a browser.</p>
       <dl class="factbox">
-        <div class="fact"><dt><code>catalog.json</code></dt><dd>The full catalog — a marketplace header, the snippets list and 71 items across the four kinds</dd></div>
+        <div class="fact"><dt><code>catalog.json</code></dt><dd>The full catalog — a marketplace header, the snippets list, 124 items across the four kinds, plus the WorkBenches and Capsule Bundles shelves as their own top-level arrays</dd></div>
         <div class="fact"><dt><code>api/core.json</code></dt><dd>Current core version, minimum app version, announcement and featured picks</dd></div>
-        <div class="fact"><dt><code>api/registry.json</code></dt><dd>The generated index every client merges at boot</dd></div>
+        <div class="fact"><dt><code>api/registry.json</code></dt><dd>The generated index every client merges at boot — <code>items[]</code> plus the top-level <code>snippets</code>, <code>workbenches</code> and <code>bundles</code> keys</dd></div>
         <div class="fact"><dt><code>releases.json</code></dt><dd>The app release feed — version, versionCode, core and notes for every build</dd></div>
         <div class="fact"><dt><code>themes/&lt;id&gt;.json</code></dt><dd>Theme palettes — the <code>vars</code> each theme applies to the workspace</dd></div>
         <div class="fact"><dt><code>templates/&lt;id&gt;.md</code></dt><dd>Template bodies — raw markdown, fetched and rendered on demand</dd></div>
@@ -103,6 +103,7 @@
   "meta": { "pluginId": "note-templates" }
 }</code></div>
       <p class="doc-note">Trimmed for the page — the real entry also carries a longer <code>description</code> and the <code>meta</code>/<code>files</code> block pointing at the item's sources. <code>kind</code> is one of <code>plugin</code> (Extensions), <code>capsule</code>, <code>theme</code> or <code>template</code>, and <code>verified</code> marks items reviewed and published by CaseX Labs.</p>
+      <p class="doc-note">WorkBenches and Capsule Bundles never appear inside <code>items[]</code>. They ride their own top-level keys — <code>workbenches</code> and <code>bundles</code> — in both <code>catalog.json</code> and the generated <code>api/registry.json</code>, so older app builds never meet an unknown kind in the item feed. Each bundle entry carries its id (<code>bundle:solo-practice-essentials</code>, <code>bundle:front-desk-pack</code>, <code>bundle:surgical-suite</code>, <code>bundle:optics-retail</code>), the deduped <code>capsules</code> count, the titled <code>sections</code> with their capsule ids in embed order, and the <code>pages</code> count of Clinic pages the bundle stitches its capsules onto.</p>
     </div>
   </section>
 
@@ -135,6 +136,7 @@
     <div class="wrap">
       <h2>How updates work</h2>
       <p style="margin:14px 0 0; max-width:680px;">At boot, the app fetches <code>catalog.json</code> and merges the generated index in <code>api/registry.json</code>, so the Android app, the hosted workspace and this site all read the same list of items.</p>
+      <p style="margin:14px 0 0; max-width:680px;">The registry keeps snippets, workbenches and capsule bundles as top-level keys beside <code>items[]</code> — a bundle installs its capsules in section order and stitches them onto named Clinic pages, all in one tap.</p>
       <p style="margin:14px 0 0; max-width:680px;">Version checks compare the installed build against the newest entry in <code>releases.json</code>; the current core version and its minimum app version live in <code>api/core.json</code>.</p>
       <p style="margin:14px 0 0; max-width:680px;">The index is rebuilt by <code>scripts/build-registry.mjs</code> on every push. CI re-runs the script, validates that the catalog and core files still parse, and fails the build if a committed index is stale.</p>
     </div>

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<base href="/FocusCaseX/">
+<base href="/FocusCaseX-Main-Web/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The FCX CLI — command reference — FocusCaseX Documentation</title>
 <meta name="description" content="The fcx command line: an interactive console, the Extensions storefront and the licence flow in the terminal. Install the FocusCaseX marketplace on any computer with Node 18, host it on your clinic network, and keep both ends updated. Full command reference, serve endpoints and troubleshooting.">
@@ -106,8 +106,8 @@
         <h3>Install once</h3>
         <p>One command in a terminal — works on Linux, macOS or Windows (WSL/Git Bash):</p>
         <div class="code-row cli-cmd">
-          <span class="code-token" title="Install command — run this in a terminal">curl -fsSL https://stromplayz.github.io/FocusCaseX/install.sh | bash</span>
-          <button class="chip" type="button" data-copy="curl -fsSL https://stromplayz.github.io/FocusCaseX/install.sh | bash" title="Copy install command"><span data-icon="Copy" data-icon-size="13"></span><span>Copy command</span></button>
+          <span class="code-token" title="Install command — run this in a terminal">curl -fsSL https://stromplayz.github.io/FocusCaseX-Main-Web/install.sh | bash</span>
+          <button class="chip" type="button" data-copy="curl -fsSL https://stromplayz.github.io/FocusCaseX-Main-Web/install.sh | bash" title="Copy install command"><span data-icon="Copy" data-icon-size="13"></span><span>Copy command</span></button>
         </div>
         <p class="cli-alt">The registry installer checks Node 18+, installs the <code>fcx</code> command and wires your PATH — open a fresh terminal afterwards so the PATH change takes effect. Source and releases: <a href="https://github.com/stromplayz/FCX-NPM" target="_blank" rel="noopener">github.com/stromplayz/FCX-NPM</a>.</p>
         <div class="term" data-title="fcx --version">
@@ -197,7 +197,7 @@ FCX-84QQJD Optomize — Optometry EMR suite — compose markdown case files in t
 FCX-FDJ5MM Focuslinks Navigation — Owns the LEFT sidebar with a pure clinical navigator (Appointmen…
 FCX-EJ2N7Y Essential Diagrams — Clinical-atlas eye diagrams for the Examination workup — tap-to-sel…
 
-▌ capsule (28)
+▌ capsule (60)
 FCX-D2DWZM Appointment board — The front-desk day book: live stats header (total/done/collected ₹/u…
 FCX-AM6Q7J Patient directory — Tap-first directory of every patient file — live stats (total / seen…
 
@@ -211,8 +211,11 @@ FCX-TSTDTJ Patient intake — First-visit intake sheet — history, medications,
 ▌ snippet (7)
 FCX-7S49CP Bigger headings — Upscales heading sizes across the reading view.
 
-99 items · fcx marketplace for the storefront · fcx install &lt;id-or-code&gt;</div>
-<div class="term-note"># abridged — the full table prints all 99 items with their codes</div>
+▌ bundle (4)
+Solo Practice Essentials · Front Desk Pack · Surgical Suite · Optics Retail
+
+135 items · fcx marketplace for the storefront · fcx install &lt;id-or-code&gt;</div>
+<div class="term-note"># abridged — the full table prints all 135 items with their codes</div>
         </div>
         <p class="cli-alt">The storefront is a full-screen view and needs a real terminal — with piped output it exits with a hint to use <code>fcx catalog</code> instead. If the catalog has never been synced, <code>fcx catalog</code> syncs it first when the network is available. More on browsing and installing: <a href="/docs/#cli-market">the marketplace section of the full guide</a>.</p>
       </div>
@@ -421,14 +424,15 @@ OK    You're up to date — focuscasex 3.1.0 is the registry's current release.<
     <section class="section" id="sync" aria-label="Catalog sync" style="padding-top: 0;">
       <div class="kicker">Catalog</div>
       <h2 style="margin-bottom: 6px;">Refresh the catalog — fcx sync</h2>
-      <p class="explain" style="max-width: 680px;"><strong>fcx sync</strong> fetches a fresh copy of the marketplace catalog into the local cache that it maintains, then prints what it received — items, workbenches, snippets. Run it after setup, whenever the marketplace adds something new, or whenever the catalog list looks stale; the cached copy is also what keeps installs, <code>fcx catalog</code>, <code>fcx serve</code> and <code>fcx open</code> working while the network is down. Self-hosting a mirror? <code>FCX_MARKET_URL</code> points the sync (and the rest of the CLI) at your own registry.</p>
+      <p class="explain" style="max-width: 680px;"><strong>fcx sync</strong> fetches a fresh copy of the marketplace catalog into the local cache that it maintains, then prints what it received — items, workbenches, bundles, snippets. Run it after setup, whenever the marketplace adds something new, or whenever the catalog list looks stale; the cached copy is also what keeps installs, <code>fcx catalog</code>, <code>fcx serve</code> and <code>fcx open</code> working while the network is down. Self-hosting a mirror? <code>FCX_MARKET_URL</code> points the sync (and the rest of the CLI) at your own registry.</p>
       <div class="term" data-title="fcx sync">
 <div class="term-cmd">fcx sync</div>
 <div class="term-out">Syncing marketplace catalog
 
   saved        to the local cache
-  items        92
+  items        124
   workbenches  1
+  bundles      4
   snippets     7</div>
       </div>
       <p class="explain" style="max-width: 680px;">The cache is also the first thing <a href="#diagnostics">fcx vitals</a> checks. Refreshing as part of the care routine: <a href="/docs/#cli-care">keeping the clinic current</a>.</p>

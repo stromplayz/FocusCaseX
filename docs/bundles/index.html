@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/FocusCaseX-Main-Web/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CapsuleBundles — FocusCaseX Documentation</title>
+<meta name="description" content="CapsuleBundles are curated groups of capsules installed in one tap from the marketplace: the capsules seed and place themselves onto the right Clinic pages. The four bundles — Solo Practice Essentials, Front Desk Pack, Surgical Suite and Optics &amp; Retail — how to install one, and how placement behaves.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  /* ---------- docs: bundles page ---------- */
+  .kicker a { color: inherit; text-decoration: none; }
+  .kicker a:hover { color: var(--blue); }
+  .bx-sec { padding: 44px 0; }
+  .bx-sec h2 { font-size: clamp(22px, 3vw, 30px); margin-bottom: 4px; }
+  .bx-sub { font-size: 13px; color: var(--ink-3); margin-top: 4px; }
+  .bx-p { max-width: 780px; color: var(--ink-2); font-size: 14px; line-height: 1.68; margin-top: 12px; }
+  .bx-p b { color: var(--ink); font-weight: 600; }
+  .bx-p a { color: var(--blue); font-weight: 600; text-decoration: none; }
+  .bx-p a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .bx-p code { font-family: var(--font-mono); font-size: 12.5px; color: var(--ink); background: var(--bg-soft); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; }
+  .bx-grid { margin-top: 20px; }
+
+  /* plain content tables */
+  .bx-tblwrap { overflow-x: auto; margin-top: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
+  .bx-tbl { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  .bx-tbl th { text-align: left; padding: 12px 16px 10px; border-bottom: 1px solid var(--line-2); font-family: var(--font-display); font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); white-space: nowrap; }
+  .bx-tbl td { padding: 13px 16px; border-bottom: 1px solid var(--line); color: var(--ink-2); line-height: 1.55; vertical-align: top; }
+  .bx-tbl tr:last-child td { border-bottom: 0; }
+  .bx-tbl td.bx-name b { display: block; font-size: 14.5px; color: var(--ink); }
+  .bx-tbl td.bx-name .bx-tag { display: block; margin-top: 3px; font-size: 12px; color: var(--ink-3); }
+  .bx-flag { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; font-family: var(--font-display); font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; background: var(--blue-soft); color: var(--blue); border: 1px solid var(--blue-line); vertical-align: 2px; }
+
+  /* the six sections of the flagship bundle */
+  .bx-sections { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .bx-sec-chip { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-soft); font-size: 12.8px; color: var(--ink-2); }
+  .bx-sec-chip svg { color: var(--blue); flex-shrink: 0; }
+  .bx-sec-chip b { color: var(--ink); font-weight: 600; }
+
+  /* boundary callout */
+  .bx-boundary { margin-top: 20px; border: 2px solid var(--blue); background: var(--blue-soft); border-radius: 16px; padding: 22px 24px; display: flex; gap: 16px; align-items: flex-start; max-width: 860px; }
+  .bx-boundary .bx-bic { flex: none; width: 42px; height: 42px; border-radius: 12px; background: var(--paper); border: 1px solid var(--blue-line); color: var(--blue); display: flex; align-items: center; justify-content: center; }
+  .bx-boundary b { display: block; font-family: var(--font-display); font-size: 16.5px; color: var(--ink); }
+  .bx-boundary p { margin-top: 7px; font-size: 13.5px; color: var(--ink-2); line-height: 1.62; }
+
+  @media (max-width: 640px) {
+    .bx-boundary { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+  <div class="wrap">
+
+    <!-- PAGE HEAD -->
+    <section class="page-head">
+      <div class="kicker"><a href="/docs/">Docs</a> <span style="opacity:.5;">/</span> CapsuleBundles</div>
+      <h1>CapsuleBundles</h1>
+      <p class="lede">A curated group of capsules, placed for you in one tap.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;">
+        <span class="kindchip" style="--chip-c:var(--k-capsule);--chip-soft:var(--k-capsule-soft);">Capsules — placed, not pasted</span>
+        <span style="font-size:12.5px;color:var(--ink-3);">Ships with v2.10.1</span>
+      </div>
+      <p class="explain">What a bundle is, the four bundles that ship, how to install one from the marketplace, and how placement behaves on a workspace that already has pages.</p>
+    </section>
+
+    <!-- 1. WHAT A CAPSULEBUNDLE IS -->
+    <section class="bx-sec" aria-label="What a CapsuleBundle is">
+      <h2>What a CapsuleBundle is</h2>
+      <p class="bx-p">A CapsuleBundle is a <b>curated group of capsules</b> with the page placement decided in advance. A single capsule is a ready-made board you paste into a page yourself; a bundle installs many capsules at once and <b>places them onto the right Clinic pages for you</b> — the pages exist and the boards are live in them, in one tap, with no pasting page by page.</p>
+      <p class="bx-p">Bundles are the sixth kind in the <a href="/marketplace/">marketplace</a>, alongside capsules, Extensions, themes, templates and snippets. Every bundle is built and reviewed by CaseX Labs, and every bundle is included with your plan like every other item. The full guide keeps a matching <a href="/docs/#bundles">CapsuleBundles section</a> under the marketplace.</p>
+      <div class="entries bx-grid">
+        <div class="entry">
+          <span class="tile" style="background:var(--k-capsule-soft);color:var(--k-capsule);"><span data-icon="Package" data-icon-size="19"></span></span>
+          <h3>Curated group</h3>
+          <p>Hand-picked capsules that belong together — one bundle per job, from the front desk to the opticals counter.</p>
+        </div>
+        <div class="entry">
+          <span class="tile" style="background:var(--blue-soft);color:var(--blue);"><span data-icon="Workflow" data-icon-size="19"></span></span>
+          <h3>Automatic placement</h3>
+          <p>The capsules seed into the workspace and place themselves onto the Clinic pages they belong on — the placement list is in the bundle.</p>
+        </div>
+        <div class="entry">
+          <span class="tile" style="background:var(--k-template-soft);color:var(--k-template);"><span data-icon="ScrollText" data-icon-size="19"></span></span>
+          <h3>Appends only</h3>
+          <p>Placement creates what the bundle needs and skips anything already placed — nothing you have built is rewritten.</p>
+        </div>
+        <div class="entry">
+          <span class="tile" style="background:var(--k-capsule-soft);color:var(--k-capsule);"><span data-icon="ShieldCheck" data-icon-size="19"></span></span>
+          <h3>Setup, not records</h3>
+          <p>A bundle touches setup only. Patient records, notes and history stay exactly where they are.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. THE FOUR BUNDLES -->
+    <section class="bx-sec" aria-label="The four bundles">
+      <h2>The four bundles</h2>
+      <p class="bx-sub">Built and reviewed by CaseX Labs. All four ship in the marketplace's Bundles tab.</p>
+      <div class="bx-tblwrap">
+        <table class="bx-tbl">
+          <thead><tr><th scope="col">Bundle</th><th scope="col">What it places</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="bx-name"><b>Solo Practice Essentials</b><span class="bx-flag">Flagship</span><span class="bx-tag">29 capsules · 33 Clinic pages · six sections</span></td>
+              <td>The whole solo practice in capsules: the front desk, the clinical loop, procedure days, the opticals counter, the money and claims work, and the practice-pulse overview — placed across 33 Clinic pages in one install. Built for a fresh workspace, and it installs idempotently on an existing one.</td>
+            </tr>
+            <tr>
+              <td class="bx-name"><b>Front Desk Pack</b><span class="bx-tag">the reception set</span></td>
+              <td>The whole reception counter in capsules: the appointment day book, the lobby board and every follow-up call — placed on the pages the front desk works from.</td>
+            </tr>
+            <tr>
+              <td class="bx-name"><b>Surgical Suite</b><span class="bx-tag">the theatre set</span></td>
+              <td>The theatre side of the practice: the surgical list from pre-op to post-op, with every follow-up booked back into the appointment book.</td>
+            </tr>
+            <tr>
+              <td class="bx-name"><b>Optics &amp; Retail</b><span class="bx-tag">the dispensing-floor set</span></td>
+              <td>The dispensing floor and its supply line: lanes from order placed to delivered, the lab promise clock, reorder alarms and the purchase-order pipeline.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 style="margin-top:44px;">Inside the flagship: Solo Practice Essentials</h2>
+      <p class="bx-p">The flagship bundle carries <b>29 capsules</b> and places them across <b>33 Clinic pages</b>, organized in six sections. Each section is a run of Clinic pages with the boards for that part of the day already live in them:</p>
+      <div class="bx-sections">
+        <span class="bx-sec-chip"><span data-icon="Stethoscope" data-icon-size="14"></span><b>Front desk</b>&nbsp;— booking, walk-ins, billing</span>
+        <span class="bx-sec-chip"><span data-icon="Braces" data-icon-size="14"></span><b>Clinical</b>&nbsp;— the exam and visit loop</span>
+        <span class="bx-sec-chip"><span data-icon="Microscope" data-icon-size="14"></span><b>Surgical</b>&nbsp;— lists, pre-op, post-op</span>
+        <span class="bx-sec-chip"><span data-icon="Eye" data-icon-size="14"></span><b>Opticals &amp; stock</b>&nbsp;— dispensary, inventory, lab</span>
+        <span class="bx-sec-chip"><span data-icon="Receipt" data-icon-size="14"></span><b>Money &amp; claims</b>&nbsp;— claims, orders, comms</span>
+        <span class="bx-sec-chip"><span data-icon="Activity" data-icon-size="14"></span><b>Practice pulse</b>&nbsp;— the overview boards</span>
+      </div>
+      <p class="bx-p" style="margin-top:14px;">The placement list is exact and visible before you confirm: every capsule, every page it lands on. Nothing is placed that the bundle does not name, and the pages it creates sit under <b>Clinic</b> in the workspace.</p>
+    </section>
+
+    <!-- 3. INSTALLING A BUNDLE -->
+    <section class="bx-sec" aria-label="How to install a bundle">
+      <h2>How to install a bundle</h2>
+      <p class="bx-p">One path in the app, one confirmation. The marketplace's kind tabs carry a <b>Bundles</b> tab; the All tab also spotlights the bundles at the top, so a first run finds them without hunting.</p>
+      <ol class="steps" style="max-width:760px;">
+        <li><span><b>Open the marketplace.</b> In the app: <b>Settings → Marketplace</b>. On the web, browse the <a href="/marketplace/">marketplace site</a> — the same catalog, and an install there hands the bundle to the app on this device.</span></li>
+        <li><span><b>Find the bundles.</b> Open the <b>Bundles</b> tab — or spot them in the spotlight on the All tab.</span></li>
+        <li><span><b>Open a bundle and read the placement list.</b> Every bundle page lists what it installs and where each capsule is placed. <b>Solo Practice Essentials</b> spells out all 33 Clinic pages.</span></li>
+        <li><span><b>Tap Install and confirm once.</b> The capsules seed and place themselves — the pages appear under <b>Clinic</b> with the boards live in them, and a summary shows everything that landed.</span></li>
+      </ol>
+      <p class="bx-p">Installing a bundle by its install code works the same way — <b>Settings → Marketplace → Install by code</b> — and every code is on the bundle's page on this site.</p>
+    </section>
+
+    <!-- 4. HOW PLACEMENT BEHAVES -->
+    <section class="bx-sec" aria-label="How placement behaves">
+      <h2>How placement behaves</h2>
+      <p class="bx-p">Placement is <b>append-only and idempotent</b>. Those two properties decide everything a cautious clinic owner wants to know:</p>
+      <div class="trust bx-grid">
+        <div class="t-item">
+          <span data-icon="CircleCheckBig" data-icon-size="18"></span>
+          <div>
+            <b>Already-placed capsules are skipped</b>
+            <span>If a capsule in the bundle is already in the workspace — installed on its own, or placed by an earlier run — the bundle leaves it exactly where it is.</span>
+          </div>
+        </div>
+        <div class="t-item">
+          <span data-icon="ScrollText" data-icon-size="18"></span>
+          <div>
+            <b>Nothing existing is rewritten</b>
+            <span>Placement appends only. Your pages keep their content, and the pages a bundle creates are the ones it names — no page of yours is edited or replaced.</span>
+          </div>
+        </div>
+        <div class="t-item">
+          <span data-icon="ShieldCheck" data-icon-size="18"></span>
+          <div>
+            <b>Re-running is safe</b>
+            <span>Install the same bundle twice and the second pass places only what is missing. This is what makes the flagship bundle usable on a workspace that already has pages.</span>
+          </div>
+        </div>
+      </div>
+      <p class="bx-p">Which workspaces suit which bundle: <b>Solo Practice Essentials</b> is built for a fresh workspace — on a brand-new clinic it lays out all 33 pages in one pass. On an existing workspace it still installs cleanly: the capsules you already have are skipped, and only the missing pages and placements are added. The other three bundles are scoped to one part of the clinic, so they suit existing workspaces as readily as fresh ones.</p>
+      <div class="bx-boundary">
+        <span class="bx-bic"><span data-icon="ShieldCheck" data-icon-size="20"></span></span>
+        <div>
+          <b>A bundle is setup only.</b>
+          <p>Installing a bundle never touches patient records and never deletes anything: it adds capsules and creates the pages it names. The confirmation screen lists every piece before anything lands, and anything a bundle installed can be removed later, piece by piece, under Settings in the app.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. BUNDLES AND WORKBENCHES -->
+    <section class="bx-sec" aria-label="Bundles and WorkBenches">
+      <h2>Bundles and WorkBenches</h2>
+      <p class="bx-p">Both install many things at once, and they answer different needs. A bundle carries <b>capsules only</b> and places them; a WorkBench applies a <b>whole workspace setup</b> — Extensions, capsules, a theme, templates, snippets, starter pages and settings — and installed WorkBenches switch like modes.</p>
+      <div class="bx-tblwrap">
+        <table class="bx-tbl">
+          <thead><tr><th scope="col"></th><th scope="col">CapsuleBundle</th><th scope="col">WorkBench</th></tr></thead>
+          <tbody>
+            <tr><td class="bx-name"><b>Carries</b></td><td>Capsules, with placement decided in advance.</td><td>Extensions, capsules, a theme, templates, snippets, starter pages and a settings snapshot.</td></tr>
+            <tr><td class="bx-name"><b>Placement</b></td><td>Appends only — already-placed capsules are skipped, nothing existing is rewritten.</td><td>Creates starter pages only when missing — an existing page always wins, so your edits survive every re-apply.</td></tr>
+            <tr><td class="bx-name"><b>Install from</b></td><td>The marketplace's Bundles tab, the All-tab spotlight, or an install code.</td><td>The marketplace's WorkBenches section, an install code, <code>fcx workbench install</code>, or a one-file pack.</td></tr>
+            <tr><td class="bx-name"><b>Pick it when</b></td><td>You want a set of live boards placed for you, without changing the rest of the workspace.</td><td>You want the whole shape of the clinic — boards, pages, look and note formats — in one apply.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="bx-p">The WorkBench side of the story, including building and saving your own: the <a href="/docs/workbenches/">WorkBenches page</a>.</p>
+    </section>
+
+    <!-- RELATED DOCS -->
+    <section class="bx-sec" aria-label="Keep reading">
+      <h2>Keep reading</h2>
+      <div class="entries bx-grid">
+        <a class="entry" href="/docs/#marketplace">
+          <span class="tile" style="background:var(--blue-soft);color:var(--blue);"><span data-icon="Package" data-icon-size="19"></span></span>
+          <h3>The marketplace, in the guide</h3>
+          <p>The six kinds, install codes and one-tap installs — with the CapsuleBundles section beside the kinds list.</p>
+          <span class="go">Open the section<span data-icon="ArrowRight" data-icon-size="14"></span></span>
+        </a>
+        <a class="entry" href="/docs/#capsules">
+          <span class="tile" style="background:var(--k-capsule-soft);color:var(--k-capsule);"><span data-icon="Braces" data-icon-size="19"></span></span>
+          <h3>Capsules</h3>
+          <p>The boards a bundle places: what a capsule is, and pasting one into a page yourself.</p>
+          <span class="go">Read the capsule guide<span data-icon="ArrowRight" data-icon-size="14"></span></span>
+        </a>
+        <a class="entry" href="/docs/workbenches/">
+          <span class="tile" style="background:var(--k-workbench-soft);color:var(--k-workbench);"><span data-icon="LayoutGrid" data-icon-size="19"></span></span>
+          <h3>WorkBenches</h3>
+          <p>The whole-workspace setups — what they carry, switching like modes, and building your own.</p>
+          <span class="go">Open the page<span data-icon="ArrowRight" data-icon-size="14"></span></span>
+        </a>
+        <a class="entry" href="/marketplace/">
+          <span class="tile" style="background:var(--bg-soft-2);color:var(--ink-2);"><span data-icon="ExternalLink" data-icon-size="19"></span></span>
+          <h3>Browse the marketplace</h3>
+          <p>The four bundles, the Bundles tab and every other kind — previewable here, installable in one tap.</p>
+          <span class="go">Open the marketplace<span data-icon="ArrowRight" data-icon-size="14"></span></span>
+        </a>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- CLOSING BAND (black) -->
+  <section class="band" style="margin-top:56px;">
+    <div class="wrap section">
+      <div class="kicker">CapsuleBundles</div>
+      <h2>Twenty-nine capsules, placed in one tap.</h2>
+      <p class="lede" style="margin-top:14px;max-width:720px;">Solo Practice Essentials lays out 33 Clinic pages for a fresh solo practice — and the other three bundles cover the front desk, procedure days and the opticals counter. Placement appends only; records never move.</p>
+      <div class="hero-cta">
+        <a class="btn blue-on-dark" href="/marketplace/" style="min-height:48px;">
+          <span data-icon="Package" data-icon-size="17"></span>
+          <span>Open the marketplace</span>
+        </a>
+        <a class="btn dark-ghost" href="/docs/#bundles" style="min-height:48px;">Bundles in the full guide</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+<footer id="site-footer"></footer>
+
+<script src="assets/icons.js"></script>
+<script src="assets/app.js"></script>
+<script>
+  document.querySelectorAll("[data-icon]").forEach((el) => {
+    el.outerHTML = FCX.icon(el.getAttribute("data-icon"), Number(el.getAttribute("data-icon-size")) || 16);
+  });
+  FCX.ready({ active: "docs" }).catch(() => {
+    /* offline preview (file://) — the catalog cannot load, paint minimal chrome */
+    const header = document.getElementById("site-header");
+    const footer = document.getElementById("site-footer");
+    if (header && !header.firstChild) {
+      header.innerHTML = `
+<div class="top"><div class="top-inner">
+  <a class="brand" href="/docs/">${FCX.icon("Stethoscope", 20)}<span>FocusCaseX <span class="brand-market">Docs</span></span></a>
+  <nav class="nav">
+    <a href="/">Overview</a>
+    <a href="/marketplace/">Marketplace</a>
+    <a href="/pricing/">Pricing</a>
+    <a class="on" href="/docs/">Docs</a>
+    <a href="/updates/">Updates</a>
+  </nav></div></div>`;
+    }
+    if (footer && !footer.firstChild) {
+      footer.innerHTML = `
+<div class="foot"><div class="wrap foot-inner">
+  <div>
+    <div class="foot-brand">${FCX.icon("Stethoscope", 17)} FocusCaseX Documentation</div>
+    <div class="foot-status">Setup only, never records · maintained by CaseX Labs</div>
+  </div>
+  <div class="foot-links">
+    <a href="/docs/">Docs home</a>
+    <a href="/marketplace/">Marketplace</a>
+  </div>
+</div></div>`;
+    }
+  });
+</script>
+</body>
+</html>

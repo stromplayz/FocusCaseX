@@ -18,7 +18,7 @@
 
   const ICONS = window.FCX_ICONS || {};
   const CATALOG_URL = "catalog.json";
-  const CACHE_KEY = "fcx.market.catalog.v4";
+  const CACHE_KEY = "fcx.market.catalog.v5";
   const APP_LINK = "https://focuscasex.vercel.app";
 
   /* ----------------------------- small utils ----------------------------- */
@@ -143,14 +143,81 @@
       c: "var(--k-workbench)", soft: "var(--k-workbench-soft)",
       new: true,
     },
+    bundle: {
+      id: "bundle", label: "Bundles", one: "Curated capsule groups — a whole setup in one tap",
+      page: "/marketplace/#bundles", icon: "Package",
+      c: "var(--k-bundle)", soft: "var(--k-bundle-soft)",
+      new: true,
+    },
   };
-  const KIND_ORDER = ["workbench", "plugin", "capsule", "theme", "template"];
+  const KIND_ORDER = ["bundle", "workbench", "plugin", "capsule", "theme", "template"];
 
   /* ------------------------------ catalog -------------------------------- */
 
   let ITEMS = [];
+  let BUNDLES = [];
   let BY_ID = {};
   let GENERATED_AT = "";
+
+  /* ------------------------------ bundles ---------------------------------
+   * Bundles are curated capsule groups. They ship in catalog.json's
+   * top-level "bundles" array; older catalogs may instead list them as
+   * items with kind "bundle" — that array is the fallback source. Bundles
+   * are groups, not add-ons: they never enter ITEMS, so add-on counts and
+   * search stay clean. They ARE registered in BY_ID so item pages, install
+   * codes and deep links resolve "bundle:<id>". */
+
+  function bundleFieldNum(v) {
+    if (typeof v === "number" && isFinite(v)) return v;
+    if (Array.isArray(v)) return v.length;
+    return null;
+  }
+
+  function normalizeBundle(raw) {
+    const sections = Array.isArray(raw && raw.sections)
+      ? raw.sections.filter((s) => s && typeof s === "object")
+      : [];
+    const listed = sections.reduce(
+      (n, s) => n + (Array.isArray(s.capsuleIds) ? s.capsuleIds.length : 0), 0);
+    const capsules = bundleFieldNum(raw.capsules)
+      || bundleFieldNum(raw.capsuleCount)
+      || bundleFieldNum(raw.capsulesCount)
+      || listed;
+    const pages = bundleFieldNum(raw.pages)
+      || bundleFieldNum(raw.pageCount)
+      || bundleFieldNum(raw.pagesCount)
+      || sections.length;
+    const id = (raw && raw.id) || (raw && raw.bundleId ? "bundle:" + raw.bundleId : "");
+    return {
+      id,
+      kind: "bundle",
+      name: (raw && raw.name) || id || "Bundle",
+      tagline: ((raw && raw.tagline) || "").replace(/\s+/g, " ").trim(),
+      description: ((raw && raw.description) || "").trim(),
+      author: (raw && raw.author) || "CaseX Labs",
+      version: (raw && raw.version) || "",
+      category: (raw && raw.category) || "",
+      tags: Array.isArray(raw && raw.tags) ? raw.tags : [],
+      icon: (raw && raw.icon) || "Package",
+      featured: (raw && raw.featured) === true,
+      verified: !raw || raw.verified !== false,
+      released: (raw && raw.released) || "",
+      flagship: (raw && raw.flagship) === true || (raw && raw.featured) === true,
+      sections,
+      capsulesCount: capsules,
+      pagesCount: pages,
+    };
+  }
+
+  /** Read the bundles array out of a parsed catalog.json — top-level
+   *  "bundles" first, items filtered to kind "bundle" as the fallback. */
+  function bundlesFromData(data) {
+    if (!data || typeof data !== "object") return [];
+    const top = Array.isArray(data.bundles) ? data.bundles : null;
+    const rawItems = Array.isArray(data.items) ? data.items : [];
+    const raw = top || rawItems.filter((it) => it && it.kind === "bundle");
+    return raw.map(normalizeBundle).filter((b) => b.id);
+  }
 
   function normalize(raw) {
     const kind = raw.kind === "plugin" ? "plugin" : raw.kind;
@@ -179,8 +246,12 @@
       const cached = sessionStorage.getItem(CACHE_KEY);
       if (cached) {
         const d = JSON.parse(cached);
-        ITEMS = d.items; GENERATED_AT = d.generatedAt || "";
-        BY_ID = {}; ITEMS.forEach((it) => (BY_ID[it.id] = it));
+        ITEMS = d.items;
+        BUNDLES = Array.isArray(d.bundles) ? d.bundles : [];
+        GENERATED_AT = d.generatedAt || "";
+        BY_ID = {};
+        ITEMS.forEach((it) => (BY_ID[it.id] = it));
+        BUNDLES.forEach((b) => (BY_ID[b.id] = b));
         return;
       }
     } catch (e) { /* cache unusable */ }
@@ -188,12 +259,19 @@
     if (!res.ok) throw new Error("catalog.json " + res.status);
     const data = await res.json();
     const rawItems = Array.isArray(data.items) ? data.items : [];
-    ITEMS = rawItems.map(normalize).filter((it) => KINDS[it.kind]);
+    BUNDLES = bundlesFromData(data);
+    /* Bundle-kind entries in the items feed are the bundles themselves —
+       kept out of ITEMS so they are never counted as add-ons twice. */
+    ITEMS = rawItems
+      .filter((it) => it && it.kind !== "bundle")
+      .map(normalize)
+      .filter((it) => KINDS[it.kind]);
     GENERATED_AT = (data.marketplace && data.marketplace.generatedAt) || data.generatedAt || "";
     BY_ID = {};
     ITEMS.forEach((it) => (BY_ID[it.id] = it));
+    BUNDLES.forEach((b) => (BY_ID[b.id] = b));
     try {
-      sessionStorage.setItem(CACHE_KEY, JSON.stringify({ items: ITEMS, generatedAt: GENERATED_AT }));
+      sessionStorage.setItem(CACHE_KEY, JSON.stringify({ items: ITEMS, bundles: BUNDLES, generatedAt: GENERATED_AT }));
     } catch (e) { /* quota — fine */ }
   }
 
@@ -261,7 +339,8 @@
     let norm = raw.toUpperCase().replace(/[^0-9A-Z]/g, "");
     if (norm.startsWith("FCX")) norm = norm.slice(3);
     if (norm.length === 6) {
-      const hit = ITEMS.find((it) => installCode(it.id) === "FCX-" + norm);
+      const hit = ITEMS.find((it) => installCode(it.id) === "FCX-" + norm)
+        || BUNDLES.find((b) => installCode(b.id) === "FCX-" + norm);
       if (hit) return hit;
     }
     // last resort: a bare id typed directly
@@ -428,6 +507,90 @@
     });
     wireCopyButtons(root);
     hydrateSwatches(root);
+  }
+
+  /* ------------------------------ bundle renderers ------------------------
+   * Cards for catalog bundles (kind "bundle"): one large featured card and
+   * a compact card, both linking to the bundle's item page, plus the
+   * sections-with-capsule-chips map used on that detail page. */
+
+  function bundleChipsFor(b, dark) {
+    const sections = Array.isArray(b.sections) ? b.sections : [];
+    return sections
+      .map((s) => {
+        const n = Array.isArray(s.capsuleIds) ? s.capsuleIds.length : 0;
+        return `<span class="bundle-chip${dark ? " dark" : ""}" title="${esc(s.blurb || s.title || "")}">` +
+          `${icon("Braces", 12)}<span>${esc(s.title || "")}</span>` +
+          (n ? `<b>${n}</b>` : "") +
+        `</span>`;
+      })
+      .join("");
+  }
+
+  /** The large featured bundle card (marketplace home, "Solo-Practice
+   *  Capsule Bundles" section). Whole card links to the item page. */
+  function bundleFeaturedHtml(b) {
+    const chips = bundleChipsFor(b, true);
+    return `
+<a class="bundle-feature" href="${itemUrl(b.id)}" style="${tileStyle(b.kind)}">
+  <span class="bundle-flag">${icon("Package", 13)}<span>Featured bundle</span></span>
+  <span class="bundle-feature-head">
+    <span class="tile">${icon(b.icon || "Package", 24)}</span>
+    <span class="bundle-feature-name">
+      <h3>${esc(b.name)}</h3>
+      <span class="bundle-feature-tag">${esc(cleanCopy(b.tagline || ""))}</span>
+    </span>
+  </span>
+  <span class="bundle-meta dark">
+    <span class="bundle-count">${icon("Braces", 13)}<b>${b.capsulesCount}</b><span>capsules</span></span>
+    <span class="bundle-count">${icon("LayoutGrid", 13)}<b>${b.pagesCount}</b><span>Clinic pages</span></span>
+  </span>
+  ${chips ? `<span class="bundle-chips dark">${chips}</span>` : ""}
+  <span class="bundle-cta"><span>Open ${esc(b.name)}</span>${icon("ArrowRight", 15)}</span>
+</a>`;
+  }
+
+  /** Compact bundle card for the row beside the featured card. */
+  function bundleCardHtml(b) {
+    return `
+<a class="bundle-card" href="${itemUrl(b.id)}" style="${tileStyle(b.kind)}">
+  <span class="bundle-card-top">
+    <span class="tile">${icon(b.icon || "Package", 17)}</span>
+    <span class="bundle-card-name">${esc(b.name)}</span>
+  </span>
+  <span class="bundle-card-tag">${esc(cleanCopy(b.tagline || ""))}</span>
+  <span class="bundle-meta">
+    <span class="bundle-count">${icon("Braces", 12)}<b>${b.capsulesCount}</b><span>capsules</span></span>
+    <span class="bundle-count">${icon("LayoutGrid", 12)}<b>${b.pagesCount}</b><span>pages</span></span>
+  </span>
+  <span class="go"><span>Open bundle</span>${icon("ArrowRight", 14)}</span>
+</a>`;
+  }
+
+  /** Sections map with capsule chips — used on the bundle item page.
+   *  Chips link to the capsule's item page when it is in the catalog;
+   *  unknown ids degrade to plain chips so nothing breaks mid-expansion. */
+  function bundleSectionsHtml(b) {
+    const sections = Array.isArray(b.sections) ? b.sections : [];
+    return sections
+      .map((s) => {
+        const ids = Array.isArray(s.capsuleIds) ? s.capsuleIds : [];
+        const chips = ids
+          .map((rawId) => {
+            const bare = String(rawId || "").replace(/^capsule:/, "");
+            const cap = BY_ID["capsule:" + bare];
+            return cap
+              ? `<a class="bundle-chip" href="${itemUrl(cap.id)}">${icon("Braces", 12)}<span>${esc(cap.name)}</span></a>`
+              : `<span class="bundle-chip">${icon("Braces", 12)}<span>${esc(bare)}</span></span>`;
+          })
+          .join("");
+        return `<section class="bundle-sec">` +
+          `<h4>${esc(s.title || "")}</h4>` +
+          (s.blurb ? `<p class="bundle-blurb">${esc(cleanCopy(s.blurb))}</p>` : "") +
+          (chips ? `<div class="bundle-chips">${chips}</div>` : "") +
+        `</section>`;
+      })
+      .join("");
   }
 
   /** Wire every [data-copy] element: copies its data-copy value. */
@@ -795,7 +958,7 @@
     <a href="/updates/">Updates</a>
     <a href="/install/">Install guide</a>
     <a href="/api/">For developers</a>
-    <a href="https://github.com/stromplayz/FocusCaseX" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://github.com/stromplayz/FocusCaseX-Main-Web" target="_blank" rel="noopener">GitHub</a>
     <a href="${APP_LINK}" target="_blank" rel="noopener">FocusCaseX app</a>
   </div>
 </div></div>`;
@@ -969,11 +1132,13 @@
   const FCX = {
     ready, icon, esc, fmtDate, copyText, cleanCopy,
     get items() { return ITEMS; },
+    get bundles() { return BUNDLES; },
     byId: (id) => BY_ID[id] || null,
     KINDS, KIND_ORDER,
     recommendOrder, azOrder, newestOrder, SORTS,
     related, itemUrl, embedFence, APP_LINK,
     cardHtml, renderGrid, wireGrid, wireCopyButtons, hydrateSwatches, metaRow, tileStyle,
+    bundlesFromData, bundleFeaturedHtml, bundleCardHtml, bundleSectionsHtml,
     renderTabs, getParam, setParam,
     fetchThemeVars, swatchesHtml, themePreviewHtml,
     demoBoardHtml, demoStatsHtml, demoQueueHtml, demoForCapsule,

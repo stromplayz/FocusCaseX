@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/FocusCaseX-Main-Web/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CapsuleBundles — the FocusCaseX 2.10.1 release</title>
+<meta name="description" content="FocusCaseX 2.10.1 ships CapsuleBundles: a new bundle kind in the Marketplace, Solo Practice Essentials with 29 capsules and 33 pages, three more packs, four original capsules, a marketplace responsive fix and capsule-first seeds.">
+<meta property="og:title" content="CapsuleBundles — the FocusCaseX 2.10.1 release">
+<meta property="og:description" content="A new bundle kind in the Marketplace, Solo Practice Essentials (29 capsules, 33 pages), Front Desk/Surgical/Optics packs, four original capsules, and a marketplace responsive fix.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="og-image.png">
+<link rel="canonical" href="https://stromplayz.github.io/FocusCaseX-Main-Web/updates/2-10-1.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="assets/styles.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "CapsuleBundles — the FocusCaseX 2.10.1 release", "datePublished": "2026-11-30", "url": "https://stromplayz.github.io/FocusCaseX-Main-Web/updates/2-10-1.html", "description": "FocusCaseX 2.10.1 ships CapsuleBundles: a new bundle kind in the Marketplace, Solo Practice Essentials with 29 capsules and 33 pages, three more packs, four original capsules, a marketplace responsive fix and capsule-first seeds.", "author": {"@type": "Organization", "name": "CaseX Labs"}}
+</script>
+<style>
+  /* Release page glue — layout only; composes with the design system v4 "Electric". */
+
+  /* hero (black band), same shape as /updates/ */
+  .updates-hero { background: var(--dark); color: #fff; }
+  .updates-hero .uh-inner { padding: 62px 0 52px; }
+  .updates-hero .kicker { color: var(--blue-bright); }
+  .updates-hero h1 { color: #fff; font-size: clamp(34px, 4.8vw, 56px); letter-spacing: -0.03em; margin: 10px 0 0; max-width: 840px; }
+  .updates-hero .lede { color: var(--dark-muted); margin-top: 16px; max-width: 640px; font-size: 14.5px; line-height: 1.66; }
+  .uh-meta { margin-top: 20px; font-family: var(--font-mono); font-size: 11.5px; color: #6f7a92; letter-spacing: .02em; }
+  .uh-jumps { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 24px; }
+  .uh-jumps a {
+    display: inline-flex; align-items: center; border: 1px solid rgba(255,255,255,.22); color: #e8ebf4;
+    font-size: 12.5px; font-weight: 500; padding: 7px 14px; border-radius: 999px;
+  }
+  .uh-jumps a:hover { border-color: var(--blue-bright); color: #fff; background: rgba(124,155,255,.08); }
+
+  /* article body */
+  .r-body { max-width: 760px; margin: 0 auto; padding: 10px 0 70px; }
+  .r-body section { border-top: 1px solid var(--line); padding: 30px 0 8px; }
+  .r-body section:first-of-type { border-top: none; }
+  .r-body h2 { font-size: 22px; letter-spacing: -0.015em; line-height: 1.3; margin: 0 0 14px; }
+  .r-body h2 .u-cat { margin-left: 10px; vertical-align: 3px; }
+  .r-body p { font-size: 14.2px; color: var(--ink-2); line-height: 1.7; margin: 0 0 14px; }
+  .r-body ul { margin: 0 0 16px; padding: 0; list-style: none; }
+  .r-body ul li {
+    font-size: 14px; color: var(--ink-2); line-height: 1.6; padding: 9px 0 9px 16px;
+    border-top: 1px dashed var(--line); position: relative;
+  }
+  .r-body ul li:first-child { border-top: none; }
+  .r-body ul li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 6px; height: 6px; border-radius: 2px; background: var(--blue); }
+  .r-body li strong { color: var(--ink); font-weight: 600; }
+  .r-body code { font-family: var(--font-mono); font-size: 12.5px; background: var(--bg-soft-2); border-radius: 5px; padding: 1.5px 6px; color: var(--ink); }
+
+  /* category chip, same as the updates feed */
+  .u-cat {
+    display: inline-block; background: var(--blue-soft); color: var(--blue); border-radius: 6px;
+    font-size: 10.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 3px 9px;
+  }
+
+  /* facts panel */
+  .r-facts { margin: 34px 0 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-soft); padding: 6px 22px; }
+  .r-facts div { display: flex; gap: 18px; padding: 11px 0; border-top: 1px solid var(--line); }
+  .r-facts div:first-child { border-top: none; }
+  .r-facts dt { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-3); min-width: 130px; padding-top: 2px; }
+  .r-facts dd { margin: 0; font-size: 13.5px; color: var(--ink); font-weight: 500; }
+
+  .r-back { text-align: center; padding: 26px 0 70px; font-size: 13px; color: var(--ink-3); }
+  .r-back a { color: var(--blue); font-weight: 500; }
+</style>
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+
+  <!-- HERO -->
+  <section class="updates-hero">
+    <div class="wrap uh-inner">
+      <div class="kicker">Updates · Release</div>
+      <h1>CapsuleBundles</h1>
+      <p class="lede">FocusCaseX 2.10.1 puts whole setups on the shelf: a new bundle kind in the Marketplace, the fullest solo-clinic bundle yet, three more packs and four original capsules. Here is what lands with the release.</p>
+      <div class="uh-meta">Version 2.10.1 · versionCode 41 · core 2.2.4 · November 30, 2026</div>
+      <div class="uh-jumps">
+        <a href="#bundles">Bundles in the Marketplace</a>
+        <a href="#essentials">Solo Practice Essentials</a>
+        <a href="#packs">Three more packs</a>
+        <a href="#capsules">Original capsules</a>
+        <a href="#responsive">Responsive fix</a>
+        <a href="#seeds">Capsule-first seeds</a>
+        <a href="updates/">The updates archive</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BODY -->
+  <div class="wrap">
+    <div class="r-body">
+
+      <section id="bundles">
+        <h2>Bundles land in the Marketplace</h2>
+        <p>CapsuleBundles are a new kind on the Marketplace shelf. The kind sits beside Themes, Extensions, Capsules, Templates and WorkBenches, and the Marketplace grows a <strong>Bundles tab</strong> that lists every multi-pack install in one place. A <strong>spotlight strip</strong> above the shelf carries the bundle worth looking at first, so the newest setup sits on the front page without a search.</p>
+        <p>A bundle installs as one unit: capsules, pages, templates and snippets land together and are wired to work as a set. That is the point of the kind — a clinic takes a whole working setup in one tap instead of assembling it item by item.</p>
+      </section>
+
+      <section id="essentials">
+        <h2>Solo Practice Essentials <span class="u-cat">Bundle</span></h2>
+        <p>The headline bundle is <strong>Solo Practice Essentials</strong>: 29 capsules and 33 pages that carry a full solo clinic day, from the first appointment at the door to the last claim after hours. The bundle is organised into six sections, so the shelf reads like the clinic it serves:</p>
+        <ul>
+          <li><strong>Front desk</strong> — the reception side of the day: appointments, walk-ins and the queue</li>
+          <li><strong>Clinical</strong> — examination, refraction and follow-up pages for chair time</li>
+          <li><strong>Surgical</strong> — workups, theatre lists and post-op reviews</li>
+          <li><strong>Opticals &amp; stock</strong> — frames, lenses, orders and the stock counter</li>
+          <li><strong>Money &amp; claims</strong> — billing, receipts and the claims tray</li>
+          <li><strong>Practice pulse</strong> — recalls, cohorts and the review boards that close the loop</li>
+        </ul>
+      </section>
+
+      <section id="packs">
+        <h2>Three more packs</h2>
+        <p>Alongside Essentials, three more packs join the shelf: the <strong>Front Desk Pack</strong> for reception work, the <strong>Surgical Suite</strong> for theatre days, and <strong>Optics Retail</strong> for the dispensing desk. Each pack installs on its own, so a clinic picks the sections it runs and leaves the rest.</p>
+      </section>
+
+      <section id="capsules">
+        <h2>Four original capsules</h2>
+        <p>Four original capsules ship with the release:</p>
+        <ul>
+          <li><code>ui-dayline</code> — dayline</li>
+          <li><code>ui-pulsegrid</code> — pulse grid</li>
+          <li><code>ui-chase</code> — chase list</li>
+          <li><code>ui-moneyline</code> — moneyline</li>
+        </ul>
+        <p>All four live in the Capsules tab of the Marketplace and install like every other capsule: one spec, one style sheet, ready on the shelf.</p>
+      </section>
+
+      <section id="responsive">
+        <h2>The marketplace responsive fix</h2>
+        <p>The Marketplace holds its shape at every width now. The mobile layout stops squeezing the shelf and the desktop layout stops stretching it: cards, tabs and the spotlight strip keep their spacing on the exam-room phone and the front-desk screen alike. The fix covers mobile and desktop together in this release.</p>
+      </section>
+
+      <section id="seeds">
+        <h2>Capsule-first seeds</h2>
+        <p>Fresh workspaces seed capsule-first. A new install takes its capsules before anything else, so the first open of the workspace shows clinical pages ready to run, not an empty shelf. Seeds follow the way a clinic starts: pages in place first, everything else after.</p>
+      </section>
+
+      <dl class="r-facts">
+        <div><dt>Version</dt><dd>2.10.1</dd></div>
+        <div><dt>VersionCode</dt><dd>41</dd></div>
+        <div><dt>Bundled core</dt><dd>2.2.4</dd></div>
+        <div><dt>Released</dt><dd>November 30, 2026</dd></div>
+        <div><dt>App package</dt><dd>FocusCaseX-v2.10.1.apk</dd></div>
+      </dl>
+
+    </div>
+
+    <p class="r-back">Every release and story lands in <a href="updates/">the updates archive</a>. The version history lives in the release database on this site.</p>
+  </div>
+
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/icons.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  /* fragment-link interceptor: with <base href> on the page, plain "#id"
+     links would resolve against the deployment root instead of this page.
+     Intercept them, push the hash locally and scroll in place. */
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    var a = t && t.closest ? t.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var href = a.getAttribute("href");
+    if (!href || href === "#") return;
+    var id;
+    try { id = decodeURIComponent(href.slice(1)); } catch (e) { return; }
+    var target = document.getElementById(id);
+    if (!target) return;
+    ev.preventDefault();
+    if (history.pushState) history.pushState(null, "", location.pathname + location.search + "#" + id);
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.dispatchEvent(new CustomEvent("fcx:fragment", { detail: id }));
+  });
+
+  FCX.ready({ active: "updates" }).catch(function () { /* fallback chrome is page-independent */ });
+})();
+</script>
+</body>
+</html>

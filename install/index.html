@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<base href="/FocusCaseX/">
+<base href="/FocusCaseX-Main-Web/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to install — FocusCaseX</title>
 <meta name="description" content="Install FocusCaseX today: one terminal command puts the FocusCaseX registry and the fcx CLI on any computer with Node 18, and the Android app carries the clinic on phones and tablets. Desktop and iOS are on the way. Every add-on is included with every plan.">
@@ -186,8 +186,8 @@
             <h3>Terminal</h3>
           </div>
           <div class="code-row">
-            <span class="code-token" title="Install command — run this in a terminal">curl -fsSL https://stromplayz.github.io/FocusCaseX/install.sh | bash</span>
-            <button class="chip" type="button" data-copy="curl -fsSL https://stromplayz.github.io/FocusCaseX/install.sh | bash" title="Copy install command"><span data-icon="Copy" data-icon-size="13"></span><span>Copy</span></button>
+            <span class="code-token" title="Install command — run this in a terminal">curl -fsSL https://stromplayz.github.io/FocusCaseX-Main-Web/install.sh | bash</span>
+            <button class="chip" type="button" data-copy="curl -fsSL https://stromplayz.github.io/FocusCaseX-Main-Web/install.sh | bash" title="Copy install command"><span data-icon="Copy" data-icon-size="13"></span><span>Copy</span></button>
           </div>
           <p>Any machine with Node 18 — macOS, Linux, or Windows via WSL/Git Bash. Installs the <strong>fcx</strong> command, the marketplace and the clinic registry host.</p>
           <div class="plat-mini">What it does</div>
@@ -250,8 +250,8 @@
         <h3>Install once</h3>
         <p>Node 18 or newer, then one command in a terminal:</p>
         <div class="code-row cli-cmd">
-          <span class="code-token" title="Install command — run this in a terminal">curl -fsSL https://stromplayz.github.io/FocusCaseX/install.sh | bash</span>
-          <button class="chip" type="button" data-copy="curl -fsSL https://stromplayz.github.io/FocusCaseX/install.sh | bash" title="Copy install command"><span data-icon="Copy" data-icon-size="13"></span><span>Copy command</span></button>
+          <span class="code-token" title="Install command — run this in a terminal">curl -fsSL https://stromplayz.github.io/FocusCaseX-Main-Web/install.sh | bash</span>
+          <button class="chip" type="button" data-copy="curl -fsSL https://stromplayz.github.io/FocusCaseX-Main-Web/install.sh | bash" title="Copy install command"><span data-icon="Copy" data-icon-size="13"></span><span>Copy command</span></button>
         </div>
         <p class="cli-alt">Run the same command again to update — it replaces the binary in place. To remove it, run the installer with <code>--uninstall</code>; your installed items and settings stay.</p>
       </div>
@@ -303,7 +303,7 @@
               <tr><td>fcx marketplace</td><td>The Extensions storefront in the terminal — categories, search, item detail, install in place (alias: <b>fcx market</b>).</td></tr>
               <tr><td>fcx install [id-or-code]</td><td>Install any catalog item — Extensions, capsules, themes, templates, snippets, WorkBenches. Bare <b>fcx install</b> opens the marketplace; <b>fcx install list</b> shows installed items.</td></tr>
               <tr><td>fcx uninstall &lt;id-or-code&gt;</td><td>Remove an installed item.</td></tr>
-              <tr><td>fcx catalog [kind]</td><td>Quick catalog listing — every kind, with install codes.</td></tr>
+              <tr><td>fcx catalog [kind]</td><td>Quick catalog listing — every kind, with install codes; <b>fcx catalog bundle</b> lists the CapsuleBundles.</td></tr>
               <tr><td>fcx workbench list|show|install</td><td>WorkBench bundles — list with install codes, inspect every piece, install locally.</td></tr>
               <tr><td>fcx sync</td><td>Refresh the catalog cache from the public marketplace.</td></tr>
               <tr><td colspan="2" style="font-family:var(--font-display);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);background:var(--bg-soft);">System and diagnostics</td></tr>
@@ -324,6 +324,11 @@
         <span data-icon="RefreshCcw" data-size="17"></span>
         <span><b>Requirements and updates.</b> Node 18 or newer. Updates ship from the same pipeline as the app — when the platform ships, the registry bundle is rebuilt, and running the install command again brings your machine current. <code style="font-family:var(--font-mono);font-size:12.5px;">fcx --version</code> confirms the build you have.</span>
       </div>
+
+      <div class="cli-note">
+        <span data-icon="Package" data-size="17"></span>
+        <span><b>CapsuleBundles.</b> The marketplace's sixth kind: curated groups of capsules that install in one tap — <b>Solo Practice Essentials</b> (the flagship: 29 capsules placed across 33 Clinic pages), <b>Front Desk Pack</b>, <b>Surgical Suite</b> and <b>Optics Retail</b>. Bundles sit in the Marketplace's <b>Bundles</b> tab, on this site and in the app, and the catalog lists them like every other kind — <code style="font-family:var(--font-mono);font-size:12.5px;">fcx catalog bundle</code> prints the rows with their install codes. The install-and-place flow itself — capsules seeding onto the right Clinic pages — runs in the app's Marketplace, where you confirm once.</span>
+      </div>
     </section>
 
     <!-- INSIDE THE APP — ADD-ONS -->
@@ -338,7 +343,7 @@
           <p>The full catalog ships inside the app. Open it, find it, tap Install.</p>
           <ol class="steps">
             <li><span>Open <strong>FocusCaseX</strong> → <strong>Settings</strong> → <strong>Marketplace</strong>.</span></li>
-            <li><span>Search, or browse <strong>Extensions</strong>, <strong>Capsules</strong>, <strong>Themes</strong>, <strong>Templates</strong>.</span></li>
+            <li><span>Search, or browse <strong>Extensions</strong>, <strong>Capsules</strong>, <strong>Themes</strong>, <strong>Templates</strong>, <strong>Snippets</strong> or <strong>Bundles</strong>.</span></li>
             <li><span>Tap <strong>Install</strong> — it appears in your workspace right away.</span></li>
           </ol>
         </div>
@@ -434,7 +439,7 @@
     });
   }
 
-  // The five kinds: labels, icons and one-liners come straight from FCX.KINDS.
+  // The kinds: labels, icons and one-liners come straight from FCX.KINDS.
   const FEEL = {
     workbench: {
       feel: "A WorkBench is a whole pre-configured EMR in one bundle — appointment boards, examination pages, dispensing and billing views, a theme and starter pages, laid out to work together. Install one code and every piece lands with a per-item summary, the same confirm dialog the app shows for any install. Switching WorkBenches later is a one-tap switch, not a rebuild.",

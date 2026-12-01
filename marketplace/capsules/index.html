@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<base href="/FocusCaseX/">
+<base href="/FocusCaseX-Main-Web/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Capsules — FocusCaseX Marketplace</title>
-<meta name="description" content="Browse 28 FocusCaseX capsules — appointment boards, patient registers, visit histories and EMR blocks that render right inside your clinic pages. Every capsule runs live in the preview theater before you install. Included with every plan.">
+<meta name="description" content="Browse every FocusCaseX capsule — appointment boards, patient registers, visit histories and EMR blocks that render right inside your clinic pages. Every capsule runs live in the preview theater before you install. Included with every plan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -136,6 +136,11 @@
     .th-caps { width: 100%; }
     .th-details { margin-left: 0; }
   }
+
+  /* bundles flag: links to the Solo-Practice Capsule Bundles section on the
+     marketplace home; only shown when catalog.json ships bundles */
+  .bundles-flag { margin-top: 16px; }
+  .bundles-flag b { color: var(--blue); font-weight: 600; }
 </style>
 </head>
 <body>
@@ -147,7 +152,12 @@
       <div class="kicker">Capsules</div>
       <h1>Capsules — ready-made sections that render live.</h1>
       <p class="lede">Paste a two-line block into any page and the section renders with your real records. Below, every capsule is running with sample data — see exactly what it is before you install.</p>
-      <p class="explain">28 capsules · every preview below is the real section, live · pick one, copy its block, paste it into any clinic page</p>
+      <p class="explain"><span id="caps-count">…</span> capsules · every preview below is the real section, live · pick one, copy its block, paste it into any clinic page</p>
+      <a class="task bundles-flag hidden" id="bundles-flag" href="/marketplace/#bundles">
+        <span data-icon="Package" data-icon-size="15"></span>
+        <span><b id="bundles-flag-n"></b> Solo-Practice Capsule Bundles — curated capsule groups that install in one tap</span>
+        <span data-icon="ArrowRight" data-icon-size="14"></span>
+      </a>
     </section>
 
     <!-- PREVIEW THEATER -->
@@ -230,6 +240,25 @@
     const caps = FCX.recommendOrder(FCX.items.filter((it) => it.kind === "capsule"));
     const cats = ["All"].concat(caps.map((it) => it.category).filter((c, i, a) => c && a.indexOf(c) === i));
     const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* ---------- live counts: capsule total + bundles flag ----------
+       Both come from the catalog load — nothing about the catalog size is
+       hardcoded on this page, so new capsules and bundles appear on their
+       own. */
+    const capsCount = document.getElementById("caps-count");
+    if (capsCount) capsCount.textContent = String(caps.length);
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute("content",
+        "Browse " + caps.length + " FocusCaseX capsules — appointment boards, patient registers, visit histories and EMR blocks that render right inside your clinic pages. Every capsule runs live in the preview theater before you install. Included with every plan.");
+    }
+    if (FCX.bundles.length) {
+      const flag = document.getElementById("bundles-flag");
+      if (flag) {
+        flag.classList.remove("hidden");
+        document.getElementById("bundles-flag-n").textContent = String(FCX.bundles.length);
+      }
+    }
 
     let cat = "All";
     let selId = "capsule:ui-appointment"; /* default selection */

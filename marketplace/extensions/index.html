@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<base href="/FocusCaseX/">
+<base href="/FocusCaseX-Main-Web/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Extensions — FocusCaseX Marketplace</title>
 <meta name="description" content="Browse FocusCaseX extensions — watch each one work in a live preview, then install it in one tap. Clinical tools, diagrams, navigation and workflow boosters that run offline. Included with every plan.">
@@ -71,7 +71,11 @@
     #topbar-install { display: none !important; }
   }
   @media (max-width: 900px) {
-    .ext-cols { grid-template-columns: 1fr; gap: 30px; }
+    /* minmax(0, 1fr): a plain 1fr let the list column's min-content width
+       (filter chips + card grid) force ~130px of horizontal overflow on
+       phones; min-width: 0 lets both columns shrink below their content */
+    .ext-cols { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+    .ext-list, .ext-pane { min-width: 0; }
     .ext-pane { position: static; }
     #sort-chips { margin-left: 0; }
   }

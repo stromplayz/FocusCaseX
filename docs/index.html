@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<base href="/FocusCaseX/">
+<base href="/FocusCaseX-Main-Web/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The full FocusCaseX guide — FocusCaseX Documentation</title>
 <meta name="description" content="The complete FocusCaseX documentation on one page: what the workspace is, getting started for clinics, the Android app, the full FCX CLI with every command demonstrated, one-file packs (.fcxext, .fcxtheme, .fcxcapsule, .fcxwb), authoring Extensions, Themes, Capsules and WorkBenches, security and privacy, troubleshooting, the glossary and the full link map.">
@@ -268,7 +268,7 @@
 
           <div class="guide-sub">
             <h3>The ecosystem at a glance</h3>
-            <p class="doc-lede">Everything installable comes from one catalog, and the <a href="#marketplace" style="color:var(--blue);font-weight:500;">marketplace</a> is where you browse it — in the app, on this site, or in the terminal. Eight names cover the whole map:</p>
+            <p class="doc-lede">Everything installable comes from one catalog, and the <a href="#marketplace" style="color:var(--blue);font-weight:500;">marketplace</a> is where you browse it — in the app, on this site, or in the terminal. Nine names cover the whole map:</p>
             <ul class="kind-list">
               <li><span data-icon="Puzzle" data-icon-size="15"></span><span><b>Extensions</b> — one-feature add-ons from the marketplace: an extra panel, an automation, a quick reference, installed and removed in one tap. Build your own: <a href="#extensions-guide" style="color:var(--blue);font-weight:500;">the Extensions guide</a>.</span></li>
               <li><span data-icon="Braces" data-icon-size="15"></span><span><b>Capsules</b> — ready-made boards you drop into any page as a short pasted block: appointments, vitals, recalls. <a href="#capsules" style="color:var(--blue);font-weight:500;">The capsule guide</a>.</span></li>
@@ -276,6 +276,7 @@
               <li><span data-icon="ScrollText" data-icon-size="15"></span><span><b>Templates</b> — pre-written clinical notes and letters, one markdown file each, ready to fill in. Browse them in the <a href="#marketplace" style="color:var(--blue);font-weight:500;">marketplace</a>.</span></li>
               <li><span data-icon="Sparkle" data-icon-size="15"></span><span><b>Snippet</b> — a small interface tweak in one CSS file, like bigger headings. Also in the <a href="#marketplace" style="color:var(--blue);font-weight:500;">marketplace</a>.</span></li>
               <li><span data-icon="LayoutGrid" data-icon-size="15"></span><span><b>WorkBenches</b> — a whole clinic setup packed into one install: Extensions, capsules, a theme, templates and starter pages, applied in a single step and switched like modes. <a href="#workbenches" style="color:var(--blue);font-weight:500;">WorkBenches</a>.</span></li>
+              <li><span data-icon="Package" data-icon-size="15"></span><span><b>CapsuleBundles</b> — curated groups of capsules installed in one tap from the marketplace, with the Clinic-page placement decided in advance: the capsules seed and place themselves. <a href="#bundles" style="color:var(--blue);font-weight:500;">CapsuleBundles</a>.</span></li>
               <li><span data-icon="Terminal" data-icon-size="15"></span><span><b>FCX CLI</b> — the same catalog and licence flow from a terminal, through the <code>fcx</code> command. <a href="#cli-install" style="color:var(--blue);font-weight:500;">Installing the CLI</a>.</span></li>
               <li><span data-icon="Smartphone" data-icon-size="15"></span><span><b>Android app</b> — FocusCaseX on phones and tablets; it checks for updates on its own and tells you inside the app when one is ready. <a href="#android" style="color:var(--blue);font-weight:500;">The Android app</a>.</span></li>
             </ul>
@@ -433,7 +434,7 @@
   <div class="guide-sub">
     <h3>One command, then a fresh terminal</h3>
     <p>Open a terminal — Terminal on macOS or Linux, WSL or Git Bash on Windows — and paste the line below. It fetches the installer from the FocusCaseX registry and runs it. There is nothing else to click and no package manager to learn.</p>
-    <div class="code-row cli-cmd"><span class="code-token">curl -fsSL https://stromplayz.github.io/FocusCaseX/install.sh | bash</span><button class="chip" type="button" data-copy="curl -fsSL https://stromplayz.github.io/FocusCaseX/install.sh | bash" title="Copy command"><span data-icon="Copy" data-icon-size="13"></span><span>Copy command</span></button></div>
+    <div class="code-row cli-cmd"><span class="code-token">curl -fsSL https://stromplayz.github.io/FocusCaseX-Main-Web/install.sh | bash</span><button class="chip" type="button" data-copy="curl -fsSL https://stromplayz.github.io/FocusCaseX-Main-Web/install.sh | bash" title="Copy command"><span data-icon="Copy" data-icon-size="13"></span><span>Copy command</span></button></div>
     <p>When the installer finishes, open a fresh terminal window — a new one, not the same tab — so the newly installed <code>fcx</code> command is picked up, then check which build you are on:</p>
     <div class="term" data-title="fcx version">
       <div class="term-cmd">fcx version</div>
@@ -707,7 +708,7 @@ Enable it in the app: Settings → Extensions → install by code FCX-NX338Z</di
 
   <div class="guide-sub">
     <h3>The catalog as a table — fcx catalog [kind]</h3>
-    <p class="doc-lede"><strong>fcx catalog [kind]</strong> prints the cached catalog as a quick table — install code, kind and name, one row per item, with each kind grouped under its count. If this machine has no cache yet, the catalog syncs first, so the same command works on a fresh setup when the network is available. Add a kind to narrow the list — <code>fcx catalog capsule</code>, <code>fcx catalog theme</code> — or <code>--json</code> when a script reads the output. The catalog behind the table carries 99 items; the storefront shows every one of them.</p>
+    <p class="doc-lede"><strong>fcx catalog [kind]</strong> prints the cached catalog as a quick table — install code, kind and name, one row per item, with each kind grouped under its count. If this machine has no cache yet, the catalog syncs first, so the same command works on a fresh setup when the network is available. Add a kind to narrow the list — <code>fcx catalog capsule</code>, <code>fcx catalog theme</code> — or <code>--json</code> when a script reads the output. The catalog behind the table carries 135 items — 124 add-ons, 4 CapsuleBundles and 7 snippets; the storefront shows every one of them.</p>
 
 <div class="term" data-title="The catalog, quick table">
 <div class="term-cmd">fcx catalog</div>
@@ -1069,7 +1070,7 @@ WARN  Nothing installed yet  (fcx marketplace)
             <p><code>fcx update</code> compares the build on this machine with the catalog the registry publishes. When a newer CLI has shipped it prints the one-line install command to copy and run; when this build is the current release it says so, as the demo shows. Network trouble is a warning here too, not a failure.</p>
             <div class="term" data-title="fcx update">
 <pre><code>FocusCaseX CLI update
-  https://stromplayz.github.io/FocusCaseX/catalog.json
+  https://stromplayz.github.io/FocusCaseX-Main-Web/catalog.json
 
   installed  focuscasex 3.1.0
   registry   focuscasex 3.1.0
@@ -1080,14 +1081,15 @@ OK    You're up to date — focuscasex 3.1.0 is the registry's current release.<
 
           <div class="guide-sub">
             <h3>fcx sync — refresh the catalog</h3>
-            <p><code>fcx sync</code> fetches a fresh copy of the marketplace catalog and saves it on this machine, then prints what it received: items, workbenches and snippets. Run it after setup, whenever the <a href="#cli-market" style="color:var(--blue);font-weight:500;">marketplace</a> has new items you want to see, or whenever the catalog list looks stale — the cached copy is also what keeps the CLI working while the network is down.</p>
+            <p><code>fcx sync</code> fetches a fresh copy of the marketplace catalog and saves it on this machine, then prints what it received: items, workbenches, bundles and snippets. Run it after setup, whenever the <a href="#cli-market" style="color:var(--blue);font-weight:500;">marketplace</a> has new items you want to see, or whenever the catalog list looks stale — the cached copy is also what keeps the CLI working while the network is down.</p>
             <div class="term" data-title="fcx sync">
 <pre><code>Syncing marketplace catalog
-  https://stromplayz.github.io/FocusCaseX/catalog.json
+  https://stromplayz.github.io/FocusCaseX-Main-Web/catalog.json
 
   saved        …/cache/catalog.json
-  items        92
+  items        124
   workbenches  1
+  bundles      4
   snippets     7</code></pre>
             </div>
           </div>
@@ -1257,7 +1259,7 @@ config file: kept by fcx on this machine</code></pre>
 <section class="guide-sec" id="marketplace" aria-label="The marketplace">
   <div class="kicker">Everything installable, in one place</div>
   <h2 style="margin-bottom: 6px;">The marketplace</h2>
-  <p class="doc-lede">The marketplace is where every add-on for FocusCaseX lives. It sits inside the app under <b>Settings → Marketplace</b> and on the web at <a href="/marketplace/" style="color:var(--blue);font-weight:500;">the marketplace site</a> — the same catalog in both places, so what you preview on the web installs under the same name and code in the app. Every item is included with your plan: 92 add-ons today, each one built and reviewed by CaseX Labs before it lands, and each running on your device after install with no internet, like the rest of FocusCaseX.</p>
+  <p class="doc-lede">The marketplace is where every add-on for FocusCaseX lives. It sits inside the app under <b>Settings → Marketplace</b> and on the web at <a href="/marketplace/" style="color:var(--blue);font-weight:500;">the marketplace site</a> — the same catalog in both places, so what you preview on the web installs under the same name and code in the app. Every item is included with your plan: 124 add-ons across six kinds today, each one built and reviewed by CaseX Labs before it lands, and each running on your device after install with no internet, like the rest of FocusCaseX.</p>
 
   <div class="guide-sub">
     <h3>Six kinds, one catalog</h3>
@@ -1268,8 +1270,22 @@ config file: kept by fcx on this machine</code></pre>
       <li><span data-icon="Palette" data-icon-size="15"></span><span><b>Theme</b> — the workspace look, restyled across every surface from one JSON file of design tokens. Real items: Midnight, Clinical Ice, Paper Light.</span></li>
       <li><span data-icon="ScrollText" data-icon-size="15"></span><span><b>Template</b> — a pre-written clinical note or letter that lands as a ready page. Real items: Refraction note, Patient intake, Recall letter.</span></li>
       <li><span data-icon="Sparkle" data-icon-size="15"></span><span><b>Snippet</b> — a small interface tweak, one CSS file. Real items: Bigger headings, Chairside VA, Print friendly.</span></li>
-      <li><span data-icon="LayoutGrid" data-icon-size="15"></span><span><b>WorkBench</b> — the sixth kind: a bundle that installs many items at once, a whole clinic setup in one step. Real item: Solo Optometrist WorkBench.</span></li>
+      <li><span data-icon="Package" data-icon-size="15"></span><span><b>Bundle</b> — a curated group of capsules installed in one tap, with the Clinic-page placement decided in advance: the capsules seed and place themselves. Real items: Solo Practice Essentials, Front Desk Pack, Surgical Suite, Optics &amp; Retail. <a href="#bundles" style="color:var(--blue);font-weight:500;">CapsuleBundles</a>.</span></li>
     </ul>
+    <p class="doc-lede">WorkBenches sit outside the six kinds — a WorkBench is a whole workspace setup, applied through its own flow: <a href="#workbenches" style="color:var(--blue);font-weight:500;">WorkBenches</a>.</p>
+  </div>
+
+  <div class="guide-sub" id="bundles">
+    <h3>CapsuleBundles — the capsules, placed for you</h3>
+    <p class="doc-lede">A CapsuleBundle is a curated group of capsules with the page placement decided in advance. Install one from the marketplace and the capsules seed into the workspace and place themselves onto the right Clinic pages — no pasting capsule blocks page by page. Placement appends only: the bundle creates the pages its capsules need and skips any capsule that is already placed, so nothing you have built is rewritten and your records are never touched.</p>
+    <p class="doc-lede">Four bundles ship today, built by CaseX Labs and included with your plan like every other item:</p>
+    <ul class="kind-list">
+      <li><span data-icon="Package" data-icon-size="15"></span><span><b>Solo Practice Essentials</b> — the flagship: 29 capsules placed across 33 Clinic pages in six sections — Front desk, Clinical, Surgical, Opticals &amp; stock, Money &amp; claims and Practice pulse. Built for a fresh workspace; installs idempotently on an existing one.</span></li>
+      <li><span data-icon="Stethoscope" data-icon-size="15"></span><span><b>Front Desk Pack</b> — the whole reception counter: the appointment day book, the lobby board and every follow-up call, placed on the pages the front desk works from.</span></li>
+      <li><span data-icon="Microscope" data-icon-size="15"></span><span><b>Surgical Suite</b> — the theatre side of the practice: the surgical list from pre-op to post-op, with every follow-up booked back into the appointment book.</span></li>
+      <li><span data-icon="Eye" data-icon-size="15"></span><span><b>Optics &amp; Retail</b> — the dispensing floor: lanes from order placed to delivered, the lab promise clock, reorder alarms and the purchase-order pipeline.</span></li>
+    </ul>
+    <p class="doc-lede">To install one: open <b>Settings → Marketplace</b>, open the <b>Bundles</b> tab — or find the bundle in the spotlight on the All tab — open the bundle to read what it places, and tap <b>Install</b>. You confirm once; the capsules seed and place themselves. The full page: <a href="/docs/bundles/" style="color:var(--blue);font-weight:500;">CapsuleBundles</a>.</p>
   </div>
 
   <div class="guide-sub">
@@ -1313,7 +1329,7 @@ config file: kept by fcx on this machine</code></pre>
           <tr><td>Theme</td><td class="wrap-col">The workspace look, remapped across every surface.</td><td class="wrap-col">Midnight — deep-space dark with an electric cyan pulse.</td></tr>
           <tr><td>Template</td><td class="wrap-col">A pre-written clinical note or letter, landing as a ready page.</td><td class="wrap-col">Refraction note — subjective refraction with final Rx, VA and near add working space.</td></tr>
           <tr><td>Snippet</td><td class="wrap-col">A small interface tweak, one CSS file.</td><td class="wrap-col">Chairside VA — enlarges VA and Rx numerals so values read at arm's length from the chair.</td></tr>
-          <tr><td>WorkBench</td><td class="wrap-col">A bundle that installs many items at once — a whole clinic setup in a single step.</td><td class="wrap-col">Solo Optometrist WorkBench — the one-chair practice in one install.</td></tr>
+          <tr><td>Bundle</td><td class="wrap-col">A curated group of capsules, installed in one tap and placed onto the right Clinic pages for you.</td><td class="wrap-col">Solo Practice Essentials — 29 capsules across 33 Clinic pages in one install.</td></tr>
         </tbody>
       </table>
     </div>
@@ -1477,7 +1493,7 @@ show: va, iop, rx</code></pre></div>
     <p>The library also holds Visit history, Visit record, Trend chart, Patient header, Visual fields, Clinic overview, Diagnosis cohorts, Stat tiles, Comms log, Purchase orders, Scan index, Note cards, Action buttons and the Workflow tracker. Browse the full <a href="/marketplace/capsules/" style="color:var(--blue);font-weight:500;">capsule library</a> in the marketplace.</p>
   </div>
 
-  <div class="note">Capsules travel as one-file packs (.fcxcapsule) — see <a href="#packs" style="color:var(--blue);font-weight:500;">Packs</a>. A <a href="#workbenches" style="color:var(--blue);font-weight:500;">WorkBench</a> installs many at once: the Solo Optometrist WorkBench carries 28 capsules its starter pages call into, landing together with the theme, templates and settings in a single install.</div>
+  <div class="note">Capsules travel as one-file packs (.fcxcapsule) — see <a href="#packs" style="color:var(--blue);font-weight:500;">Packs</a>. A <a href="#workbenches" style="color:var(--blue);font-weight:500;">WorkBench</a> installs many at once: the Solo Optometrist WorkBench carries 28 capsules its starter pages call into, landing together with the theme, templates and settings in a single install. Want the capsules without the whole setup? A <a href="#bundles" style="color:var(--blue);font-weight:500;">CapsuleBundle</a> places a curated group in one tap.</div>
 </section>
 
         <!-- 18-extensions-guide -->
@@ -1635,8 +1651,9 @@ show: va, iop, rx</code></pre></div>
       <div class="term-out">Syncing marketplace catalog
   http://localhost:4319/catalog.json
 
-  items        92
+  items        124
   workbenches  1
+  bundles      4
   snippets     7</div>
       <div class="term-note"># full catalog copy plus your entry — a "saved" line naming the local cache prints with the counts too</div>
     </div>
@@ -1678,7 +1695,7 @@ OK    main.js</div>
     <h3>Publish it</h3>
     <div class="cli-band">
       <ol class="steps">
-        <li>Add your entry to <code>catalog.json</code> in the public site repo (<a href="https://github.com/stromplayz/FocusCaseX" target="_blank" rel="noopener">stromplayz/FocusCaseX</a>) — in <code>items</code>, or in the top-level <code>snippets</code> array for a snippet.</li>
+        <li>Add your entry to <code>catalog.json</code> in the public site repo (<a href="https://github.com/stromplayz/FocusCaseX-Main-Web" target="_blank" rel="noopener">stromplayz/FocusCaseX-Main-Web</a>) — in <code>items</code>, or in the top-level <code>snippets</code> array for a snippet.</li>
         <li>Add the files the entry points at, at exactly those paths: <code>plugins/&lt;slug&gt;/</code>, <code>capsules/&lt;slug&gt;/</code>, <code>themes/&lt;slug&gt;.json</code>, <code>templates/&lt;slug&gt;.md</code> or <code>snippets/&lt;slug&gt;.css</code>.</li>
         <li>Open a pull request — or hand the entry and files to the FocusCaseX owner, and the review takes it from there. Review fills in the marketplace metadata and marks reviewed items.</li>
       </ol>
@@ -2040,13 +2057,14 @@ zip the folder  →  clinic-vitals.zip  →  rename it  →  clinic-vitals.fcxex
         <tr><td>Recall</td><td>A reminder to bring a patient back on a date you choose; the recalls board shows who is due, and recalls come out as plain files when you export. See <a href="#tour" style="color:var(--blue);font-weight:500;">the tour</a>.</td></tr>
         <tr><td>Claim</td><td>A request for payment raised from billing — to an insurance plan, for example — kept with the clinic's billing. See <a href="#tour" style="color:var(--blue);font-weight:500;">the tour</a>.</td></tr>
         <tr><td>Cohort</td><td>A group of patients gathered by a rule — everyone with the same diagnosis, for example — so the clinic can follow them as one list. See <a href="#tour" style="color:var(--blue);font-weight:500;">the tour</a>.</td></tr>
-        <tr><td>Marketplace</td><td>The store built into FocusCaseX: browse Extensions, capsules, themes, templates, snippets and WorkBenches, see exactly what each one adds, and install in one tap under Settings → Marketplace. See <a href="#marketplace" style="color:var(--blue);font-weight:500;">the marketplace</a>.</td></tr>
+        <tr><td>Marketplace</td><td>The store built into FocusCaseX: browse Extensions, capsules, themes, templates, snippets and bundles, see exactly what each one adds, and install in one tap under Settings → Marketplace. See <a href="#marketplace" style="color:var(--blue);font-weight:500;">the marketplace</a>.</td></tr>
         <tr><td>Extension</td><td>A small add-on that adds one feature to the workspace — an extra panel, an automation, a quick reference one tap away — installed from the marketplace in one tap and removed just as easily. See <a href="#marketplace" style="color:var(--blue);font-weight:500;">the marketplace</a>.</td></tr>
         <tr><td>Capsule</td><td>A ready-made board or page section you drop into any page: a short block that renders as a live board, such as appointments, vitals or recalls. See <a href="#capsules" style="color:var(--blue);font-weight:500;">capsules</a>.</td></tr>
         <tr><td>Theme</td><td>A new look for the workspace — one install changes the appearance of every surface at once. See <a href="#themes" style="color:var(--blue);font-weight:500;">themes</a>.</td></tr>
         <tr><td>Template</td><td>A pre-written clinical note or letter you drop into a page and fill in for the patient in front of you. See <a href="#marketplace" style="color:var(--blue);font-weight:500;">the marketplace</a>.</td></tr>
         <tr><td>Snippet</td><td>A small interface tweak, such as bigger headings, that applies to the whole workspace. See <a href="#marketplace" style="color:var(--blue);font-weight:500;">the marketplace</a>.</td></tr>
         <tr><td>WorkBench</td><td>A whole clinic setup packed into one install — boards, pages, a theme, templates and starter settings; applying one configures the workspace in a single step, installed WorkBenches switch like modes, and your records never move. See <a href="#workbenches" style="color:var(--blue);font-weight:500;">WorkBenches</a>.</td></tr>
+        <tr><td>CapsuleBundle</td><td>A curated group of capsules installed in one tap from the marketplace — the capsules seed and place themselves onto the right Clinic pages, and anything already placed is skipped. See <a href="#bundles" style="color:var(--blue);font-weight:500;">CapsuleBundles</a>.</td></tr>
         <tr><td>Pack</td><td>An add-on bundled into one file that travels by email, USB or a shared clinic folder, named by its kind: .fcxext for an Extension, .fcxcapsule for a capsule, .fcxtheme for a theme, .fcxwb for a WorkBench. See <a href="#packs" style="color:var(--blue);font-weight:500;">packs</a>.</td></tr>
         <tr><td>Manifest</td><td>The small description file inside an Extension, saying what it is called, what it does, its version and the app version it needs. See <a href="#extensions-guide" style="color:var(--blue);font-weight:500;">the authoring guide</a>.</td></tr>
         <tr><td>Install code (FCX-XXXXXX)</td><td>The short code in the shape FCX-XXXXXX that identifies a marketplace item — type it under Install by code, or hand it to <code>fcx install</code>; the same code works in the app, on the site and in the CLI. See <a href="#marketplace" style="color:var(--blue);font-weight:500;">the marketplace</a>.</td></tr>
@@ -2158,6 +2176,8 @@ zip the folder  →  clinic-vitals.zip  →  rename it  →  clinic-vitals.fcxex
           <tr><td><a href="#packs" style="color:var(--blue);font-weight:500;">Packs</a></td><td class="wrap-col">How to pack a folder into one file, and what the installer checks before it accepts it.</td></tr>
           <tr><td><a href="#workbenches" style="color:var(--blue);font-weight:500;">WorkBenches</a></td><td class="wrap-col">A whole clinic workspace in one install, and switching between installed WorkBenches like modes.</td></tr>
           <tr><td><a href="/docs/workbenches/" style="color:var(--blue);font-weight:500;">WorkBench docs</a></td><td class="wrap-col">The deeper WorkBench documentation on the web, beyond the guide's own section.</td></tr>
+          <tr><td><a href="#bundles" style="color:var(--blue);font-weight:500;">CapsuleBundles</a></td><td class="wrap-col">Curated groups of capsules installed in one tap — the four bundles, what each places, and how placement behaves.</td></tr>
+          <tr><td><a href="/docs/bundles/" style="color:var(--blue);font-weight:500;">CapsuleBundle docs</a></td><td class="wrap-col">The full bundles page on the web: what a bundle is, the six sections of Solo Practice Essentials, and installing one.</td></tr>
         </tbody>
       </table>
     </div>

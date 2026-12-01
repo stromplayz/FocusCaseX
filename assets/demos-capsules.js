@@ -366,7 +366,7 @@ window.FCX_CAPSULE_DEMOS = {
     '  <div class="fcxd-chiprow">',
     '    <span class="fcxd-chip">34 · Male</span>',
     '    <span class="fcxd-chip" style="background:var(--k-capsule-soft,#e4f4ea);border-color:transparent;color:var(--k-capsule,#0b8a3e);">Recall · 6-month · due 26 Aug</span>',
-    '    <span class="fcxd-chip">Allergies — none recorded</span>',
+    '    <span class="fcxd-chip">Allergies — none noted</span>',
     '  </div>',
     '  <div class="fcxd-miniacts">',
     '    <button class="fcxd-miniact pri">Open chart</button>',

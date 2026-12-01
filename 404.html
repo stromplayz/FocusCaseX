@@ -29,12 +29,12 @@
      <code>.html</code> links redirect automatically; you should be on your way in a moment.
      If nothing happens, pick a destination below.</p>
   <div class="links">
-    <a href="/FocusCaseX/">Overview</a>
-    <a href="/FocusCaseX/marketplace/">Marketplace</a>
-    <a href="/FocusCaseX/pricing/">Pricing</a>
-    <a href="/FocusCaseX/docs/">Docs</a>
-    <a href="/FocusCaseX/updates/">Updates</a>
-    <a class="ghost" href="/FocusCaseX/install/">Install guide</a>
+    <a href="/FocusCaseX-Main-Web/">Overview</a>
+    <a href="/FocusCaseX-Main-Web/marketplace/">Marketplace</a>
+    <a href="/FocusCaseX-Main-Web/pricing/">Pricing</a>
+    <a href="/FocusCaseX-Main-Web/docs/">Docs</a>
+    <a href="/FocusCaseX-Main-Web/updates/">Updates</a>
+    <a class="ghost" href="/FocusCaseX-Main-Web/install/">Install guide</a>
   </div>
 </div>
 <script>
@@ -42,26 +42,26 @@
     /* redirect map: old marketplace-site URLs -> new FocusCaseX site structure */
     var path = location.pathname;
     var search = location.search || "";
-    path = path.replace(/^\/FocusCaseX-Marketplace\//, "/FocusCaseX/");
+    path = path.replace(/^\/FocusCaseX-Marketplace\//, "/FocusCaseX-Main-Web/");
     var file = path.split("/").pop() || "";
     var dir = path.replace(/[^/]*$/, "");
     var map = {
-      "index.html": "/FocusCaseX/marketplace/",
-      "extensions.html": "/FocusCaseX/marketplace/extensions/",
-      "capsules.html": "/FocusCaseX/marketplace/capsules/",
-      "themes.html": "/FocusCaseX/marketplace/themes/",
-      "templates.html": "/FocusCaseX/marketplace/templates/",
-      "item.html": "/FocusCaseX/marketplace/item/",
-      "mcp.html": "/FocusCaseX/mcp/",
-      "install.html": "/FocusCaseX/install/",
-      "api.html": "/FocusCaseX/api/",
-      "pricing.html": "/FocusCaseX/pricing/"
+      "index.html": "/FocusCaseX-Main-Web/marketplace/",
+      "extensions.html": "/FocusCaseX-Main-Web/marketplace/extensions/",
+      "capsules.html": "/FocusCaseX-Main-Web/marketplace/capsules/",
+      "themes.html": "/FocusCaseX-Main-Web/marketplace/themes/",
+      "templates.html": "/FocusCaseX-Main-Web/marketplace/templates/",
+      "item.html": "/FocusCaseX-Main-Web/marketplace/item/",
+      "mcp.html": "/FocusCaseX-Main-Web/mcp/",
+      "install.html": "/FocusCaseX-Main-Web/install/",
+      "api.html": "/FocusCaseX-Main-Web/api/",
+      "pricing.html": "/FocusCaseX-Main-Web/pricing/"
     };
     var target = null;
     if (map[file]) target = map[file] + (file === "item.html" ? search : "");
-    else if (path.indexOf("/FocusCaseX/") !== 0) target = "/FocusCaseX/marketplace/";
-    if (target && !/\/FocusCaseX\/?$/.test(path)) { location.replace(target); return; }
-    if (/\/FocusCaseX\/?$/.test(path) || path === "/FocusCaseX/") location.replace("/FocusCaseX/marketplace/");
+    else if (path.indexOf("/FocusCaseX-Main-Web/") !== 0) target = "/FocusCaseX-Main-Web/marketplace/";
+    if (target && !/\/FocusCaseX-Main-Web\/?$/.test(path)) { location.replace(target); return; }
+    if (/\/FocusCaseX-Main-Web\/?$/.test(path) || path === "/FocusCaseX-Main-Web/") location.replace("/FocusCaseX-Main-Web/marketplace/");
   })();
 </script>
 </body>

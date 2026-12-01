@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<base href="/FocusCaseX/">
+<base href="/FocusCaseX-Main-Web/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FocusCaseX Marketplace — add-ons for your clinic workspace</title>
-<meta name="description" content="92 add-ons for FocusCaseX — appointment boards, refraction notes, themes and more. Every one is included with your plan. Preview each live on this site, then install it in one tap.">
+<meta name="description" content="Appointment boards, refraction notes, themes and more for FocusCaseX — every add-on included with your plan. Preview each live on this site, then install it in one tap.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -33,8 +33,8 @@
             </button>
           </div>
           <div class="hero-stats">
-            <div><b>92</b><span>add-ons</span></div>
-            <div><b>5</b><span>kinds</span></div>
+            <div><b id="stat-addons">…</b><span>add-ons</span></div>
+            <div><b id="stat-kinds">…</b><span>kinds</span></div>
             <div><b>100%</b><span>included in every plan</span></div>
             <div><b>0</b><span>setup steps</span></div>
           </div>
@@ -64,6 +64,21 @@
       </div>
       <figcaption>Your clinic, in motion — registrations to refraction to recalls</figcaption>
     </figure>
+  </section>
+
+  <!-- 1c. SOLO-PRACTICE CAPSULE BUNDLES — rendered from catalog.json's
+       top-level "bundles" array by the script below. Hidden entirely when
+       the catalog ships no bundles, so the page never shows an empty band. -->
+  <section class="section hidden" id="bundles" style="scroll-margin-top:76px;">
+    <div class="wrap">
+      <div class="kicker">CapsuleBundles</div>
+      <h2>Solo-Practice Capsule Bundles</h2>
+      <p class="bundles-lede">Curated groups of capsules that install in one tap and place themselves across your Clinic pages — a whole working setup, not one block.</p>
+      <div class="bundles-grid">
+        <div id="bundles-feature"></div>
+        <div class="bundles-side" id="bundles-row"></div>
+      </div>
+    </div>
   </section>
 
   <!-- 2. TASK ROW -->
@@ -244,28 +259,84 @@
     });
 
     FCX.ready({ active: "marketplace" }).then(function () {
-      /* --- kind entry cards --- */
-      var counts = {};
-      FCX.items.forEach(function (it) { if (it.kind !== "workbench") counts[it.kind] = (counts[it.kind] || 0) + 1; });
-      document.getElementById("entries").innerHTML = FCX.KIND_ORDER.map(function (kind) {
-        var k = FCX.KINDS[kind];
-        /* WorkBenches are counted from their own catalog.json array —
-           one published bundle — never from the items feed above. */
-        var n = counts[kind] || (kind === "workbench" ? 1 : 0);
-        return '<a class="entry" href="' + k.page + '" style="--entry-c: ' + k.c + '">' +
-          '<span class="entry-count"' + (kind === "workbench" ? ' id="wb-entry-count"' : "") + '>' + n + '</span>' +
-          '<span class="tile">' + FCX.icon(k.icon, 19) + '</span>' +
-          '<h3>' + FCX.esc(k.label) + (k.new ? ' <span class="kindchip" style="--chip-c:var(--blue);--chip-soft:var(--blue-soft);margin-left:7px;transform:translateY(-1px);">New</span>' : '') + '</h3>' +
-          '<p>' + FCX.esc(k.one) + '</p>' +
-          '<span class="go">Browse ' + FCX.esc(k.label) + ' ' + FCX.icon("ArrowRight", 14) + '</span>' +
-        '</a>';
-      }).join("");
+      /* --- live hero stats: filled from the loaded catalog, refined by the
+             fresh fetch below (items count incl. new capsules; kinds count
+             incl. Bundles when the catalog ships them) --- */
+      function paintStats(items, bundles) {
+        var addons = 0, kinds = {};
+        (items || []).forEach(function (it) {
+          if (!it || it.kind === "bundle") return;
+          addons += 1;
+          kinds[it.kind] = 1;
+        });
+        if ((bundles || []).length) kinds.bundle = 1;
+        document.getElementById("stat-addons").textContent = addons;
+        document.getElementById("stat-kinds").textContent = Object.keys(kinds).length;
+      }
+      paintStats(FCX.items, FCX.bundles);
 
-      /* live WorkBench count from catalog.json's workbenches array */
+      /* --- solo-practice capsule bundles section ---
+         Rendered from FCX.bundles (loaded with catalog.json); the featured
+         card is Solo Practice Essentials, the rest are compact cards.
+         No bundles in the catalog → the whole section stays hidden. */
+      function paintBundles(bundles) {
+        var sec = document.getElementById("bundles");
+        if (!sec) return;
+        if (!bundles || !bundles.length) { sec.classList.add("hidden"); return; }
+        sec.classList.remove("hidden");
+        var feat = null;
+        for (var i = 0; i < bundles.length; i++) {
+          if (/(^|:)solo-practice-essentials$/.test(bundles[i].id)) { feat = bundles[i]; break; }
+        }
+        if (!feat) {
+          feat = bundles.filter(function (b) { return b.flagship || b.featured; })[0] || bundles[0];
+        }
+        var rest = bundles.filter(function (b) { return b !== feat; }).slice(0, 3);
+        document.getElementById("bundles-feature").innerHTML = FCX.bundleFeaturedHtml(feat);
+        document.getElementById("bundles-row").innerHTML = rest.map(function (b) { return FCX.bundleCardHtml(b); }).join("");
+      }
+      paintBundles(FCX.bundles);
+
+      /* --- kind entry cards --- */
+      function paintEntries(bundleCount) {
+        var bc = typeof bundleCount === "number" ? bundleCount : FCX.bundles.length;
+        var counts = {};
+        FCX.items.forEach(function (it) { if (it.kind !== "workbench") counts[it.kind] = (counts[it.kind] || 0) + 1; });
+        document.getElementById("entries").innerHTML = FCX.KIND_ORDER.map(function (kind) {
+          var k = FCX.KINDS[kind];
+          /* WorkBenches are counted from their own catalog.json array —
+             one published bundle — never from the items feed above.
+             Bundles are counted from the top-level bundles array; the
+             Bundles card only renders when the catalog ships bundles. */
+          var n = counts[kind] || (kind === "workbench" ? 1 : (kind === "bundle" ? bc : 0));
+          if (kind === "bundle" && !n) return "";
+          return '<a class="entry" href="' + k.page + '" style="--entry-c: ' + k.c + '">' +
+            '<span class="entry-count"' + (kind === "workbench" ? ' id="wb-entry-count"' : (kind === "bundle" ? ' id="bundle-entry-count"' : "")) + '>' + n + '</span>' +
+            '<span class="tile">' + FCX.icon(k.icon, 19) + '</span>' +
+            '<h3>' + FCX.esc(k.label) + (k.new ? ' <span class="kindchip" style="--chip-c:var(--blue);--chip-soft:var(--blue-soft);margin-left:7px;transform:translateY(-1px);">New</span>' : '') + '</h3>' +
+            '<p>' + FCX.esc(k.one) + '</p>' +
+            '<span class="go">Browse ' + FCX.esc(k.label) + ' ' + FCX.icon("ArrowRight", 14) + '</span>' +
+          '</a>';
+        }).join("");
+      }
+      paintEntries();
+
+      /* live counts + bundles straight from catalog.json — same no-cache
+         fetch pattern as the WorkBench count, so a catalog that changed
+         mid-session still shows correct numbers here */
       fetch("catalog.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
         var el = document.getElementById("wb-entry-count");
         if (el && Array.isArray(d.workbenches)) el.textContent = d.workbenches.length;
-      }).catch(function () { /* count stays at the fallback */ });
+
+        var liveBundles = FCX.bundlesFromData(d);
+        paintStats(d.items, liveBundles);
+        paintBundles(liveBundles);
+
+        var be = document.getElementById("bundle-entry-count");
+        if (be && liveBundles.length) be.textContent = liveBundles.length;
+        else if (be && !liveBundles.length) paintEntries(0); /* catalog dropped its bundles */
+        else if (liveBundles.length) paintEntries(liveBundles.length); /* catalog gained bundles */
+      }).catch(function () { /* counts stay at the loaded-catalog fallback */ });
 
       /* --- hero: live theme cycle with real theme variables --- */
       var HERO_THEMES = ["blueprint", "paper-light", "midnight"];
@@ -327,6 +398,7 @@
 
       var THEMES_ROTATE = ["blueprint", "paper-light", "midnight", "terminal"];
       function themesPane() {
+        var themeCount = FCX.items.filter(function (i) { return i.kind === "theme"; }).length;
         var seg = '<div class="seg" style="margin-bottom:14px;" id="theme-seg">' +
           THEMES_ROTATE.map(function (id, i) {
             var it = FCX.byId("theme:" + id);
@@ -334,10 +406,10 @@
           }).join("") + '</div>';
         return paneShell(
           '<div id="theme-stage"></div>' + seg,
-          '<div class="kicker">Themes · 23 of them</div>' +
+          '<div class="kicker">Themes · ' + themeCount + ' of them</div>' +
           '<h3 style="font-size:19px;">Flip through real themes, right here.</h3>' +
           '<p style="margin-top:10px;color:var(--ink-2);font-size:13.8px;line-height:1.6;">Every theme below the stage carries its real color swatches, and the preview repaints with each theme\'s actual variables — so "does this look good for my clinic?" is answerable before installing, not after.</p>' +
-          '<a class="btn small primary" href="/marketplace/themes/" style="margin-top:16px;">Browse all 23 themes</a>'
+          '<a class="btn small primary" href="/marketplace/themes/" style="margin-top:16px;">Browse all ' + themeCount + ' themes</a>'
         );
       }
       function bindThemesPane() {
@@ -451,7 +523,9 @@
   }
 
   @media (max-width: 860px) {
-    .showcase-grid { grid-template-columns: 1fr !important; }
+    /* minmax(0,1fr): a plain 1fr here let the showcase pane's min-content
+       width force horizontal overflow on small phones */
+    .showcase-grid { grid-template-columns: minmax(0, 1fr) !important; }
   }
 </style>
 </body>

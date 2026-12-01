@@ -2,12 +2,12 @@
 
 The **public extension hub** for FocusCaseX — and the **API mediator** every FocusCaseX client reads.
 
-The clinical app itself lives in the private [`stromplayz/FocusCaseX`](https://github.com/stromplayz/FocusCaseX)
+The clinical app itself lives in the private [`stromplayz/FocusCaseX-Main-Web`](https://github.com/stromplayz/FocusCaseX-Main-Web)
 repo. Everything users can extend the app with — **capsules, Extensions, themes, templates, snippets** — plus the
 **mandatory core layer** is published *here*, on a public repo served through GitHub Pages. The app never depends
 on its own repo for updates: it pulls from this site.
 
-**Live site → <https://stromplayz.github.io/FocusCaseX/>**
+**Live site → <https://stromplayz.github.io/FocusCaseX-Main-Web/>**
 
 ---
 

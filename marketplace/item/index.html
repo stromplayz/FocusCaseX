@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<base href="/FocusCaseX/">
+<base href="/FocusCaseX-Main-Web/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Add-on details — FocusCaseX Marketplace</title>
 <meta name="description" content="Details and install steps for every FocusCaseX add-on — extensions, capsules, themes and note templates. Preview it live, then install it in one tap. Included with every plan.">
@@ -104,8 +104,9 @@
     const page = document.getElementById("page");
 
     /* Singular kind labels for the detail head — browse pages use the
-       plural KINDS labels; a single item is "Extension", never "plugin". */
-    const KIND_ONE = { plugin: "Extension", capsule: "Capsule", theme: "Theme", template: "Template" };
+       plural KINDS labels; a single item is "Extension" or "Bundle",
+       never "plugin". */
+    const KIND_ONE = { plugin: "Extension", capsule: "Capsule", theme: "Theme", template: "Template", bundle: "Bundle" };
 
     function factRow(label, valueHtml) {
       return '<div class="fact"><dt>' + label + "</dt><dd>" + valueHtml + "</dd></div>";
@@ -132,7 +133,7 @@
     /* ----------------------------- not found ----------------------------- */
     function renderNotFound() {
       document.title = "Not found — FocusCaseX Marketplace";
-      const tasks = FCX.KIND_ORDER.map((k) => {
+      const tasks = FCX.KIND_ORDER.filter((k) => k !== "bundle" || FCX.bundles.length).map((k) => {
         const kk = FCX.KINDS[k];
         return '<a class="task" href="' + kk.page + '">' + FCX.icon(kk.icon, 15) +
           "<span>" + FCX.esc(kk.label) + "</span>" + FCX.icon("ArrowRight", 14) + "</a>";
@@ -151,15 +152,17 @@
       if (sb) sb.addEventListener("click", () => FCX.openSearch());
     }
 
-    /* ------------------------- per-kind live previews ------------------------- */
-    /* Bordered shell with a mono LIVE PREVIEW tag and one honesty caption. */
+    /* ------------------------- per-kind live previews -------------------------
+       Bordered shell with a mono tag and one honesty caption. Bundles show
+       their contents map instead of a live preview. */
     async function previewSectionHtml(item) {
       const note = (text) =>
         '<div class="preview-note">' + FCX.icon("Eye", 14) + "<span>" + text + "</span></div>";
+      const tagText = item.kind === "bundle" ? "BUNDLE CONTENTS" : "LIVE PREVIEW";
       const shell =
         '<section class="pv-section" id="preview">' +
         '<div class="preview-shell pv-shell">' +
-        '<div class="pv-top"><span class="pv-tag"><i></i>LIVE PREVIEW</span></div>';
+        '<div class="pv-top"><span class="pv-tag"><i></i>' + tagText + "</span></div>";
 
       if (item.kind === "theme") {
         const vars = await FCX.fetchThemeVars(item);
@@ -182,6 +185,14 @@
           .replace(/<div class="(?:ext-panel|fcxe-foot)">[\s\S]*?<\/div>/g, "");
         return shell + demo +
           note("Simulated with sample data — the real tool runs in your workspace.") +
+          "</div></section>";
+      }
+      if (item.kind === "bundle") {
+        const secs = Array.isArray(item.sections) ? item.sections : [];
+        return shell + (secs.length
+            ? '<div class="bundle-map">' + FCX.bundleSectionsHtml(item) + "</div>"
+            : "<p style='color:var(--ink-2);'>The capsules in this bundle install in one tap and place themselves across your Clinic pages.</p>") +
+          note("The bundle's map — each chip is a capsule that installs and places itself on the right Clinic page.") +
           "</div></section>";
       }
       /* template — render the real note body */
@@ -250,6 +261,9 @@
           FCX.icon("ShieldCheck", 14) + "<span>Verified</span></span>");
       }
       subParts.push("<span>" + FCX.esc(item.author) + "</span>");
+      if (item.kind === "bundle") {
+        subParts.push("<span>" + item.capsulesCount + " capsules · " + item.pagesCount + " Clinic pages</span>");
+      }
       if (item.category) subParts.push("<span>" + FCX.esc(item.category) + "</span>");
       if (upd) subParts.push("<span>Updated " + upd + "</span>");
       if (item.version) subParts.push("<span>v" + FCX.esc(item.version) + "</span>");
@@ -289,6 +303,16 @@
         }
       }
 
+      else if (item.kind === "bundle") {
+        main += "<h2>How the install lands</h2>" +
+          "<p>Install the bundle and every capsule in it is added in one pass — each capsule places itself on the Clinic page it belongs to, so the working setup is ready without rearranging anything. " +
+          "Remove the whole bundle or any single capsule later under <strong>Settings → Marketplace</strong>.</p>";
+        const secs = Array.isArray(item.sections) && item.sections.length;
+        if (!secs) {
+          main += "<h2>What's inside</h2><p>" + item.capsulesCount + " capsules across " + item.pagesCount + " Clinic pages — the full section list is on the bundle.</p>";
+        }
+      }
+
       else if (item.kind === "plugin") {
         let def = null;
         try {
@@ -317,19 +341,23 @@
         }
         const pid = (item.meta && item.meta.pluginId) || item.id.replace(/^plugin:/, "");
         main += '<h2>View source</h2><a class="btn small" target="_blank" rel="noopener" ' +
-          'href="https://github.com/stromplayz/FocusCaseX/tree/main/plugins/' +
+          'href="https://github.com/stromplayz/FocusCaseX-Main-Web/tree/main/plugins/' +
           encodeURIComponent(pid) + '">' + FCX.icon("Github", 15) + "<span>View on GitHub</span></a>";
       }
 
       /* --- aside: install card, capsule embed quick action, facts, share --- */
       let factRows = factRow("Author", FCX.esc(item.author));
       factRows += factRow("Kind", '<a href="' + k.page + '">' + FCX.esc(kindOne) + "</a>");
+      if (item.kind === "bundle") {
+        factRows += factRow("Capsules", String(item.capsulesCount));
+        factRows += factRow("Clinic pages", String(item.pagesCount));
+      }
       if (item.category) factRows += factRow("Category", FCX.esc(item.category));
       if (item.version) factRows += factRow("Version", FCX.esc(item.version));
       if (upd) factRows += factRow("Updated", upd);
       factRows += factRow("Install code", '<span style="font-family:var(--font-mono);letter-spacing:.08em;">' + FCX.esc(FCX.installCode(item.id)) + "</span>");
 
-      const shareUrl = "https://stromplayz.github.io/FocusCaseX/marketplace/item/?id=" +
+      const shareUrl = "https://stromplayz.github.io/FocusCaseX-Main-Web/marketplace/item/?id=" +
         encodeURIComponent(item.id);
       const embedBtn = item.kind === "capsule"
         ? '<div><button class="btn embed-cta" type="button" data-copy-embed="' +
@@ -344,11 +372,13 @@
         FCX.icon("Link", 13) + "<span>Copy link</span></button></div>" +
         "</aside>";
 
-      /* --- related --- */
-      const related = FCX.related(item, 3)
-        .map((r) => FCX.cardHtml(r)).join("");
+      /* --- related: same kind, or the other bundles for a bundle --- */
+      const relatedList = item.kind === "bundle"
+        ? FCX.bundles.filter((b) => b.id !== item.id).slice(0, 3)
+        : FCX.related(item, 3);
+      const related = relatedList.map((r) => FCX.cardHtml(r)).join("");
 
-      /* --- assemble: head → live preview (full width) → body → related --- */
+      /* --- assemble: head → contents/live preview (full width) → body → related --- */
       const preview = await previewSectionHtml(item);
       page.innerHTML =
         '<div class="wrap">' +
@@ -361,7 +391,9 @@
         "</div></div>" +
         preview +
         '<div class="detail-body"><div class="detail-main">' + main + "</div>" + aside + "</div>" +
-        '<div class="detail-more"><h2>More like this</h2><div class="grid">' + related + "</div></div>" +
+        (related
+          ? '<div class="detail-more"><h2>More like this</h2><div class="grid">' + related + "</div></div>"
+          : "") +
         "</div>";
 
       FCX.wireCopyButtons(page);

@@ -8,7 +8,7 @@
 # wires the command into your PATH.
 #
 # Usage:
-#   curl -fsSL https://stromplayz.github.io/FocusCaseX/install.sh | bash
+#   curl -fsSL https://stromplayz.github.io/FocusCaseX-Main-Web/install.sh | bash
 #   bash install.sh              install or update fcx
 #   bash install.sh --uninstall  remove fcx and the PATH entry
 #   bash install.sh --help       show this help
@@ -17,7 +17,7 @@ set -euo pipefail
 
 # --- configuration -----------------------------------------------------------
 
-REGISTRY_BASE="https://stromplayz.github.io/FocusCaseX"
+REGISTRY_BASE="https://stromplayz.github.io/FocusCaseX-Main-Web"
 DIST_URL="https://raw.githubusercontent.com/stromplayz/FCX-NPM/main/dist/fcx.mjs"
 FCX_HOME="$HOME/.focuscasex"
 BIN_DIR="$FCX_HOME/bin"
@@ -47,7 +47,7 @@ The installer:
   3. Installs it to ~/.focuscasex/bin/fcx.
   4. Adds ~/.focuscasex/bin to your PATH (bash and zsh).
 
-Docs: https://stromplayz.github.io/FocusCaseX/docs/cli/
+Docs: https://stromplayz.github.io/FocusCaseX-Main-Web/docs/cli/
 HELP
 }
 
