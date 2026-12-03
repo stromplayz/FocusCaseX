@@ -112,7 +112,7 @@
         <p class="cli-alt">The registry installer checks Node 18+, installs the <code>fcx</code> command and wires your PATH — open a fresh terminal afterwards so the PATH change takes effect. Source and releases: <a href="https://github.com/stromplayz/FCX-NPM" target="_blank" rel="noopener">github.com/stromplayz/FCX-NPM</a>.</p>
         <div class="term" data-title="fcx --version">
 <div class="term-cmd">fcx --version</div>
-<div class="term-out">focuscasex 3.1.0</div>
+<div class="term-out">focuscasex 3.3.1</div>
 <div class="term-note"># the CLI tracks the platform release — same pipeline as the app</div>
         </div>
         <p class="cli-alt">The short version, next to the Android install: <a href="install/">/install/</a> · the full guide's walkthrough: <a href="docs/#cli-install">install the FCX CLI</a>.</p>
@@ -212,7 +212,7 @@ FCX-TSTDTJ Patient intake — First-visit intake sheet — history, medications,
 FCX-7S49CP Bigger headings — Upscales heading sizes across the reading view.
 
 ▌ bundle (4)
-Solo Practice Essentials · Front Desk Pack · Surgical Suite · Optics Retail
+Solo Practice Essentials · Front Desk Pack · Surgical Suite · Optics &amp; Retail
 
 135 items · fcx marketplace for the storefront · fcx install &lt;id-or-code&gt;</div>
 <div class="term-note"># abridged — the full table prints all 135 items with their codes</div>
@@ -304,7 +304,7 @@ Enable it in the app: Settings → Marketplace → install by code FCX-XKPJSD</d
     <section class="section" id="serve" aria-label="Hosting on the LAN" style="padding-top: 0;">
       <div class="kicker">Hosting</div>
       <h2 style="margin-bottom: 6px;">Host the registry on your clinic network</h2>
-      <p class="explain" style="max-width: 680px;"><strong>fcx serve</strong> turns the machine it runs on into the registry for the whole clinic. It hosts a marketplace mirror from the local cache — the catalog copy <strong>fcx sync</strong> maintains — over HTTP: port 4319 by default, <strong>--port</strong> to change it. It prints two URLs when it starts: one for the machine itself and one LAN address per network card. When a clinic network exists, point a browser at the LAN URL from any computer on it and the same catalog is right there — other machines can browse and install straight from this machine's cache. No clinic network? Nothing breaks — the server simply answers on localhost only, and the hosted web workspace remains the way in from anywhere.</p>
+      <p class="explain" style="max-width: 680px;"><strong>fcx serve</strong> turns the machine it runs on into the registry for the whole clinic. It hosts a marketplace mirror from the local cache — the catalog copy <strong>fcx sync</strong> maintains — over HTTP: port 4319 by default, <strong>--port</strong> to change it. It prints two URLs when it starts: one for the machine itself and one LAN address per network card. When a clinic network exists, point a browser at the LAN URL from any computer on it and the same catalog is right there — other machines can browse and install straight from this machine's cache. No clinic network? Nothing breaks — the server simply answers on localhost only, and the mirror stays on the machine that runs it.</p>
       <p class="explain" style="max-width: 680px;">The mirror serves what the cache holds, so run <strong>fcx sync</strong> first on a machine that has never synced — the shared copy refreshes every time the cache does. <strong>Ctrl+C</strong> stops the server.</p>
       <div class="cli-ref-scroll">
         <table class="cli-ref">
@@ -330,7 +330,7 @@ Enable it in the app: Settings → Marketplace → install by code FCX-XKPJSD</d
     <section class="section" id="open" aria-label="The local workspace web" style="padding-top: 0;">
       <div class="kicker">The workspace, served by your machine</div>
       <h2 style="margin-bottom: 6px;">fcx open — the local workspace web</h2>
-      <p class="explain" style="max-width: 680px;"><strong>fcx open</strong> runs the FocusCaseX workspace web app on this machine and opens it in the browser — and everything the page shows is served by the machine itself: the licence status, the installed items, the synced catalog and the WorkBench bundles. No internet is needed at all; the only network touch is fetching a WorkBench bundle the machine has not cached yet, the same rule <code>fcx install</code> follows. When the machine sits on a clinic network the server also answers on its LAN address — <code>fcx open</code> prints it right under the Local line — so the front desk or the testing room can open the very same page from another device on the same Wi-Fi. With no network at all nothing breaks: the page still comes up on localhost, the catalog table reads from the local cache, and only a never-cached bundle would wait. And when the workspace should follow you anywhere — a second site, a laptop on the road — the hosted web workspace at <a href="https://focuscasex.vercel.app" target="_blank" rel="noopener">focuscasex.vercel.app</a> remains the way in.</p>
+      <p class="explain" style="max-width: 680px;"><strong>fcx open</strong> runs the FocusCaseX workspace web app on this machine and opens it in the browser — and everything the page shows is served by the machine itself: the licence status, the installed items, the synced catalog and the WorkBench bundles. No internet is needed at all; the only network touch is fetching a WorkBench bundle the machine has not cached yet, the same rule <code>fcx install</code> follows. When the machine sits on a clinic network the server also answers on its LAN address — <code>fcx open</code> prints it right under the Local line — so the front desk or the testing room can open the very same page from another device on the same Wi-Fi. With no network at all nothing breaks: the page still comes up on localhost, the catalog table reads from the local cache, and only a never-cached bundle would wait. There is no hosted site to fall back on: the workspace lives on the machine that starts it, and its localhost and LAN addresses are the only doors in.</p>
       <div class="term" data-title="fcx open">
 <div class="term-cmd">fcx open</div>
 <div class="term-out">███████╗ ██████╗  ██████╗██╗   ██╗███████╗
@@ -347,11 +347,11 @@ Enable it in the app: Settings → Marketplace → install by code FCX-XKPJSD</d
 ╚██████╗██║  ██║███████║███████║██╔╝ ██╗
  ╚═════╝╚═╝  ╚═╝╚══════╝╚══════╝╚═╝  ╚═╝
 
-FocusCaseX Console · v3.1.0
+FocusCaseX Console · v3.3.1
 The clinic workspace, from your terminal.
 
 FocusCaseX local workspace
-  focuscasex 3.1.0 — served from this machine, no internet needed
+  focuscasex 3.3.1 — served from this machine, no internet needed
   Local     http://localhost:4397
   LAN       http://&lt;clinic-lan-address&gt;
 
@@ -393,10 +393,10 @@ Local workspace stopped.</div>
 <div class="term-cmd">fcx update</div>
 <div class="term-out">FocusCaseX CLI update
 
-  installed  focuscasex 3.1.0
-  registry   focuscasex 3.1.0
+  installed  focuscasex 3.3.1
+  registry   focuscasex 3.3.1
 
-OK    You're up to date — focuscasex 3.1.0 is the registry's current release.</div>
+OK    You're up to date — focuscasex 3.3.1 is the registry's current release.</div>
       </div>
       <p class="explain" style="max-width: 680px;">Or simply re-run the install command from the <a href="#install">top of this page</a>; <code>fcx --version</code> confirms the build afterwards. Network trouble here is a warning, not a failure — the command exits cleanly and you can retry later. The app and the CLI ship from the same pipeline, so a release lands on both ends together. The care routine around updates: <a href="docs/#cli-care">keeping the clinic current</a>.</p>
     </section>
@@ -448,8 +448,8 @@ OK    You're up to date — focuscasex 3.1.0 is the registry's current release.<
         <p><strong>fcx vitals</strong> runs eight checks and prints one OK/WARN/FAIL line for each: Node 18 or newer, the CLI's data home accepting writes, the settings reading back cleanly, the device licence — verified with the registry when online — the catalog cache, marketplace reachability, the keepalive daemon, and the items installed here. It exits with code 0 unless a check fails outright; network problems come back as warnings, not crashes, and the CLI keeps working from the cached catalog. <strong>--offline</strong> skips the network checks — handy on a machine that is never online. <strong>fcx doctor</strong> is the same command under a friendlier name.</p>
         <div class="term" data-title="fcx vitals --offline">
 <div class="term-cmd">fcx vitals --offline</div>
-<div class="term-out">▐ FocusCaseX Console · v3.1.0
-focuscasex v3.1.0
+<div class="term-out">▐ FocusCaseX Console · v3.3.1
+focuscasex v3.3.1
 
 OK    Node 24.22.3 (&gt;= 18 required)
 OK    FCX home writable — …
@@ -470,7 +470,7 @@ WARN  Nothing installed yet  (fcx marketplace)
         <p><strong>fcx stats</strong> is the local usage dashboard: an overview of counts (commands run, installs, sign-ins, syncs, keepalive actions, update checks, licence and keepalive state), the commands run most often, and the most recent activity, each in its own box. Everything it shows is built on the machine and stays on the machine — nothing is sent anywhere. <strong>--json</strong> dumps the summary and recent events for scripts.</p>
         <div class="term" data-title="fcx stats">
 <div class="term-cmd">fcx stats</div>
-<div class="term-out">▐ FocusCaseX Console · v3.1.0
+<div class="term-out">▐ FocusCaseX Console · v3.3.1
 
 ╭─ Overview ───────────────────────╮
 │ commands run       3             │
@@ -536,7 +536,7 @@ WARN  Nothing installed yet  (fcx marketplace)
             <tr><td>fcx uninstall &lt;id-or-code&gt;</td><td>Remove an installed item — deletes its own folder and updates the installed list. Asks for confirmation on a terminal; piped input removes without prompting.</td></tr>
             <tr><td>fcx catalog [kind] [--json]</td><td>Quick catalog listing — every item with its install code, kind and name; filter by kind, or dump JSON for scripts. Syncs first when no cache exists yet (when the network is available).</td></tr>
             <tr><td>fcx workbench list | show | install</td><td>WorkBench bundles: list with codes, inspect the full contents (<b>show</b>), install into the workspace (<b>install</b>, <b>--dir D</b> to pick where). Accepts an item id, an FCX-XXXXXX code, or a name substring.</td></tr>
-            <tr><td>fcx sync</td><td>Refresh the local catalog cache from the marketplace and print the item, workbench and snippet counts it received.</td></tr>
+            <tr><td>fcx sync</td><td>Refresh the local catalog cache from the marketplace and print the item, workbench, bundle and snippet counts it received.</td></tr>
             <tr><td colspan="2" style="font-family:var(--font-display);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);background:var(--bg-soft);">The workspace on the network</td></tr>
             <tr><td>fcx open [--port N] [--no-open]</td><td>Run the local workspace web app and open it in the browser — licence status, installed items, the synced catalog, WorkBench bundles — served from this machine, no internet needed. Answers on the LAN address too when a clinic network exists. Default port 4320; <b>--no-open</b> starts the server without a browser. See <a href="#open">the local workspace story above</a>.</td></tr>
             <tr><td>fcx serve [--port N]</td><td>Host a LAN registry mirror from the local cache — health, catalog and WorkBench bundle endpoints plus a small HTML index — and print the local and LAN URLs. Default port 4319.</td></tr>
@@ -547,7 +547,7 @@ WARN  Nothing installed yet  (fcx marketplace)
             <tr><td>fcx update</td><td>Compare your build with the registry's catalog and print the one-line install command when a newer CLI ships. Network trouble is a warning, not a failure.</td></tr>
             <tr><td>fcx mcp</td><td>Print the MCP server URL, the pairing flow and ready-to-paste setup snippets for eight agents. The full walkthrough: <a href="docs/mcp/">MCP &amp; AI agents</a>.</td></tr>
             <tr><td>fcx version / --version</td><td>Print the CLI version — it tracks the platform release.</td></tr>
-            <tr><td>--help, -h</td><td>Show help — the grouped list on bare <b>fcx</b>, per command with <b>fcx &lt;command&gt; --help</b>.</td></tr>
+            <tr><td>--help, -h</td><td>Show help — the grouped list, per command with <b>fcx &lt;command&gt; --help</b>.</td></tr>
           </tbody>
         </table>
       </div>
@@ -682,9 +682,9 @@ WARN  Nothing installed yet  (fcx marketplace)
       if (header && !header.firstChild) {
         header.innerHTML =
           '<div class="top"><div class="top-inner">' +
-          '<a class="brand" href="/">' + FCX.icon("Stethoscope", 20) + '<span>FocusCaseX</span></a>' +
+          '<a class="brand" href=".">' + FCX.icon("Stethoscope", 20) + '<span>FocusCaseX</span></a>' +
           '<nav class="nav">' +
-          '<a href="/">Overview</a>' +
+          '<a href=".">Overview</a>' +
           '<a href="marketplace/">Marketplace</a>' +
           '<a href="pricing/">Pricing</a>' +
           '<a href="docs/">Docs</a>' +

@@ -28,7 +28,7 @@
   "endpoints": {
     "registry": "api/registry.json",
     "core": "api/core.json",
-    "repo": "https://github.com/stromplayz/FocusCaseX-Android-Demo"
+    "repo": "https://github.com/stromplayz/FocusCaseX-Main-Web"
   },
   "corePlugins": [
     {

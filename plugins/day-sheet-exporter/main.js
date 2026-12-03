@@ -433,7 +433,7 @@
     if (agg.visits.length > 0 && agg.feeCount < agg.visits.length) {
       lines.push("");
       lines.push(
-        "_Fees recorded on " + agg.feeCount + " of " + agg.visits.length + " visits; the rest add \u20B90._",
+        "_Fees logged on " + agg.feeCount + " of " + agg.visits.length + " visits; the rest add \u20B90._",
       );
     }
     lines.push("");
@@ -442,7 +442,7 @@
     lines.push("| Time | Patient | MR | Dx | Fee (\u20B9) |");
     lines.push("| --- | --- | --- | --- | --- |");
     if (agg.visits.length === 0) {
-      lines.push("| \u2014 | _no visits recorded_ | \u2014 | \u2014 | \u2014 |");
+      lines.push("| \u2014 | _no visits logged_ | \u2014 | \u2014 | \u2014 |");
     } else {
       agg.visits.forEach(function (v) {
         lines.push(
@@ -464,7 +464,7 @@
     lines.push("## Procedures done");
     lines.push("");
     if (agg.procedures.length === 0) {
-      lines.push("_None recorded._");
+      lines.push("_None logged._");
     } else {
       agg.procedures.forEach(function (p) {
         lines.push("- " + cell(p.name) + (p.count > 1 ? " \u00D7 " + p.count : ""));

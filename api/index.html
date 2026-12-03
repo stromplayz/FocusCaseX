@@ -56,7 +56,7 @@
       <h2>Endpoints</h2>
       <p class="muted" style="margin:12px 0 24px; max-width:620px;">Every path below is a real file at the site root. Point any HTTP client at them, or just open them in a browser.</p>
       <dl class="factbox">
-        <div class="fact"><dt><code>catalog.json</code></dt><dd>The full catalog — a marketplace header, the snippets list, 124 items across the four kinds, plus the WorkBenches and Capsule Bundles shelves as their own top-level arrays</dd></div>
+        <div class="fact"><dt><code>catalog.json</code></dt><dd>The full catalog — a marketplace header, the snippets list, 123 items across the four kinds, plus the WorkBenches and Capsule Bundles shelves as their own top-level arrays</dd></div>
         <div class="fact"><dt><code>api/core.json</code></dt><dd>Current core version, minimum app version, announcement and featured picks</dd></div>
         <div class="fact"><dt><code>api/registry.json</code></dt><dd>The generated index every client merges at boot — <code>items[]</code> plus the top-level <code>snippets</code>, <code>workbenches</code> and <code>bundles</code> keys</dd></div>
         <div class="fact"><dt><code>releases.json</code></dt><dd>The app release feed — version, versionCode, core and notes for every build</dd></div>
@@ -135,7 +135,7 @@
   <section class="section" id="updates">
     <div class="wrap">
       <h2>How updates work</h2>
-      <p style="margin:14px 0 0; max-width:680px;">At boot, the app fetches <code>catalog.json</code> and merges the generated index in <code>api/registry.json</code>, so the Android app, the hosted workspace and this site all read the same list of items.</p>
+      <p style="margin:14px 0 0; max-width:680px;">At boot, the app fetches <code>catalog.json</code> and merges the generated index in <code>api/registry.json</code>, so the Android app, the LAN workspace and this site all read the same list of items.</p>
       <p style="margin:14px 0 0; max-width:680px;">The registry keeps snippets, workbenches and capsule bundles as top-level keys beside <code>items[]</code> — a bundle installs its capsules in section order and stitches them onto named Clinic pages, all in one tap.</p>
       <p style="margin:14px 0 0; max-width:680px;">Version checks compare the installed build against the newest entry in <code>releases.json</code>; the current core version and its minimum app version live in <code>api/core.json</code>.</p>
       <p style="margin:14px 0 0; max-width:680px;">The index is rebuilt by <code>scripts/build-registry.mjs</code> on every push. CI re-runs the script, validates that the catalog and core files still parse, and fails the build if a committed index is stale.</p>

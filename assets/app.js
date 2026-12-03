@@ -19,7 +19,6 @@
   const ICONS = window.FCX_ICONS || {};
   const CATALOG_URL = "catalog.json";
   const CACHE_KEY = "fcx.market.catalog.v5";
-  const APP_LINK = "https://focuscasex.vercel.app";
 
   /* ----------------------------- small utils ----------------------------- */
 
@@ -327,14 +326,20 @@
     return "FCX-" + out;
   }
 
+  function tryDecode(s) {
+    try { return decodeURIComponent(s); } catch (e) { return s; }
+  }
+
   /** Accepts: a code (FCX-XXXXXX / XXXXXX), a raw item id, an item.html or
    * fcx://install link, or any text containing one of those. */
   function resolveCode(text) {
     const raw = String(text || "").trim();
     if (!raw || !ITEMS.length) return null;
-    let m = raw.match(/(?:id=|%22id%22[:% 3]+)([\w:-]+)/i);
+    let m = raw.match(/(?:\bid=|%22id%22%3a%22)([\w:%-]+)/i);
     const fcx = raw.match(/fcx:\/\/install\?id=([\w:%-]+)/i);
-    const candidateId = fcx ? decodeURIComponent(fcx[1]) : (m ? decodeURIComponent(m[1]) : null);
+    const candidateId = fcx
+      ? tryDecode(fcx[1])
+      : (m ? tryDecode(m[1].replace(/%22$/, "")) : null); /* strip encoded closing quote from %22id%22:%22…%22 payloads */
     if (candidateId && BY_ID[candidateId]) return BY_ID[candidateId];
     let norm = raw.toUpperCase().replace(/[^0-9A-Z]/g, "");
     if (norm.startsWith("FCX")) norm = norm.slice(3);
@@ -499,6 +504,9 @@
 
   function wireGrid(root) {
     root.querySelectorAll("[data-show-all]").forEach((btn) => {
+      if (btn.__fxShowAll) return; /* idempotent — wireGrid can run twice on
+                                      the same root (page + wireCopyButtons) */
+      btn.__fxShowAll = true;
       btn.addEventListener("click", () => {
         const rest = root.querySelector("[data-rest-grid]");
         if (rest) rest.classList.remove("hidden");
@@ -596,6 +604,9 @@
   /** Wire every [data-copy] element: copies its data-copy value. */
   function wireCopyButtons(root) {
     root.querySelectorAll("[data-copy]").forEach((el) => {
+      if (el.__fxCopy) return; /* idempotent — double wiring would stack
+                                   handlers and freeze the "Copied" state */
+      el.__fxCopy = true;
       el.addEventListener("click", (ev) => {
         ev.preventDefault();
         ev.stopPropagation();
@@ -609,6 +620,8 @@
       });
     });
     root.querySelectorAll("[data-copy-embed]").forEach((el) => {
+      if (el.__fxCopy) return;
+      el.__fxCopy = true;
       el.addEventListener("click", (ev) => {
         ev.preventDefault();
         ev.stopPropagation();
@@ -907,7 +920,10 @@
   /* ------------------------------ URL helpers ----------------------------- */
 
   function itemUrl(id) {
-    return `/marketplace/item/?id=${encodeURIComponent(id)}`;
+    /* relative on purpose: the site lives at /FocusCaseX-Main-Web/ and every
+       page carries <base href>, so an absolute "/..." path would drop the
+       repo prefix and 404 (cards, search Enter, code resolution). */
+    return `marketplace/item/?id=${encodeURIComponent(id)}`;
   }
   function embedFence(capsuleId) {
     const id = String(capsuleId || "").replace(/^capsule:/, "");
@@ -920,12 +936,14 @@
     const header = document.getElementById("site-header");
     const footer = document.getElementById("site-footer");
     const onMarket = activeSection === "marketplace" || KINDS[activeSection];
-    const brand = `<a class="brand" href="/">${icon("Stethoscope", 20)}<span>FocusCaseX${onMarket ? ` <span class="brand-market">Marketplace</span>` : ""}</span></a>`;
+    /* relative on purpose: with <base href>, "/" would drop the repo prefix
+       and land on the user page root — 404 on GitHub Pages (see itemUrl). */
+    const brand = `<a class="brand" href=".">${icon("Stethoscope", 20)}<span>FocusCaseX${onMarket ? ` <span class="brand-market">Marketplace</span>` : ""}</span></a>`;
     if (header) {
       const navLink = (href, label, id) =>
         `<a href="${href}" class="${activeSection === id ? "on" : ""}">${label}</a>`;
       const nav =
-        navLink("/", "Overview", "home") +
+        navLink(".", "Overview", "home") +
         navLink("marketplace/", "Marketplace", "marketplace") +
         navLink("pricing/", "Pricing", "pricing") +
         navLink("docs/", "Docs", "docs") +
@@ -951,7 +969,7 @@
     <div class="foot-status">Catalog updated ${esc(when)} · ${count} add-ons · maintained by CaseX Labs</div>
   </div>
   <div class="foot-links">
-    <a href="/">Overview</a>
+    <a href=".">Overview</a>
     <a href="marketplace/">Marketplace</a>
     <a href="pricing/">Pricing</a>
     <a href="docs/">Docs</a>
@@ -959,7 +977,7 @@
     <a href="install/">Install guide</a>
     <a href="api/">For developers</a>
     <a href="https://github.com/stromplayz/FocusCaseX-Main-Web" target="_blank" rel="noopener">GitHub</a>
-    <a href="${APP_LINK}" target="_blank" rel="noopener">FocusCaseX app</a>
+    <a href="docs/#cli-web">Run the workspace</a>
   </div>
 </div></div>`;
     }
@@ -1016,9 +1034,9 @@
       return;
     }
     const hits = searchItems(query);
-    searchResults = hits;
     searchSel = 0;
     if (!hits.length) {
+      searchResults = [];
       // a code typed into search should still resolve
       const byCode = resolveCode(q);
       if (byCode) { location.href = itemUrl(byCode.id); return; }
@@ -1041,6 +1059,9 @@
       html += group.slice(0, 4).map((it) => resultHtml(it)).join("");
       group.slice(0, 4).forEach((it) => flat.push(it));
     }
+    /* only rendered results are keyboard-selectable — using all hits let
+       ArrowDown move past the visible list and Enter then jump to hit[0] */
+    searchResults = flat;
     listEl.innerHTML = html;
     highlightSel();
   }
@@ -1066,6 +1087,8 @@
   }
 
   function buildOverlay() {
+    if (ovEl) return; /* already built — a second call would stack overlays
+                          and re-add the document-level keydown listener */
     ovEl = document.createElement("div");
     ovEl.className = "ov";
     ovEl.innerHTML = `
@@ -1136,7 +1159,7 @@
     byId: (id) => BY_ID[id] || null,
     KINDS, KIND_ORDER,
     recommendOrder, azOrder, newestOrder, SORTS,
-    related, itemUrl, embedFence, APP_LINK,
+    related, itemUrl, embedFence,
     cardHtml, renderGrid, wireGrid, wireCopyButtons, hydrateSwatches, metaRow, tileStyle,
     bundlesFromData, bundleFeaturedHtml, bundleCardHtml, bundleSectionsHtml,
     renderTabs, getParam, setParam,

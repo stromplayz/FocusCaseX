@@ -23,9 +23,10 @@ Goal: a **stunning, clean, non-sci-fi, organized** marketplace site that fixes
 
 - `assets/styles.css` — full design system. Use its classes; do not restyle.
 - `assets/app.js` — `window.FCX` runtime (API below).
-- `assets/icons.js` — 55 lucide icons (loaded before app.js).
-- `catalog.json` — data. 71 items: `{id, kind(plugin|capsule|theme|template),
-  name, tagline, description, author, version, category, tags, icon, rating,
+- `assets/icons.js` — 86 lucide icons (loaded before app.js).
+- `catalog.json` — data. 123 items across the four kinds (124 entries in
+  `items[]` — the extra one is the workbench entry the registry feed drops):
+  `{id, kind(plugin|capsule|theme|template), name, tagline, description, author, version, category, tags, icon, rating,
   reviews, downloads, released, verified, featured, meta, files}`.
   **Never render `rating`/`reviews`/`downloads`.**
 - `catalog.json` also carries a top-level `bundles` array — the four
@@ -33,7 +34,7 @@ Goal: a **stunning, clean, non-sci-fi, organized** marketplace site that fixes
   `capsules` and `pages` counts plus a `sections` breakdown of what the
   bundle places on which Clinic page.
 - `themes/<id>.json` — theme palettes (`vars`: bg, bgPanel, text, accent,
-  border, muted, ...). 21/22 have colors; default-dark falls back via FCX.
+  border, muted, ...). 22/23 have colors; default-dark falls back via FCX.
 - `templates/<id>.md` — template markdown bodies.
 
 ## REQUIRED page skeleton (exact — copy this)
@@ -78,7 +79,8 @@ Fonts. No emoji. English only.
 
 - `FCX.ready({active: "plugin"|"capsule"|"theme"|"template"|null, search:bool})`
   → Promise. Loads catalog, injects header/footer, builds search overlay.
-- `FCX.items` — normalized 71 items. `FCX.byId(id)`.
+- `FCX.items` — normalized 124 items (the workbench kind is a registered
+  kind; bundle-kind entries never enter `ITEMS`). `FCX.byId(id)`.
 - `FCX.KINDS[kind]` → `{label, one, page, icon, c, soft}`; `FCX.KIND_ORDER`.
 - `FCX.icon(name, size)` → inline SVG string.
 - `FCX.cardHtml(item, {copyEmbed:bool})` → canonical card html
@@ -103,7 +105,10 @@ Fonts. No emoji. English only.
 - `FCX.openSearch()` / `FCX.copyText(t)` (wire copyable elements with
   `data-copy="<text>"` then `FCX.wireCopyButtons(document)`).
 
-## Copy (use EXACTLY — final strings from the content agent)
+## Copy (written for the original build sprint — the landing hero strings
+below were superseded by the site rebuild; the live copy is in `index.html`.
+The shared strings — tab descriptors, search placeholder, empty state and
+install steps — still match the shipped files)
 
 - Hero eyebrow: `Free & included with FocusCaseX`
 - Hero H1: `Built for eye clinics. Ready when you are.`
@@ -131,7 +136,9 @@ Fonts. No emoji. English only.
 2. Search for <Name> under <Kind>.
 3. Tap Install — it appears in your workspace right away.
 
-## Page list (one agent owns one file — no overlaps)
+## Page list (build-sprint assignment table — historical. The live tree has
+since moved these pages into `marketplace/`, `docs/`, `install/`, `api/` and
+`updates/` subfolders with their own `index.html`)
 
 | File | Owner |
 |---|---|

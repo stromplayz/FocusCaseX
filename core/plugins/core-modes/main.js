@@ -119,7 +119,7 @@
     id: "mode-developer",
     title: "Switch to Developer mode",
     icon: "Code2",
-    hint: "snippets + customization unlocked",
+    hint: "snippets + full customization",
     run: function () {
       applyMode("developer");
     },

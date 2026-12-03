@@ -240,7 +240,7 @@ fcx uninstall &lt;id-or-code&gt; removes one.</div>
       <p class="doc-lede">Install by code works too: every item's <strong>FCX-XXXXXX</strong> code is derived from its id, so once your entry is in a catalog, its code exists and <a href="docs/#cli-market" style="color:var(--blue);font-weight:500;">resolves the same everywhere</a> — the site, the app and the CLI.</p>
       <div class="note">
         <span data-icon="Link" data-icon-size="17"></span>
-        <p><b>Share the mirror with the clinic.</b> <strong>fcx serve</strong> hosts the synced cache for everyone: it prints a local URL, and a LAN address when a clinic network exists. No clinic network? The web workspace still opens as usual.</p>
+        <p><b>Share the mirror with the clinic.</b> <strong>fcx serve</strong> hosts the synced cache for everyone: it prints a local URL, and a LAN address when a clinic network exists. No clinic network? The workspace still answers on localhost on the machine that runs it.</p>
       </div>
     </section>
 
@@ -324,9 +324,9 @@ zip the folder → hello-clinic-note.zip → rename it → hello-clinic-note.fcx
       if (header && !header.firstChild) {
         header.innerHTML =
           '<div class="top"><div class="top-inner">' +
-          '<a class="brand" href="/">' + FCX.icon("Stethoscope", 20) + '<span>FocusCaseX</span></a>' +
+          '<a class="brand" href=".">' + FCX.icon("Stethoscope", 20) + '<span>FocusCaseX</span></a>' +
           '<nav class="nav">' +
-          '<a href="/">Overview</a>' +
+          '<a href=".">Overview</a>' +
           '<a href="marketplace/">Marketplace</a>' +
           '<a href="pricing/">Pricing</a>' +
           '<a href="docs/">Docs</a>' +

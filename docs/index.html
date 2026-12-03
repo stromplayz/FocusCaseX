@@ -186,12 +186,12 @@
             <a class="chip-l" href="#extensions-guide">Build an Extension</a>
             <a class="chip-l" href="updates/">News &amp; updates</a>
           </div>
-          <div class="docs-hero-meta">24 sections · 25 commands · app v2.9.0 · CLI v3.1</div>
+          <div class="docs-hero-meta">24 sections · 25 commands · app v2.9.0 · CLI v3.3.1</div>
         </div>
         <div class="docs-hero-term">
           <div class="term" data-title="fcx — the console">
             <div class="term-cmd">fcx</div>
-            <div class="term-out">FocusCaseX Console — v3.1.0
+            <div class="term-out">FocusCaseX Console — v3.3.1
 ▸ Open the marketplace
 ▸ Install from a pack file
 ▸ Licence and devices
@@ -199,7 +199,7 @@
             <div class="term-note">↑↓ move · 1-9 jump · enter select · esc back</div>
             <div class="term-cmd">fcx install solo-optometry.fcxwb</div>
             <div class="term-out">Installing from file — Solo Optometry WorkBench
-9 capsules · 5 Extensions · 5 templates · 4 snippets · 1 theme</div>
+28 capsules · 10 Extensions · 13 templates · 7 snippets · 1 theme</div>
           </div>
         </div>
       </div>
@@ -283,18 +283,17 @@
           </div>
 
           <div class="guide-sub">
-            <h3>Three ways to open the clinic</h3>
-            <p class="doc-lede">Same workspace, same licence, three doors:</p>
+            <h3>Two ways to open the clinic</h3>
+            <p class="doc-lede">Same workspace, same licence, two doors:</p>
             <div class="cli-band">
               <ol class="steps">
-                <li><span><strong>The web workspace.</strong> <a href="https://focuscasex.vercel.app" target="_blank" rel="noopener">focuscasex.vercel.app</a> opens in any browser, anywhere — nothing to install, and it is always the current build.</span></li>
                 <li><span><strong>The Android app.</strong> Carries the clinic on phones and tablets, fully offline — records live on the device, and the day's work needs no connection. <a href="#android" style="color:var(--blue);font-weight:500;">The Android app</a>.</span></li>
-                <li><span><strong>A computer with the CLI.</strong> The <code>fcx</code> command brings the marketplace, the WorkBenches and the licence flow to any computer that runs Node 18 — macOS, Linux or Windows (WSL/Git Bash). <a href="#cli-install" style="color:var(--blue);font-weight:500;">Set up the CLI</a>.</span></li>
+                <li><span><strong>The workspace on the clinic host device.</strong> Start it once on the machine that holds the records — <code>npm run lan</code> serves the production build on the network — and it answers at <code>http://localhost:7337</code> plus the machine's LAN address, printed in the startup banner (for example <code>http://192.168.1.24:7337</code>). Other monitors, phones and tablets on the same clinic network open that LAN address in a browser; no internet anywhere in the loop, and every device signs in once and stays signed in. The FCX CLI brings the marketplace, the WorkBenches and the licence flow to any of those computers that runs Node 18 — macOS, Linux or Windows (WSL/Git Bash). <a href="#cli-web" style="color:var(--blue);font-weight:500;">The local-workspace chapter</a>.</span></li>
               </ol>
             </div>
             <div class="note">
               <span data-icon="Info" data-icon-size="17"></span>
-              <p><b>Sharing with the front desk.</b> Sharing a clinic over a local network happens only when the clinic network exists; with no clinic network, the web app still opens as usual — everyone signs in at focuscasex.vercel.app from wherever they are.</p>
+              <p><b>Sharing with the front desk.</b> The host device serves every screen on the clinic network: the front desk opens the LAN address from the startup banner, signs in once, and stays signed in. With no clinic network, the workspace still answers on localhost:7337 on the machine that runs it.</p>
             </div>
           </div>
 
@@ -314,24 +313,24 @@
 
   <div class="guide-sub">
     <h3>What to have ready</h3>
-    <p>Your licence email and password, and the <strong>FCX-XXXXXX</strong> activation code from your licence email. That is the whole list. Whichever way you open FocusCaseX, the same clinic waits inside — the same catalog and the same install codes — so the ways mix freely: the web on the front-desk computer, the app on the testing-room tablet, the CLI wherever a keyboard is quicker.</p>
+    <p>Your licence email and password, and the <strong>FCX-XXXXXX</strong> activation code from your licence email. That is the whole list. Whichever way you open FocusCaseX, the same clinic waits inside — the same catalog and the same install codes — so the ways mix freely: the host device serving every screen on the clinic network, the app on the testing-room tablet, the CLI wherever a keyboard is quicker.</p>
   </div>
 
   <div class="cli-band">
     <ol class="steps">
-      <li><span><strong>Open FocusCaseX.</strong> Three ways in, and every one opens the same clinic. The web workspace opens in any browser at <a href="https://focuscasex.vercel.app" target="_blank" rel="noopener" style="color:var(--blue);font-weight:500;">focuscasex.vercel.app</a> — nothing to install first. Phones and tablets use the Android app instead: the <a href="install/" style="color:var(--blue);font-weight:500;">install guide</a> links the latest APK — download it to the device, allow the install when Android asks, and open FocusCaseX from your app list. Computers can also install the FCX CLI, covered under <a href="#cli-install" style="color:var(--blue);font-weight:500;">Install the CLI</a>.</span></li>
+      <li><span><strong>Open FocusCaseX.</strong> Two ways in, and every one opens the same clinic. On phones and tablets, the <a href="install/" style="color:var(--blue);font-weight:500;">install guide</a> links the latest APK — download it to the device, allow the install when Android asks, and open FocusCaseX from your app list. On computers, the workspace is served by the clinic host device: start it once with <code>npm run lan</code> and it answers at <code>http://localhost:7337</code> plus the machine's LAN address — the <a href="#cli-web" style="color:var(--blue);font-weight:500;">local-workspace chapter</a> walks the whole flow. Computers can also install the FCX CLI, covered under <a href="#cli-install" style="color:var(--blue);font-weight:500;">Install the CLI</a>.</span></li>
       <li><span><strong>Sign in.</strong> Enter your licence email and password — the account your licence runs on. Tick <strong>Keep me signed in</strong> and the next visit skips the sign-in form.</span></li>
       <li><span><strong>Activate the device, once.</strong> A device the licence has not met yet asks for the <strong>FCX-XXXXXX</strong> code from your licence email. Type it once — the device is remembered from then on. It becomes a trusted device under your licence, and trusted devices never ask again.</span></li>
       <li><span><strong>Register your first patient.</strong> Open the Patients board and tap register. The patient file creates itself, and the MR number creates itself with it — there is no numbering scheme to invent and nothing to set up first.</span></li>
       <li><span><strong>Run the day from the boards.</strong> Appointments, examination, dispensing and billing are boards in the sidebar. Record vision, fill in the workup, write the plan — everything lands in the patient's chart file. The <a href="#tour" style="color:var(--blue);font-weight:500;">tour of the workspace</a> walks each board in order.</span></li>
       <li><span><strong>Add what your clinic needs.</strong> Open <strong>Settings → Marketplace</strong> and browse. Extensions add features, capsules add ready-made boards, themes change the look, templates drop in pre-written notes — every install is one tap, and you see exactly what will be added before it lands. More under <a href="#marketplace" style="color:var(--blue);font-weight:500;">The Marketplace</a>. Packs can also arrive as files: load one straight from the file, and the confirmation screen lists every piece before anything is applied — see <a href="#packs" style="color:var(--blue);font-weight:500;">Packs</a>.</span></li>
-      <li><span><strong>Let it update itself.</strong> The app checks for updates on its own and tells you when one is ready — nothing to revisit, no store page. The web workspace is always current, so a browser refresh is all it takes.</span></li>
+      <li><span><strong>Let it update itself.</strong> The app checks for updates on its own and tells you when one is ready — nothing to revisit, no store page. Updating the workspace build is one machine's job on the host device — every other screen on the clinic network picks it up with a page reload.</span></li>
     </ol>
   </div>
 
   <div class="note">
     <span data-icon="Info" data-icon-size="17"></span>
-    <p><b>Sharing with the front desk.</b> When your clinic has its own network, the workspace can be shared across it — the guide's clinic-network section shows how, with the <a href="#cli-web" style="color:var(--blue);font-weight:500;">fcx open</a> command opening the same clinic for every computer on that network. No clinic network? Nothing changes: the web app still opens as usual, and everyone signs in from wherever they are.</p>
+    <p><b>Sharing with the front desk.</b> When your clinic has its own network, the workspace can be shared across it — the guide's clinic-network section shows how, with the <a href="#cli-web" style="color:var(--blue);font-weight:500;">fcx open</a> command opening the same clinic for every computer on that network. No clinic network? Nothing changes: the workspace still answers on localhost:7337 on the machine that runs it.</p>
   </div>
 
   <p class="doc-lede">Deeper detail lives on <a href="docs/getting-started/" style="color:var(--blue);font-weight:500;">the Getting started page</a> — the requirements, the activation screen in full, and uninstalling. Plain-language questions — where records live, what happens offline, who sees what — have short answers in the <a href="#troubleshooting" style="color:var(--blue);font-weight:500;">troubleshooting section</a> of this guide.</p>
@@ -349,19 +348,19 @@
     <li><span data-icon="Eye" data-icon-size="15"></span><span><strong>Examination flow.</strong> The Examination workup capsule runs the full clinical flow with both eyes side by side — history and vitals, objective and subjective refraction, motility and binocular vision, adnexa, tear film, anterior segment, IOP and gonioscopy, posterior segment and special tests, out to a plan with medications, procedures and a fee. Beside it sit the Visual fields board for reliability and MD/PSD progression, the IOP watch board for target-versus-current pressure, and the CL fitting log for contact-lens trials, parameters and next review. The Essential Diagrams Extension adds labeled anterior-segment and fundus diagrams for OD and OS straight into the exam note — see <a href="#extensions-guide" style="color:var(--blue);font-weight:500;">Extensions</a>.</span></li>
     <li><span data-icon="FileText" data-icon-size="15"></span><span><strong>Notes.</strong> Every clinical page is a plain markdown file — readable, printable, yours. Drop in a template and the page becomes a usable note: Refraction note, Glaucoma workup, Visual field follow-up, Cataract pre-op sheet, Contact lens fitting and CL aftercare &amp; progress are all in the <a href="marketplace/" style="color:var(--blue);font-weight:500;">marketplace</a>.</span></li>
     <li><span data-icon="Stethoscope" data-icon-size="15"></span><span><strong>Rx pad and letters.</strong> The Spectacle Rx pad template prints a clean prescription from the exam values, and the Referral letter and Medical necessity letter templates draft the paperwork a surgeon or an insurer expects. The Referral Composer Extension prefills the referral from the active chart, and Quick Phrases expands chairside shorthand with patient variables.</span></li>
-    <li><span data-icon="Bell" data-icon-size="15"></span><span><strong>Appointments and recalls.</strong> The Appointment board is the front-desk day book: booking and rescheduling, walk-ins, no-shows, payment chips and day, week and month views — slots never lock. The Recall board computes overdue follow-ups from visit advice, and the Recall Campaigns Extension turns an overdue list into a finished outreach campaign, with the Recall letter template ready to print.</span></li>
+    <li><span data-icon="BellRing" data-icon-size="15"></span><span><strong>Appointments and recalls.</strong> The Appointment board is the front-desk day book: booking and rescheduling, walk-ins, no-shows, payment chips and day, week and month views — slots never lock. The Recall board computes overdue follow-ups from visit advice, and the Recall Campaigns Extension turns an overdue list into a finished outreach campaign, with the Recall letter template ready to print.</span></li>
     <li><span data-icon="Package" data-icon-size="15"></span><span><strong>Dispensing and orders.</strong> Frames, lenses and lab jobs move through the Lab job board from promised date to pickup, and the Purchase orders board follows every supplier order from draft to paid. The Dispensing &amp; order template keeps the spectacle order with the patient's chart.</span></li>
     <li><span data-icon="LayoutGrid" data-icon-size="15"></span><span><strong>Inventory and stock alerts.</strong> The Inventory board covers lenses and frames with reorder flags, and the Stock Alerter Extension flags the moment stock dips below reorder — before a busy Saturday finds an empty tray.</span></li>
     <li><span data-icon="Receipt" data-icon-size="15"></span><span><strong>Billing and claims.</strong> The Billing desk is the front desk's to-bill, dispensing and unbilled worklist; the Claims board follows insurance from eligibility and pre-auth through denials and pending rupees; and the Day Sheet Extension prints an end-of-day summary in one tap.</span></li>
-    <li><span data-icon="BarChart3" data-icon-size="15"></span><span><strong>Cohorts and reports.</strong> Diagnosis cohorts build chronic-care registers from keyword rules; the Clinic overview board puts business KPIs over any range next to the clinical-load row; Trend charts draw a field's progress across visits as a sparkline, and Stat tiles post the headline numbers.</span></li>
-    <li><span data-icon="MessageSquare" data-icon-size="15"></span><span><strong>Communications.</strong> The Comms log keeps every call, SMS and WhatsApp to or from a patient beside their chart, so who was told what never depends on memory.</span></li>
-    <li><span data-icon="FolderOpen" data-icon-size="15"></span><span><strong>Documents and files.</strong> Scanned slips, field prints and prescriptions land in the Scan index as tappable cards, and each patient file keeps its documents beside the visits they belong to.</span></li>
-    <li><span data-icon="Settings" data-icon-size="15"></span><span><strong>Settings.</strong> Themes, snippets, Extensions and the licence all sit in one place: choose a theme, add the Chairside VA snippet so VA and Rx numerals read at arm's length from the chair, turn Extensions on or off, and check when the licence renews.</span></li>
+    <li><span data-icon="Activity" data-icon-size="15"></span><span><strong>Cohorts and reports.</strong> Diagnosis cohorts build chronic-care registers from keyword rules; the Clinic overview board puts business KPIs over any range next to the clinical-load row; Trend charts draw a field's progress across visits as a sparkline, and Stat tiles post the headline numbers.</span></li>
+    <li><span data-icon="MessageSquareCode" data-icon-size="15"></span><span><strong>Communications.</strong> The Comms log keeps every call, SMS and WhatsApp to or from a patient beside their chart, so who was told what never depends on memory.</span></li>
+    <li><span data-icon="ScanLine" data-icon-size="15"></span><span><strong>Documents and files.</strong> Scanned slips, field prints and prescriptions land in the Scan index as tappable cards, and each patient file keeps its documents beside the visits they belong to.</span></li>
+    <li><span data-icon="SlidersHorizontal" data-icon-size="15"></span><span><strong>Settings.</strong> Themes, snippets, Extensions and the licence all sit in one place: choose a theme, add the Chairside VA snippet so VA and Rx numerals read at arm's length from the chair, turn Extensions on or off, and check when the licence renews.</span></li>
   </ul>
 
   <div class="guide-sub">
     <h3>Boards you can add</h3>
-    <p><strong>Capsules</strong> are ready-made boards you drop into any page — paste a two-line block and a live board renders, reading your own records. The catalog carries 28 of them, from the Today's patients and Examination workup boards down to single patient blocks like the Vitals panel and Visit history. What a capsule is and how to place one is covered under <a href="#capsules" style="color:var(--blue);font-weight:500;">capsules</a>, and the full set is browsable in the <a href="marketplace/capsules/" style="color:var(--blue);font-weight:500;">capsule marketplace</a>.</p>
+    <p><strong>Capsules</strong> are ready-made boards you drop into any page — paste a two-line block and a live board renders, reading your own records. The catalog carries 60 of them, from the Today's patients and Examination workup boards down to single patient blocks like the Vitals panel and Visit history. What a capsule is and how to place one is covered under <a href="#capsules" style="color:var(--blue);font-weight:500;">capsules</a>, and the full set is browsable in the <a href="marketplace/capsules/" style="color:var(--blue);font-weight:500;">capsule marketplace</a>.</p>
     <p><strong>Extensions</strong> add whole features rather than single boards: Optomize runs the optometry EMR suite and stores follow-up visits as compact deltas, so only the values that changed since the last visit are written; Recall Campaigns, Stock Alerter, Day Sheet, Referral Composer and Quick Phrases each own one job. Installing and managing them is covered under <a href="#extensions-guide" style="color:var(--blue);font-weight:500;">Extensions</a>, and the catalog lives in the <a href="marketplace/extensions/" style="color:var(--blue);font-weight:500;">Extensions marketplace</a>.</p>
     <p><strong>A WorkBench</strong> configures the whole setup at once — one install of a complete EMR. The Solo Optometrist WorkBench applies 10 Extensions, 28 capsules, 13 templates, 7 snippets and the Solo Optometry theme to a fresh clinic in a single step; how it works is under <a href="#workbenches" style="color:var(--blue);font-weight:500;">WorkBenches</a>.</p>
   </div>
@@ -414,7 +413,7 @@
         <tr><td>Where do I get it?</td><td>From the <a href="install/" style="color:var(--blue);font-weight:500;">install guide</a> — it links the latest FocusCaseX build, the v2.9.0 APK, to download straight onto the device.</td></tr>
         <tr><td>Does it need the internet?</td><td>Only once — the licence check when the device first activates; everything day to day runs offline after that.</td></tr>
         <tr><td>How do I update it?</td><td>The app checks for updates on its own and tells you inside the app when one is ready — you confirm and it updates.</td></tr>
-        <tr><td>Can I share it with the front desk?</td><td>Yes — with your own clinic network, <strong>fcx open</strong> and <strong>fcx serve</strong> on a computer share the workspace and the marketplace across it, so the front desk opens the same clinic — the guide's <a href="#cli-web" style="color:var(--blue);font-weight:500;">clinic-network section</a> shows how; with no clinic network, the web workspace opens as usual.</td></tr>
+        <tr><td>Can I share it with the front desk?</td><td>Yes — with your own clinic network, <strong>fcx open</strong> and <strong>fcx serve</strong> on a computer share the workspace and the marketplace across it, so the front desk opens the same clinic — the guide's <a href="#cli-web" style="color:var(--blue);font-weight:500;">clinic-network section</a> shows how; with no clinic network, the workspace still answers on localhost:7337 on the machine that runs it.</td></tr>
       </tbody>
     </table>
   </div>
@@ -429,7 +428,7 @@
 <section class="guide-sec" id="cli-install" aria-label="Install the FCX CLI">
   <div class="kicker">For computers</div>
   <h2 style="margin-bottom: 6px;">Install the FCX CLI</h2>
-  <p class="doc-lede">The FCX CLI is the clinic workspace from the terminal: the same <a href="#cli-market" style="color:var(--blue);font-weight:500;">marketplace</a>, the same <a href="#cli-workbench" style="color:var(--blue);font-weight:500;">WorkBenches</a> and the same licence flow as the app, on any computer that runs Node 18 or newer — macOS, Linux, or Windows through WSL or Git Bash. The current build is 3.1.0, and one command puts it on your machine.</p>
+  <p class="doc-lede">The FCX CLI is the clinic workspace from the terminal: the same <a href="#cli-market" style="color:var(--blue);font-weight:500;">marketplace</a>, the same <a href="#cli-workbench" style="color:var(--blue);font-weight:500;">WorkBenches</a> and the same licence flow as the app, on any computer that runs Node 18 or newer — macOS, Linux, or Windows through WSL or Git Bash. The current build is 3.3.1, and one command puts it on your machine.</p>
 
   <div class="guide-sub">
     <h3>One command, then a fresh terminal</h3>
@@ -438,7 +437,7 @@
     <p>When the installer finishes, open a fresh terminal window — a new one, not the same tab — so the newly installed <code>fcx</code> command is picked up, then check which build you are on:</p>
     <div class="term" data-title="fcx version">
       <div class="term-cmd">fcx version</div>
-      <div class="term-out">focuscasex 3.1.0</div>
+      <div class="term-out">focuscasex 3.3.1</div>
     </div>
     <p>That one line is the whole verification. If the fresh window says <code>fcx</code> cannot be found, the old terminal is still holding the pre-install PATH — close it, open another, and run the check again.</p>
   </div>
@@ -491,10 +490,10 @@ Run fcx with no command in a terminal for the interactive console.</div>
 
   <div class="term" data-title="fcx update">
     <div class="term-cmd">fcx update</div>
-    <div class="term-out">  installed  focuscasex 3.1.0
-  registry   focuscasex 3.1.0
+    <div class="term-out">  installed  focuscasex 3.3.1
+  registry   focuscasex 3.3.1
 
-OK    You're up to date — focuscasex 3.1.0 is the registry's current release.</div>
+OK    You're up to date — focuscasex 3.3.1 is the registry's current release.</div>
     <div class="term-note"># the header line and the registry address it checks are elided for the guide</div>
   </div>
 
@@ -958,11 +957,11 @@ FCX-2VJD2S  workbench:solo-optometry  Solo Optometrist WorkBench
 ╚██████╗██║  ██║███████║███████║██╔╝ ██╗
  ╚═════╝╚═╝  ╚═╝╚══════╝╚══════╝╚═╝  ╚═╝
 
-FocusCaseX Console · v3.1.0
+FocusCaseX Console · v3.3.1
 The clinic workspace, from your terminal.
 
 FocusCaseX local workspace
-  focuscasex 3.1.0 — served from this machine, no internet needed
+  focuscasex 3.3.1 — served from this machine, no internet needed
   Local     http://localhost:4397
   LAN       http://&lt;clinic-lan-address&gt;
 
@@ -976,7 +975,7 @@ Local workspace stopped.</div>
 
   <div class="guide-sub">
     <h3>Share the page across the clinic network</h3>
-    <p class="doc-lede">When the machine sits on a clinic Wi-Fi or wired network, the same page also answers on the machine's LAN address — <code>fcx open</code> prints it right under the Local line — so the front desk or the testing room can open the very same page in a browser from another device on that network. Nothing to configure: the server listens on all of the machine's network connections, so localhost always works and the LAN address works alongside it. With no clinic network there is simply no LAN line in the output, and everything still works on localhost. For opening the workspace from anywhere at all — a second site, a laptop on the road — the hosted web workspace at <a href="https://focuscasex.vercel.app" target="_blank" rel="noopener" style="color:var(--blue);font-weight:500;">focuscasex.vercel.app</a> remains the way in.</p>
+    <p class="doc-lede">When the machine sits on a clinic Wi-Fi or wired network, the same page also answers on the machine's LAN address — <code>fcx open</code> prints it right under the Local line — so the front desk or the testing room can open the very same page in a browser from another device on that network. Nothing to configure: the server listens on all of the machine's network connections, so localhost always works and the LAN address works alongside it. With no clinic network there is simply no LAN line in the output, and everything still works on localhost. There is no hosted site to fall back on: the workspace lives on the machine that starts it, and its localhost and LAN addresses are the only doors in.</p>
   </div>
 
   <div class="cli-band">
@@ -1024,8 +1023,8 @@ Local workspace stopped.</div>
             <p><code>fcx vitals</code> runs eight checks and prints one line for each, marked OK, WARN or FAIL: the Node runtime, the data home accepting writes, the config file reading back cleanly, the device licence — verified with the registry when the machine is online — the catalog cache, marketplace reachability, the keepalive daemon, and the items installed here. The command exits with code 0 unless a check fails outright, and network problems come back as warnings, not crashes: while the network is down the CLI keeps working from the cached catalog. Add <code>--offline</code> to skip the marketplace check — handy on a machine that is never online. <code>fcx doctor</code> runs exactly the same check under a friendlier name.</p>
             <p>The demo below is a fresh machine before setup: the three OK lines confirm the basics, and the five WARN lines are simply things not done yet — sign in, sync the catalog, start the keepalive, install something. This run also used --offline, so one line notes it will lean on the cached catalog.</p>
             <div class="term" data-title="fcx vitals">
-<pre><code>▐ FocusCaseX Console · v3.1.0
-focuscasex v3.1.0
+<pre><code>▐ FocusCaseX Console · v3.3.1
+focuscasex v3.3.1
 
 OK    Node 24.22.3 (&gt;= 18 required)
 OK    FCX home writable — …
@@ -1072,10 +1071,10 @@ WARN  Nothing installed yet  (fcx marketplace)
 <pre><code>FocusCaseX CLI update
   https://stromplayz.github.io/FocusCaseX-Main-Web/catalog.json
 
-  installed  focuscasex 3.1.0
-  registry   focuscasex 3.1.0
+  installed  focuscasex 3.3.1
+  registry   focuscasex 3.3.1
 
-OK    You're up to date — focuscasex 3.1.0 is the registry's current release.</code></pre>
+OK    You're up to date — focuscasex 3.3.1 is the registry's current release.</code></pre>
             </div>
           </div>
 
@@ -1197,7 +1196,7 @@ config file: kept by fcx on this machine</code></pre>
 
   <div class="guide-sub">
     <h3>Where the data sits</h3>
-    <p>An agent talks to the endpoint <strong>fcx mcp</strong> printed for your install — the web workspace endpoint when your clinic runs hosted, or your device's own address when the records live on the phone or tablet in the room. Either way the same rules hold: pairing happens with a code only the clinic can mint, scopes cap what is visible, every call lands in one audit log, and revoking the token ends the agent's access on its next call. The full security story: <a href="#security" style="color:var(--blue);font-weight:500;">Security and privacy</a>.</p>
+    <p>An agent talks to the endpoint <strong>fcx mcp</strong> printed for your install — the workspace endpoint on the clinic host device, or your device's own address when the records live on the phone or tablet in the room. Either way the same rules hold: pairing happens with a code only the clinic can mint, scopes cap what is visible, every call lands in one audit log, and revoking the token ends the agent's access on its next call. The full security story: <a href="#security" style="color:var(--blue);font-weight:500;">Security and privacy</a>.</p>
   </div>
 
   <div class="note">
@@ -1245,7 +1244,7 @@ config file: kept by fcx on this machine</code></pre>
         <tr><td>fcx serve [--port 4319]</td><td class="wrap-col">Host a registry mirror for the clinic LAN from the local catalog cache, so other machines on the network can browse and install from your shared copy. Ctrl+C stops it.</td></tr>
         <tr><td>fcx config list|get|set|reset</td><td class="wrap-col">Read and write the CLI settings — workspace folder, keepalive interval, accent color — as dotted keys; <b>reset</b> returns everything to the defaults.</td></tr>
         <tr><td colspan="2" class="group-row">Workspace</td></tr>
-        <tr><td>fcx open (alias: fcx qlp)</td><td class="wrap-col">Runs the FocusCaseX local workspace web app on this machine and opens it in the browser — served from localhost, no internet needed; answers on the LAN address too when a clinic network exists.</td></tr>
+        <tr><td>fcx open</td><td class="wrap-col">Runs the FocusCaseX local workspace web app on this machine and opens it in the browser — served from localhost, no internet needed; answers on the LAN address too when a clinic network exists.</td></tr>
         <tr><td>fcx mcp</td><td class="wrap-col">Print the MCP server URL, the pairing steps and ready-to-paste setup snippets for eight AI agents. The full walkthrough: <a href="docs/mcp/">MCP &amp; AI agents</a>.</td></tr>
         <tr><td colspan="2" class="group-row">Help and version</td></tr>
         <tr><td>fcx help [command]</td><td class="wrap-col">Show the grouped command list, or one command in detail — <b>fcx help setup</b>. Per-command <b>--help</b> works too.</td></tr>
@@ -1299,7 +1298,7 @@ config file: kept by fcx on this machine</code></pre>
         <li>Installing by code works too: type it under <b>Settings → Marketplace → Install by code</b>, or on a computer run <code>fcx install FCX-XXXXXX</code> — the storefront command is covered at <a href="#cli-market" style="color:var(--blue);font-weight:500;">fcx marketplace</a>.</li>
       </ol>
     </div>
-    <div class="note">Every install shows exactly what will be added before it lands, and removing is just as easy as installing. Neither ever touches patient records — see <a href="#security" style="color:var(--blue);font-weight:500;">security</a> for how that boundary is kept.</div>
+    <div class="note"><span data-icon="Info" data-icon-size="17"></span><p>Every install shows exactly what will be added before it lands, and removing is just as easy as installing. Neither ever touches patient records — see <a href="#security" style="color:var(--blue);font-weight:500;">security</a> for how that boundary is kept.</p></div>
   </div>
 
   <div class="guide-sub">
@@ -1427,7 +1426,7 @@ config file: kept by fcx on this machine</code></pre>
     <p>Themes also travel inside one-file packs (.fcxtheme), so a clinic look can ship together with the rest of a full setup. See <a href="#packs" style="color:var(--blue);font-weight:500;">Packs</a> for the one-file format.</p>
   </div>
 
-  <div class="note">Switching a theme never moves a record. Boards, pages and settings stay exactly where they are — only the look changes, and the native look is always one tap away.</div>
+  <div class="note"><span data-icon="Info" data-icon-size="17"></span><p>Switching a theme never moves a record. Boards, pages and settings stay exactly where they are — only the look changes, and the native look is always one tap away.</p></div>
 
   <div class="guide-sub">
     <h3>Make your own</h3>
@@ -1493,7 +1492,7 @@ show: va, iop, rx</code></pre></div>
     <p>The library also holds Visit history, Visit record, Trend chart, Patient header, Visual fields, Clinic overview, Diagnosis cohorts, Stat tiles, Comms log, Purchase orders, Scan index, Note cards, Action buttons and the Workflow tracker. Browse the full <a href="marketplace/capsules/" style="color:var(--blue);font-weight:500;">capsule library</a> in the marketplace.</p>
   </div>
 
-  <div class="note">Capsules travel as one-file packs (.fcxcapsule) — see <a href="#packs" style="color:var(--blue);font-weight:500;">Packs</a>. A <a href="#workbenches" style="color:var(--blue);font-weight:500;">WorkBench</a> installs many at once: the Solo Optometrist WorkBench carries 28 capsules its starter pages call into, landing together with the theme, templates and settings in a single install. Want the capsules without the whole setup? A <a href="#bundles" style="color:var(--blue);font-weight:500;">CapsuleBundle</a> places a curated group in one tap.</div>
+  <div class="note"><span data-icon="Info" data-icon-size="17"></span><p>Capsules travel as one-file packs (.fcxcapsule) — see <a href="#packs" style="color:var(--blue);font-weight:500;">Packs</a>. A <a href="#workbenches" style="color:var(--blue);font-weight:500;">WorkBench</a> installs many at once: the Solo Optometrist WorkBench carries 28 capsules its starter pages call into, landing together with the theme, templates and settings in a single install. Want the capsules without the whole setup? A <a href="#bundles" style="color:var(--blue);font-weight:500;">CapsuleBundle</a> places a curated group in one tap.</p></div>
 </section>
 
         <!-- 18-extensions-guide -->
@@ -1651,7 +1650,7 @@ show: va, iop, rx</code></pre></div>
       <div class="term-out">Syncing marketplace catalog
   http://localhost:4319/catalog.json
 
-  items        124
+  items        125
   workbenches  1
   bundles      4
   snippets     7</div>
@@ -1667,7 +1666,7 @@ OK    main.js</div>
     <p class="doc-lede"><strong>fcx install</strong> resolves the item by id, install code or name and writes its files into the workspace — the output shows the folder and the install code. Codes are derived from the id, so your item has one the moment its entry is in a catalog: the same FCX-XXXXXX code resolves on the site, in the app and in the CLI. Prefer no mirror at all? Zip <code>my-first/</code>, rename the zip to <code>my-first.fcxext</code>, and <code>fcx install my-first.fcxext</code> installs straight off the file — the pack format and its rules are under <a href="#packs" style="color:var(--blue);font-weight:500;">one-file packs</a>.</p>
     <div class="note">
       <span data-icon="Link" data-icon-size="17"></span>
-      <p><b>Share the mirror with the clinic.</b> <strong>fcx serve</strong> hosts the synced cache for everyone: it prints a local URL, and a LAN address when a clinic network exists. No clinic network? The web workspace still opens as usual.</p>
+      <p><b>Share the mirror with the clinic.</b> <strong>fcx serve</strong> hosts the synced cache for everyone: it prints a local URL, and a LAN address when a clinic network exists. No clinic network? The workspace still answers on localhost on the machine that runs it.</p>
     </div>
 
     <div class="fence-label">Step 4 — the catalog entry that publishes it</div>
@@ -2020,7 +2019,7 @@ zip the folder  →  clinic-vitals.zip  →  rename it  →  clinic-vitals.fcxex
                 <tr><td>Records missing after an update?</td><td>Updates change the app, never the records — patient files, boards and notes are left in place. If a board looks different after updating, check the installed Extensions and snippets: a renamed or removed snippet can change where things appear. Nothing has been deleted.</td></tr>
                 <tr><td>A board or page looks odd</td><td>Switch themes to see whether the theme is responsible, or disable the newest snippet and look again — one of the two is usually the cause. This is only a display question: no record ever changes while you test. Once you find the culprit, remove or fix that one item and the page returns to normal.</td></tr>
               </tbody></table></div>
-          <div class="note">Still stuck? <code>fcx vitals</code> prints an eight-line health check of your setup that you can paste to support when you get in touch, and the questions that come up most are answered in the <a href="#security" style="color:var(--blue);font-weight:500;">security section</a> above.</div>
+          <div class="note"><span data-icon="Info" data-icon-size="17"></span><p>Still stuck? <code>fcx vitals</code> prints an eight-line health check of your setup that you can paste to support when you get in touch, and the questions that come up most are answered in the <a href="#security" style="color:var(--blue);font-weight:500;">security section</a> above.</p></div>
         </section>
 
         <!-- 23-glossary -->
@@ -2076,7 +2075,7 @@ zip the folder  →  clinic-vitals.zip  →  rename it  →  clinic-vitals.fcxex
         <tr><td><code>fcx setup</code></td><td>The guided first run on a computer: four steps — workspace folder, catalog, sign-in, first WorkBench — ending with a summary checklist. See <a href="#cli-setup" style="color:var(--blue);font-weight:500;">fcx setup</a>.</td></tr>
         <tr><td>Local workspace (<code>fcx open</code>)</td><td>The whole workspace opened from your own computer: run <code>fcx open</code> and the app comes up in your browser, no internet needed. See <a href="#cli-web" style="color:var(--blue);font-weight:500;">fcx open and fcx serve</a>.</td></tr>
         <tr><td>LAN</td><td>The clinic's own local network — the router and wifi that connect its computers to one another, no internet involved. Sharing over it: <a href="#cli-web" style="color:var(--blue);font-weight:500;">fcx open and fcx serve</a>.</td></tr>
-        <tr><td>LAN mirror (<code>fcx serve</code>)</td><td>Sharing the marketplace across the clinic's own network: <code>fcx serve</code> hosts it for every computer on the network and prints the address to open. With no clinic network, the web workspace stays the way in — see <a href="#cli-web" style="color:var(--blue);font-weight:500;">fcx open and fcx serve</a>.</td></tr>
+        <tr><td>LAN mirror (<code>fcx serve</code>)</td><td>Sharing the marketplace across the clinic's own network: <code>fcx serve</code> hosts it for every computer on the network and prints the address to open. With no clinic network, the mirror answers on localhost only — see <a href="#cli-web" style="color:var(--blue);font-weight:500;">fcx open and fcx serve</a>.</td></tr>
         <tr><td>Keepalive</td><td>A background check-in on a computer that confirms its licence on a schedule you set, so the clinic owner's device list always shows the machine as current. See <a href="#cli-care" style="color:var(--blue);font-weight:500;">device care</a>.</td></tr>
         <tr><td>MCP</td><td>The approved way for AI assistants to reach the clinic: pair one with a code or QR, set what it may do, and every change it proposes is shown in plain words and waits for your yes — revoke an agent any time. See <a href="#cli-mcp" style="color:var(--blue);font-weight:500;">MCP and AI agents</a>.</td></tr>
         <tr><td>Activation</td><td>The one-time sign-in that ties a device to the clinic licence — licence email, password and the code issued for that machine — sending hardware identity only, never patient records. See <a href="#security" style="color:var(--blue);font-weight:500;">security and privacy</a>.</td></tr>
@@ -2123,7 +2122,7 @@ zip the folder  →  clinic-vitals.zip  →  rename it  →  clinic-vitals.fcxex
           <tr><th scope="col">Where</th><th scope="col">What it covers</th></tr>
         </thead>
         <tbody>
-          <tr><td><a href="https://focuscasex.vercel.app" style="color:var(--blue);font-weight:500;">The web workspace</a></td><td class="wrap-col">FocusCaseX in a browser: the workspace on the web, no install needed, there when no clinic network is around.</td></tr>
+          <tr><td><a href="#cli-web" style="color:var(--blue);font-weight:500;">The LAN workspace</a></td><td class="wrap-col">FocusCaseX served by the clinic host device: the workspace on every screen of the clinic network, no internet in the loop, sign in once per device.</td></tr>
           <tr><td><a href="#marketplace" style="color:var(--blue);font-weight:500;">The marketplace</a></td><td class="wrap-col">Every add-on in one store, inside the app and on the web: six kinds, install codes, one-tap installs.</td></tr>
           <tr><td><a href="marketplace/" style="color:var(--blue);font-weight:500;">The marketplace site</a></td><td class="wrap-col">The same catalog in the browser, with a description and a rating for every item.</td></tr>
           <tr><td><a href="marketplace/themes/" style="color:var(--blue);font-weight:500;">Themes on the marketplace</a></td><td class="wrap-col">Ready-made looks for the whole workspace — Midnight, Clinical Ice, Paper Light and more.</td></tr>
@@ -2258,9 +2257,9 @@ zip the folder  →  clinic-vitals.zip  →  rename it  →  clinic-vitals.fcxex
       if (header && !header.firstChild) {
         header.innerHTML =
           '<div class="top"><div class="top-inner">' +
-          '<a class="brand" href="/">' + FCX.icon("Stethoscope", 20) + '<span>FocusCaseX</span></a>' +
+          '<a class="brand" href=".">' + FCX.icon("Stethoscope", 20) + '<span>FocusCaseX</span></a>' +
           '<nav class="nav">' +
-          '<a href="/">Overview</a>' +
+          '<a href=".">Overview</a>' +
           '<a href="marketplace/">Marketplace</a>' +
           '<a href="pricing/">Pricing</a>' +
           '<a href="docs/">Docs</a>' +

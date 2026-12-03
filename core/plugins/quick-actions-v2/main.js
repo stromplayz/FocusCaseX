@@ -27,7 +27,7 @@
     {
       id: "core-exam",
       title: "Start examination",
-      hint: "The full ophthalmic workup — vision to plan (core plugin)",
+      hint: "The full ophthalmic workup — vision to plan (core extension)",
       icon: "Stethoscope",
       group: "clinical",
       run: function () {
@@ -37,7 +37,7 @@
     {
       id: "core-recalls",
       title: "Recalls & follow-ups",
-      hint: "Who to call back in — the recall desk (core plugin)",
+      hint: "Who to call back in — the recall desk (core extension)",
       icon: "BellRing",
       group: "schedule",
       run: function () {
@@ -47,7 +47,7 @@
     {
       id: "core-billing",
       title: "Billing & receipts",
-      hint: "The cash desk — card, cash or UPI (core plugin)",
+      hint: "The cash desk — card, cash or UPI (core extension)",
       icon: "Receipt",
       group: "schedule",
       run: function () {
@@ -109,7 +109,7 @@
     var hint = document.createElement("p");
     hint.style.cssText = "margin:0 0 .75rem;font-size:.75rem;color:var(--muted-foreground);line-height:1.5;";
     hint.textContent =
-      "The Update v2.1 core plugin — completes the quick actions launcher with the clinical EMR set. Reorder or hide every action from the launcher's Customize mode.";
+      "The Update v2.1 core extension — completes the quick actions launcher with the clinical EMR set. Reorder or hide every action from the launcher's Customize mode.";
     container.appendChild(head);
     container.appendChild(hint);
 

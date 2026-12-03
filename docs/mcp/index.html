@@ -37,6 +37,7 @@
   .conn-head { display: flex; align-items: center; gap: 10px; padding: 15px 18px; border-bottom: 1px solid var(--line); }
   .conn-head svg { color: var(--blue); }
   .conn-head b { font-family: var(--font-display); font-size: 14.5px; }
+  .conn-where { margin-left: auto; font-size: 11.5px; color: var(--ink-3); font-family: var(--font-mono); text-align: right; }
   .conn-card .fence { border: 0; border-radius: 0; }
   .fence.with-copy { padding-right: 88px; }
   .agent-ic {
@@ -92,7 +93,7 @@
       <div class="kicker">What MCP gives a clinic</div>
       <h2 style="margin-bottom: 6px;">Read your clinic. Write through it. Nothing moves without you.</h2>
       <p class="doc-lede">The FocusCaseX MCP server lets AI agents — Claude, Cursor, VS Code and anything else that speaks MCP — read the clinic and write through it: patients, appointments, records, inventory, Extensions, capsules, themes. Nothing moves without the owner: agents pair before they touch anything, every agent carries its own scopes, and its writes arrive as pending requests you approve. 38 tools cover three kinds of work — reads, writes that wait for your confirmation, and builders (the WorkBench, Capsule and Extension Builders) that draft real add-ons for your sign-off.</p>
-      <p class="doc-lede">Your agent thinks in its chat window; the tools run against the same clinic install you use — the hosted workspace or the app on your device. You hold the approval layer for all of it.</p>
+      <p class="doc-lede">Your agent thinks in its chat window; the tools run against the same clinic install you use — the workspace on the clinic host device or the app on your device. You hold the approval layer for all of it.</p>
     </section>
 
     <!-- 2. PAIR AN AGENT -->
@@ -117,18 +118,18 @@
     <section class="section" id="endpoints" aria-label="Server endpoints" style="padding-top: 0;">
       <div class="kicker">Endpoints</div>
       <h2 style="margin-bottom: 6px;">Server endpoints</h2>
-      <p class="explain" style="max-width: 640px;">Every agent config points at the MCP server; pairing goes through its own endpoint. The on-device app serves both on its local URL.</p>
+      <p class="explain" style="max-width: 640px;">Every agent config points at the MCP server; pairing goes through its own endpoint. The workspace serves both on the host device's address — the exact LAN URL is printed in the startup banner.</p>
 
       <div class="endpoint-row">
         <span class="ep-tag">MCP server</span>
-        <code>https://focuscasex.vercel.app/api/mcp/server</code>
-        <button class="chip" type="button" data-copy="https://focuscasex.vercel.app/api/mcp/server"><span data-icon="Copy" data-icon-size="13"></span><span>Copy</span></button>
+        <code>http://&lt;host-ip&gt;:7337/api/mcp/server</code>
+        <button class="chip" type="button" data-copy="http://&lt;host-ip&gt;:7337/api/mcp/server"><span data-icon="Copy" data-icon-size="13"></span><span>Copy</span></button>
         <span class="muted small">Every agent config below points here.</span>
       </div>
       <div class="endpoint-row">
         <span class="ep-tag">Pairing</span>
-        <code>POST https://focuscasex.vercel.app/api/mcp/pair</code>
-        <button class="chip" type="button" data-copy="POST https://focuscasex.vercel.app/api/mcp/pair"><span data-icon="Copy" data-icon-size="13"></span><span>Copy</span></button>
+        <code>POST http://&lt;host-ip&gt;:7337/api/mcp/pair</code>
+        <button class="chip" type="button" data-copy="POST http://&lt;host-ip&gt;:7337/api/mcp/pair"><span data-icon="Copy" data-icon-size="13"></span><span>Copy</span></button>
         <span class="muted small">The agent POSTs its 6-digit code and requested scopes here.</span>
       </div>
       <div class="endpoint-row">
@@ -143,7 +144,7 @@
     <section class="section" id="agents" aria-label="Set up your agent" style="padding-top: 0;">
       <div class="kicker">Agent setups</div>
       <h2>Set up your agent. Every major client, one snippet each.</h2>
-      <p class="doc-lede">Pick your client, paste its snippet where it keeps configs, and put a token in the Authorization slot. Mint one by pairing in the app — the 6-digit code or the QR — or issue a personal token under Settings → MCP &amp; Automation. The snippets below point at the public web endpoint; an on-device install swaps in the address it shows under Settings → MCP &amp; Automation.</p>
+      <p class="doc-lede">Pick your client, paste its snippet where it keeps configs, and put a token in the Authorization slot. Mint one by pairing in the app — the 6-digit code or the QR — or issue a personal token under Settings → MCP &amp; Automation. The snippets below point at the workspace on the clinic host device; swap in the LAN address printed in the startup banner, or the address the Android app shows under Settings → MCP &amp; Automation when the records live on that device.</p>
 
       <div class="conn-grid" style="margin-top: 26px;">
 
@@ -152,7 +153,7 @@
           <div class="fence with-copy"><button class="copy-btn" type="button" data-copy='{
   "mcpServers": {
     "focuscasex": {
-      "url": "https://focuscasex.vercel.app/api/mcp/server",
+      "url": "http://&lt;host-ip&gt;:7337/api/mcp/server",
       "headers": {
         "Authorization": "Bearer &lt;your-token&gt;"
       }
@@ -161,7 +162,7 @@
 }'>Copy</button>{
   <span class="cx-str">"mcpServers"</span>: {
     <span class="cx-str">"focuscasex"</span>: {
-      <span class="cx-str">"url"</span>: <span class="cx-str">"https://focuscasex.vercel.app/api/mcp/server"</span>,
+      <span class="cx-str">"url"</span>: <span class="cx-str">"http://&lt;host-ip&gt;:7337/api/mcp/server"</span>,
       <span class="cx-str">"headers"</span>: {
         <span class="cx-str">"Authorization"</span>: <span class="cx-str">"Bearer &lt;your-token&gt;"</span>
       }
@@ -172,7 +173,7 @@
 
         <div class="conn-card">
           <div class="conn-head"><span class="agent-ic" style="background:#18181b1a;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="color:#18181b;"><path d="M12 2.6v6M12 15.4v6M2.6 12h6M15.4 12h6M5.1 5.1l3.9 3.9M15 15l3.9 3.9M5.1 18.9L9 15M15 9l3.9-3.9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><b>Claude Code</b><span class="conn-where">terminal command</span></div>
-          <div class="fence with-copy"><button class="copy-btn" type="button" data-copy='claude mcp add --transport http focuscasex https://focuscasex.vercel.app/api/mcp/server --header "Authorization: Bearer &lt;your-token&gt;"'>Copy</button><span class="cx-cmd">claude mcp add</span> --transport http focuscasex https://focuscasex.vercel.app/api/mcp/server --header <span class="cx-str">"Authorization: Bearer &lt;your-token&gt;"</span></div>
+          <div class="fence with-copy"><button class="copy-btn" type="button" data-copy='claude mcp add --transport http focuscasex http://&lt;host-ip&gt;:7337/api/mcp/server --header "Authorization: Bearer &lt;your-token&gt;"'>Copy</button><span class="cx-cmd">claude mcp add</span> --transport http focuscasex http://&lt;host-ip&gt;:7337/api/mcp/server --header <span class="cx-str">"Authorization: Bearer &lt;your-token&gt;"</span></div>
         </div>
 
         <div class="conn-card">
@@ -180,7 +181,7 @@
           <div class="fence with-copy"><button class="copy-btn" type="button" data-copy='{
   "mcpServers": {
     "focuscasex": {
-      "url": "https://focuscasex.vercel.app/api/mcp/server",
+      "url": "http://&lt;host-ip&gt;:7337/api/mcp/server",
       "headers": {
         "Authorization": "Bearer &lt;your-token&gt;"
       }
@@ -189,7 +190,7 @@
 }'>Copy</button>{
   <span class="cx-str">"mcpServers"</span>: {
     <span class="cx-str">"focuscasex"</span>: {
-      <span class="cx-str">"url"</span>: <span class="cx-str">"https://focuscasex.vercel.app/api/mcp/server"</span>,
+      <span class="cx-str">"url"</span>: <span class="cx-str">"http://&lt;host-ip&gt;:7337/api/mcp/server"</span>,
       <span class="cx-str">"headers"</span>: {
         <span class="cx-str">"Authorization"</span>: <span class="cx-str">"Bearer &lt;your-token&gt;"</span>
       }
@@ -203,7 +204,7 @@
           <div class="fence with-copy"><button class="copy-btn" type="button" data-copy='{
   "mcpServers": {
     "focuscasex": {
-      "url": "https://focuscasex.vercel.app/api/mcp/server",
+      "url": "http://&lt;host-ip&gt;:7337/api/mcp/server",
       "headers": {
         "Authorization": "Bearer &lt;your-token&gt;"
       }
@@ -212,7 +213,7 @@
 }'>Copy</button>{
   <span class="cx-str">"mcpServers"</span>: {
     <span class="cx-str">"focuscasex"</span>: {
-      <span class="cx-str">"url"</span>: <span class="cx-str">"https://focuscasex.vercel.app/api/mcp/server"</span>,
+      <span class="cx-str">"url"</span>: <span class="cx-str">"http://&lt;host-ip&gt;:7337/api/mcp/server"</span>,
       <span class="cx-str">"headers"</span>: {
         <span class="cx-str">"Authorization"</span>: <span class="cx-str">"Bearer &lt;your-token&gt;"</span>
       }
@@ -226,7 +227,7 @@
           <div class="fence with-copy"><button class="copy-btn" type="button" data-copy='{
   "mcpServers": {
     "focuscasex": {
-      "url": "https://focuscasex.vercel.app/api/mcp/server",
+      "url": "http://&lt;host-ip&gt;:7337/api/mcp/server",
       "headers": {
         "Authorization": "Bearer &lt;your-token&gt;"
       }
@@ -235,7 +236,7 @@
 }'>Copy</button>{
   <span class="cx-str">"mcpServers"</span>: {
     <span class="cx-str">"focuscasex"</span>: {
-      <span class="cx-str">"url"</span>: <span class="cx-str">"https://focuscasex.vercel.app/api/mcp/server"</span>,
+      <span class="cx-str">"url"</span>: <span class="cx-str">"http://&lt;host-ip&gt;:7337/api/mcp/server"</span>,
       <span class="cx-str">"headers"</span>: {
         <span class="cx-str">"Authorization"</span>: <span class="cx-str">"Bearer &lt;your-token&gt;"</span>
       }
@@ -249,7 +250,7 @@
           <div class="fence with-copy"><button class="copy-btn" type="button" data-copy='{
   "mcpServers": {
     "focuscasex": {
-      "url": "https://focuscasex.vercel.app/api/mcp/server",
+      "url": "http://&lt;host-ip&gt;:7337/api/mcp/server",
       "headers": {
         "Authorization": "Bearer &lt;your-token&gt;"
       }
@@ -258,7 +259,7 @@
 }'>Copy</button>{
   <span class="cx-str">"mcpServers"</span>: {
     <span class="cx-str">"focuscasex"</span>: {
-      <span class="cx-str">"url"</span>: <span class="cx-str">"https://focuscasex.vercel.app/api/mcp/server"</span>,
+      <span class="cx-str">"url"</span>: <span class="cx-str">"http://&lt;host-ip&gt;:7337/api/mcp/server"</span>,
       <span class="cx-str">"headers"</span>: {
         <span class="cx-str">"Authorization"</span>: <span class="cx-str">"Bearer &lt;your-token&gt;"</span>
       }
@@ -272,7 +273,7 @@
           <div class="fence with-copy"><button class="copy-btn" type="button" data-copy='{
   "mcpServers": {
     "focuscasex": {
-      "url": "https://focuscasex.vercel.app/api/mcp/server",
+      "url": "http://&lt;host-ip&gt;:7337/api/mcp/server",
       "headers": {
         "Authorization": "Bearer &lt;your-token&gt;"
       }
@@ -281,7 +282,7 @@
 }'>Copy</button>{
   <span class="cx-str">"mcpServers"</span>: {
     <span class="cx-str">"focuscasex"</span>: {
-      <span class="cx-str">"url"</span>: <span class="cx-str">"https://focuscasex.vercel.app/api/mcp/server"</span>,
+      <span class="cx-str">"url"</span>: <span class="cx-str">"http://&lt;host-ip&gt;:7337/api/mcp/server"</span>,
       <span class="cx-str">"headers"</span>: {
         <span class="cx-str">"Authorization"</span>: <span class="cx-str">"Bearer &lt;your-token&gt;"</span>
       }
@@ -293,15 +294,15 @@
         <div class="conn-card">
           <div class="conn-head"><span class="agent-ic" style="background:#18181b1a;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="color:#18181b;"><path d="M4.2 5.6l6.6 6.4-6.6 6.4" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.6 18.4h7.2" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg></span><b>Codex CLI</b><span class="conn-where">~/.codex/config.toml</span></div>
           <div class="fence with-copy"><button class="copy-btn" type="button" data-copy='[mcp_servers.focuscasex]
-url = "https://focuscasex.vercel.app/api/mcp/server"
+url = "http://&lt;host-ip&gt;:7337/api/mcp/server"
 http_headers = { "Authorization" = "Bearer &lt;your-token&gt;" }'>Copy</button><span class="cx-cmd">[mcp_servers.focuscasex]</span>
-url = <span class="cx-str">"https://focuscasex.vercel.app/api/mcp/server"</span>
+url = <span class="cx-str">"http://&lt;host-ip&gt;:7337/api/mcp/server"</span>
 http_headers = { <span class="cx-str">"Authorization"</span> = <span class="cx-str">"Bearer &lt;your-token&gt;"</span> }</div>
         </div>
 
       </div>
 
-      <p class="doc-note">Use the web endpoint when you work in the hosted workspace, the device address when the records live on the phone or tablet in the room. Both pair the same way; both log to the same audit log. Headless clients that can't show a pairing screen can use a personal token instead — Settings → MCP &amp; Automation → Create token — as a Bearer header, with the same scopes.</p>
+      <p class="doc-note">Point agents at the workspace on the clinic host device — the LAN address from the startup banner — or at the device address when the records live on the phone or tablet in the room. Both pair the same way; both log to the same audit log. Headless clients that can't show a pairing screen can use a personal token instead — Settings → MCP &amp; Automation → Create token — as a Bearer header, with the same scopes.</p>
     </section>
 
     <!-- 5. SCOPES AND SAFETY -->
@@ -389,11 +390,11 @@ http_headers = { <span class="cx-str">"Authorization"</span> = <span class="cx-s
           <p><b>fcx mcp</b> prints pairing info and these snippets in your terminal.</p>
           <span class="go">Open<span data-icon="ArrowRight" data-icon-size="15"></span></span>
         </a>
-        <a class="entry" href="mcp/">
+        <a class="entry" href="docs/#cli-mcp">
           <span class="tile"><span data-icon="Bot" data-icon-size="19"></span></span>
-          <h3>MCP &amp; Automation</h3>
-          <p>The overview — pairing modes, the tool catalog, the security story.</p>
-          <span class="go">Open<span data-icon="ArrowUpRight" data-icon-size="15"></span></span>
+          <h3>MCP in the full guide</h3>
+          <p>The protocol overview — pairing, the three tool kinds, the data boundary and the security story.</p>
+          <span class="go">Open<span data-icon="ArrowRight" data-icon-size="15"></span></span>
         </a>
         <a class="entry" href="install/">
           <span class="tile"><span data-icon="Download" data-icon-size="19"></span></span>
@@ -428,9 +429,9 @@ http_headers = { <span class="cx-str">"Authorization"</span> = <span class="cx-s
       if (header && !header.firstChild) {
         header.innerHTML =
           '<div class="top"><div class="top-inner">' +
-          '<a class="brand" href="/">' + FCX.icon("Stethoscope", 20) + '<span>FocusCaseX</span></a>' +
+          '<a class="brand" href=".">' + FCX.icon("Stethoscope", 20) + '<span>FocusCaseX</span></a>' +
           '<nav class="nav">' +
-          '<a href="/">Overview</a>' +
+          '<a href=".">Overview</a>' +
           '<a href="marketplace/">Marketplace</a>' +
           '<a href="pricing/">Pricing</a>' +
           '<a href="docs/">Docs</a>' +

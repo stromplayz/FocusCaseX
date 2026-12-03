@@ -87,7 +87,6 @@ p { margin: 0; }
 .hidden { display: none !important; }
 .muted { color: var(--ink-2); }
 .small { font-size: 12.5px; }
-.skip-note { position: absolute; left: -9999px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -253,8 +252,6 @@ p { margin: 0; }
 .hero h1 .hl { color: var(--blue-bright); }
 .hero .lede { color: #a7adc2; margin-top: 18px; max-width: 560px; }
 .hero-cta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
-.hero-note { margin-top: 18px; font-size: 12.5px; color: #7c8296; letter-spacing: .02em; }
-.hero-note b { color: #c6cadb; font-weight: 600; }
 .hero-stats {
   display: flex; gap: 0; margin-top: 34px; border-top: 1px solid var(--dark-line);
 }
@@ -610,14 +607,6 @@ a.bundle-chip:hover { border-color: var(--blue); color: var(--blue-deep); backgr
 }
 @media (max-width: 640px) { .preview-shell { padding: 14px; border-radius: 14px; } }
 
-.preview-frame {
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 14px;
-  box-shadow: var(--shadow-1);
-}
-
 .theme-preview {
   border-radius: 12px;
   overflow: hidden;
@@ -705,7 +694,6 @@ a.bundle-chip:hover { border-color: var(--blue); color: var(--blue-deep); backgr
   padding: 10px 12px; font-size: 11.5px; color: var(--ink-2); display: flex; gap: 8px; align-items: flex-start;
 }
 .ext-panel svg { color: var(--blue); flex-shrink: 0; margin-top: 1px; }
-.ext-kbd { font-family: var(--font-mono); font-size: 10px; background: var(--bg-soft); border: 1px solid var(--line-2); border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; color: var(--ink-2); }
 
 /* template rendered note */
 .md-preview {
@@ -826,25 +814,6 @@ a.bundle-chip:hover { border-color: var(--blue); color: var(--blue-deep); backgr
 .code-msg { font-size: 12.5px; margin-top: 9px; color: var(--ink-3); }
 .code-msg.err { color: var(--warn); }
 
-/* ------------------------------ deep-link / open-in-app ------------------------------ */
-
-.deep-panel {
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--paper);
-  padding: 20px;
-  display: flex; flex-direction: column; gap: 10px;
-}
-.deep-head { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 14.5px; }
-.deep-head svg { color: var(--blue); }
-.deep-sub { font-size: 12.8px; color: var(--ink-2); line-height: 1.55; }
-.deep-actions { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 4px; }
-.deep-fallback {
-  border-top: 1px dashed var(--line-2); margin-top: 6px; padding-top: 12px;
-  font-size: 12.5px; color: var(--ink-2); line-height: 1.55;
-}
-.deep-fallback b { color: var(--ink); }
-
 /* ------------------------------ factbox / detail ------------------------------ */
 
 .factbox { margin: 0; padding: 0; }
@@ -949,53 +918,6 @@ a.bundle-chip:hover { border-color: var(--blue); color: var(--blue-deep); backgr
   .cta-band { padding: 32px 22px; border-radius: 16px; }
   .cta-band .btn { width: 100%; }
 }
-
-/* approval flow steps (MCP page) */
-.flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 30px; counter-reset: flow; }
-@media (max-width: 780px) { .flow { grid-template-columns: 1fr; } }
-.flow-step {
-  counter-increment: flow;
-  position: relative;
-  background: var(--dark-2);
-  border: 1px solid var(--dark-line);
-  border-radius: var(--radius);
-  padding: 22px;
-}
-.flow-step::before {
-  content: counter(flow);
-  position: absolute; top: -14px; left: 20px;
-  width: 28px; height: 28px; border-radius: 9px;
-  background: var(--blue); color: #fff;
-  font-family: var(--font-display); font-weight: 700; font-size: 13px;
-  display: flex; align-items: center; justify-content: center;
-}
-.flow-step h3 { font-size: 15.5px; color: #fff; margin-top: 8px; }
-.flow-step p { margin-top: 7px; font-size: 12.8px; color: var(--dark-muted); line-height: 1.55; }
-
-/* MCP tools table */
-.tools-table { width: 100%; border-collapse: collapse; margin-top: 22px; background: var(--dark-2); border: 1px solid var(--dark-line); border-radius: 14px; overflow: hidden; }
-.tools-table th {
-  text-align: left; font-family: var(--font-display); font-size: 11px; font-weight: 600;
-  letter-spacing: .12em; text-transform: uppercase; color: var(--dark-muted);
-  padding: 13px 18px; border-bottom: 1px solid var(--dark-line);
-}
-.tools-table td { padding: 14px 18px; border-bottom: 1px solid var(--dark-line); vertical-align: top; font-size: 13px; color: var(--dark-muted); }
-.tools-table tr:last-child td { border-bottom: 0; }
-.tools-table td.t-name { font-family: var(--font-mono); font-size: 12.5px; color: var(--blue-bright); white-space: nowrap; font-weight: 600; }
-.tools-table td.t-args { font-family: var(--font-mono); font-size: 11.5px; color: #e8eaf6; white-space: nowrap; }
-.tools-table-wrap { overflow-x: auto; }
-
-/* MCP log mock */
-.mcp-log {
-  background: var(--dark-2); border: 1px solid var(--dark-line); border-radius: 14px;
-  font-family: var(--font-mono); font-size: 11.8px; color: var(--dark-muted);
-  padding: 6px 0; overflow: hidden;
-}
-.mcp-log div { display: flex; gap: 14px; padding: 8px 18px; border-bottom: 1px dashed rgba(255,255,255,.06); }
-.mcp-log div:last-child { border-bottom: 0; }
-.mcp-log .lg-t { color: #6a7186; flex-shrink: 0; }
-.mcp-log .lg-ok { color: #6fd39a; }
-.mcp-log .lg-who { color: #e8eaf6; }
 
 /* ------------------------------ prose (api page) ------------------------------ */
 
@@ -1125,17 +1047,12 @@ a.bundle-chip:hover { border-color: var(--blue); color: var(--blue-deep); backgr
 
 /* ------------------------------ misc ------------------------------ */
 
-.numeral-bg { font-family: var(--font-mono); }
-.sort-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .count-note { font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); margin-left: auto; }
-
-/* mobile install bar */
-.mob-bar { display: none; }
 
 /* touch devices: lift dense controls to a 44px tap target (the task's
    accessibility floor) without changing the desktop look */
 @media (pointer: coarse) {
-  .chip, .th-cat, .th-cap, .copy-btn, .card-details, .show-all { min-height: 44px; }
+  .chip, .copy-btn, .show-all { min-height: 44px; }
   .seg button { min-height: 40px; }
   .card-copy { width: 44px; height: 44px; top: 10px; right: 10px; }
   .search-btn { min-height: 44px; }
@@ -1144,20 +1061,4 @@ a.bundle-chip:hover { border-color: var(--blue); color: var(--blue-deep); backgr
     background-clip: padding-box;
     border-radius: 12px;
   }
-}
-@media (max-width: 640px) {
-  body { padding-bottom: 78px; }
-  .mob-bar {
-    display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
-    align-items: center; gap: 14px;
-    padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
-    background: rgba(255, 255, 255, .95);
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    border-top: 1px solid var(--line);
-  }
-  .mob-name {
-    flex: 1; min-width: 0; font-weight: 600; font-size: 14px;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .mob-bar .btn { min-height: 44px; }
 }

@@ -181,7 +181,7 @@
             <span class="per">/quarter</span>
           </div>
           <p class="plan-sub">One payment covers the whole quarter.</p>
-          <p class="plan-note">≈ ₹433 / month — saves ~17% vs monthly.</p>
+          <p class="plan-note">≈ ₹433 / month — one bill every three months.</p>
           <a class="btn ghost plan-cta" href="install/">Get Quarterly</a>
         </article>
 
@@ -195,7 +195,7 @@
             <span class="per">/year</span>
           </div>
           <p class="plan-sub">One payment covers the year.</p>
-          <p class="plan-note">≈ ₹375 / month — saves ~37% vs monthly.</p>
+          <p class="plan-note">≈ ₹375 / month — saves ~6% vs monthly.</p>
           <a class="btn primary plan-cta" href="install/">Get Yearly</a>
         </article>
 
@@ -308,7 +308,7 @@
       <div class="faq">
         <details>
           <summary>Does it work without internet?<span data-icon="Plus"></span></summary>
-          <div class="faq-a">Yes — that is the whole idea. Patients, refraction notes, recalls and every installed add-on live on your device, so the clinic runs with no connection at all. The internet is only needed for the optional daily cloud backup and for installing add-ons from the marketplace.</div>
+          <div class="faq-a">Yes — that is the whole idea. Patients, refraction notes, recalls and every installed add-on live on your device, so the clinic runs with no connection at all. The internet is only needed to activate a new device, for the periodic licence check, and for installing add-ons from the marketplace.</div>
         </details>
         <details>
           <summary>Is there a free plan?<span data-icon="Plus"></span></summary>
@@ -347,7 +347,7 @@
           <p>Install FocusCaseX on your own machine, open a patient file, write your first refraction note — before the lights go off. No card, no signup; pay only when you pick a plan.</p>
         </div>
         <div class="cta-btns">
-          <a class="btn blue-on-dark" href="https://focuscasex.vercel.app" target="_blank" rel="noopener"><span data-icon="ExternalLink" data-icon-size="15"></span><span>Open the app</span></a>
+          <a class="btn blue-on-dark" href="docs/#cli-web"><span data-icon="Terminal" data-icon-size="15"></span><span>Run the workspace</span></a>
           <a class="btn dark-ghost" href="marketplace/"><span data-icon="ArrowRight" data-icon-size="15"></span><span>Browse the marketplace</span></a>
         </div>
       </div>
@@ -379,9 +379,9 @@
       if (header && !header.firstChild) {
         header.innerHTML =
           '<div class="top"><div class="top-inner">' +
-          '<a class="brand" href="marketplace/">' + FCX.icon("Stethoscope", 20) + '<span>FocusCaseX <span class="brand-market">Marketplace</span></span></a>' +
+          '<a class="brand" href="marketplace/">' + FCX.icon("Stethoscope", 20) + '<span>FocusCaseX</span></a>' +
           '<nav class="nav">' +
-          '<a href="/">Overview</a>' +
+          '<a href="index.html">Overview</a>' +
           '<a href="marketplace/">Marketplace</a>' +
           '<a class="on" href="pricing/">Pricing</a>' +
           '<a href="docs/">Docs</a>' +
@@ -391,7 +391,7 @@
       if (footer && !footer.firstChild) {
         footer.innerHTML =
           '<div class="foot"><div class="wrap foot-inner">' +
-          '<div><div class="foot-brand">' + FCX.icon("Stethoscope", 17) + ' FocusCaseX Marketplace</div>' +
+          '<div><div class="foot-brand">' + FCX.icon("Stethoscope", 17) + ' FocusCaseX</div>' +
           '<div class="foot-status">One price, the full product · maintained by CaseX Labs</div></div>' +
           '<div class="foot-links"><a href="marketplace/">Home</a><a href="pricing/">Pricing</a><a href="install/">Install guide</a></div>' +
           '</div></div>';
