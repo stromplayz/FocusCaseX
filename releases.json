@@ -1,12 +1,32 @@
 {
   "schema": "fcx.market.releases.v1",
-  "updatedAt": "2026-11-30T12:00:00.000Z",
+  "updatedAt": "2026-12-03T10:00:00.000Z",
   "app": {
     "name": "FocusCaseXDroid",
     "repo": "stromplayz/FocusCaseX-Main-Web",
     "catalogUrl": "https://stromplayz.github.io/FocusCaseX-Main-Web/catalog.json"
   },
   "releases": [
+    {
+      "version": "2.11.0",
+      "versionCode": 42,
+      "core": "2.2.4",
+      "date": "2026-12-03",
+      "apk": "FocusCaseX-v2.11.0.apk",
+      "notes": [
+        "Owner Approvals — licence requests are approved or denied from the app's Requests screen, or from a terminal with fcx requests, fcx approve and fcx deny",
+        "Honest connectivity errors — every failure says exactly what could not be reached and why, instead of a vague offline message",
+        "Two-way edit conflict protection — when two screens save the same record at once, both edits are kept instead of one overwriting the other",
+        "One-time sign-in — a device signs in once and stays signed in",
+        "Native Console — a Console screen in the app and a Console tab on the web workspace put the full fcx surface in reach",
+        "Staff account management — owners create, edit and remove staff accounts",
+        "5-item bottom navigation with a More sheet for the rest",
+        "Interactive animated storage box — the storage view responds to touch and shows what is on the device",
+        "PWA install — the web workspace installs to the home screen from the browser",
+        "LAN host moves to port 7337 — a less-used port, the choice persists across restarts, and everything keeps working offline-first",
+        "App version 2.11.0 · core 2.2.4 · versionCode 42"
+      ]
+    },
     {
       "version": "2.10.1",
       "versionCode": 41,

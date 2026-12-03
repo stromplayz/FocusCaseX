@@ -9,12 +9,12 @@
     "marketplaceSync": true
   },
   "announcement": {
-    "id": "core-v2-2-4-2026-11",
-    "title": "Official news: the hosted Clinic sidebar now ships in the core",
-    "body": "Every fresh workspace now opens with the exact Clinic navigator the hosted site runs — Dashboard, Appointments, Patients, Exams, Prescriptions, Reports with the live Booked / Done / Patients / Revenue strip. The full clinical extension line-up comes pre-enabled, and the workspace never loses a registration write even when the picked folder misbehaves. Pull once; no app redeploy needed.",
+    "id": "release-2-11-0",
+    "title": "FocusCaseX 2.11.0 — approvals from your phone, honest offline, one-time sign-in",
+    "body": "Approve licence requests from the app's Requests screen or with fcx approve, and two-way edit protection keeps both edits when two screens save at once. Sign in once per device and the clinic keeps working offline-first.",
     "level": "update",
     "action": {
-      "label": "DOWNLOAD UPDATE V2.2.4",
+      "label": "PULL LATEST CORE",
       "kind": "core-pull"
     }
   },
