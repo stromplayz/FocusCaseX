@@ -1,7 +1,7 @@
 {
   "v": 1,
   "registry": "focuscasex",
-  "generatedAt": "2026-12-03T01:42:00.735Z",
+  "generatedAt": "2026-12-03T05:22:57.232Z",
   "plans": {
     "currency": "INR",
     "updatedAt": "2026-11-28T00:00:00.000Z",
@@ -35,7 +35,7 @@
   "stats": {
     "devicesActive": 2,
     "devicesRevoked": 0,
-    "codesActive": 8,
+    "codesActive": 9,
     "requestsPending": 1
   },
   "enforce": "native-cli"
